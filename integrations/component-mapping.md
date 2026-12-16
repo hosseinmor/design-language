@@ -676,7 +676,7 @@ The Content Switcher design identity, three-size parent model, native Items Slot
 | Interaction treatment | Hover = foreground-only; Active = `fg/primary` + 2px `line/emphasis` bottom indicator; Selected = `fg/primary` + 2px `line/accent` bottom indicator; no Hover/Active backgrounds |
 | Shared tablist line | 1px `line/default` |
 | Focus | shared `focus/default` outer ring with 1px surface gap; Selected Focus authored explicitly |
-| Overflow | no wrap; consuming-layout choice of horizontal scroll or measured-width Menu overflow (not breakpoint-based); internal `_Tabs Overflow Trigger` node `25555:222`, key `8ffbbcf92a24d3b1883850591d2e0c9c0e5c9c8d`, `State / Label`, 6 variants; shared Menu outside strip; Playground `25556:143` incl. LTR specimen `25570:278`; runtime implementation unverified |
+| Overflow | two consuming-layout modes: Scroll (preferred in Narrow, horizontal viewport, no More) / Menu (preferred in Regular/Wide when needed, actual-width fit, optional More); choose one per tablist; shared Menu outside Tabs; no Tabs-specific breakpoint or fixed item-count threshold; Playground `25556:143` includes Narrow Scroll `25575:311` + LTR Menu `25570:278`; runtime API unverified |
 | Counter | no first-class counter anatomy; preserve counts embedded in label text through Menu; separate count object remains TBD; no Tag/Shortcut reuse |
 | RTL | no RTL variant; logical reading-order composition |
 | Content Switcher boundary | Tabs = peer content panels; Content Switcher / Segmented Control = alternate representations/modes of same content |
@@ -690,7 +690,7 @@ The Content Switcher design identity, three-size parent model, native Items Slot
 | Code Connect | **No registered mapping** |
 | Last Figma verification | 2026-12-16 |
 
-The Tabs design identity, line-only v1 appearance, native Items Slot composition and preferred values, Content × State internal Item model, 40px density, zero-inline-padding + 24px parent-gap layout, Text/Text+Icon/Icon-only content modes, selected/focus treatment, measured-width overflow behavior, static RTL/LTR authoring examples, count-preservation boundary, Content Switcher/navigation/filter boundaries, RTL behavior, and accessibility contract are verified in `../design-system/components/tabs.md`. Runtime API, exact DOM/ARIA implementation, activation mode, routing integration, responsive measurement mechanism, Storybook identity, and Figma-to-code mapping remain deliberately unverified until the owning runtime source is registered.
+The Tabs design identity, line-only v1 appearance, native Items Slot composition and preferred values, Content × State internal Item model, 40px density, zero-inline-padding + 24px parent-gap layout, Text/Text+Icon/Icon-only content modes, selected/focus treatment, Scroll-in-Narrow and Menu-in-Regular/Wide overflow guidance, actual-width Menu fit behavior, static RTL/LTR authoring examples, count-preservation boundary, Content Switcher/navigation/filter boundaries, RTL behavior, and accessibility contract are verified in `../design-system/components/tabs.md`. Runtime API, exact DOM/ARIA implementation, activation mode, routing integration, responsive measurement/scroll mechanism, Storybook identity, and Figma-to-code mapping remain deliberately unverified until the owning runtime source is registered.
 
 ### Chip
 
