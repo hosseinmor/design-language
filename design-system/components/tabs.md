@@ -65,9 +65,10 @@ The public Tabs component contains:
 
 1. an `Items` native Slot;
 2. a shared subtle bottom line;
-3. two or more `_Tab Item` instances.
+3. two or more `_Tab Item` instances in the complete logical collection;
+4. an optional internal `_Tabs Overflow Trigger` at logical End for the menu-overflow composition. The floating Menu is separate from the strip.
 
-The item count is composition, not a variant axis.
+The item count is composition, not a variant axis. Overflow does not add a public Figma axis or require a fixed item count.
 
 ### _Tab Item
 
@@ -87,13 +88,13 @@ The `Label` property remains required in every mode. In Icon-only mode it is not
 
 ### Tabs / Default
 
-Tabs is a standalone public component rather than a Component Set with appearance, size, count, or alignment axes.
+Tabs is a standalone public component rather than a Component Set. Overflow modes are consuming-layout strategies, not component variants; do not add an `Overflow` axis. The existing component identity and native Slot serve both modes. No appearance, size, count, alignment, or direction axes are added.
 
 | Property | Type | Notes |
 |---|---|---|
 | `Items` | native Slot | variable Tab Item composition |
 
-The default authoring composition contains four Tab Items with exactly one Selected.
+The default authoring composition contains four Tab Items with exactly one Selected. For Scroll mode, compose Tab Items only and place Tabs inside a horizontally scrollable viewport owned by the consuming layout. For Menu mode, compose the visible Tab Item instances and add `_Tabs Overflow Trigger` to the Items Slot only while tabs are hidden; place the shared Menu outside the strip. These are static authoring compositions; Figma does not calculate overflow or select the responsive mode.
 
 ### _Tab Item
 
@@ -210,21 +211,78 @@ Legacy Tabs contained an optional Tag-based counter.
 
 That implementation is not canonical because numeric count is not categorical Tag content.
 
-Canonical Tabs v1 does not hard-wire a counter until the shared Badge/count primitive and repeated Tabs use case are validated. Do not reuse Tag merely to preserve the legacy appearance.
+Canonical Tabs does not hard-wire a counter until the shared Badge/count primitive and repeated Tabs use case are validated. Do not reuse Tag merely to preserve the legacy appearance. If a count is already part of the tab's textual label, preserve that complete label verbatim when the tab moves into Menu (for example, `Files (3)` / `فایل‌ها (۳)`). This is the only currently specified count treatment. If a product renders count as a separate visual object, its Menu equivalent remains **TBD** until the shared Badge/count primitive and first-class Tab counter anatomy are validated. Do not invent a standalone count treatment, move the count into Shortcut/trailing metadata, or substitute the number of hidden tabs. This overflow extension does not resolve the separate first-class Tab counter anatomy gap.
 
 ## Overflow and Long Labels
 
-Tabs stay on one line.
+Tabs stay single-line. Keep labels concise, items Hug by default, and the existing 40px height and 24px gap. Never wrap the tablist. No canonical Previous/Next arrow component or fixed tab-count axis.
 
-- Never wrap a tablist into multiple rows.
-- Tab labels remain single-line and should be concise.
-- Prefer content-width / Hug items.
-- When the tablist exceeds available width, the runtime should preserve one line using horizontal scrolling or another accessible overflow mechanism.
-- Canonical Figma does not expose Previous / Next overflow buttons.
-- Exact scroll controls, scroll snapping, measurement, and overflow algorithm remain runtime-owned and unverified.
-- Do not introduce a hard item-count maximum solely from Figma.
+### Overflow modes
 
-If the set of peer sections becomes difficult to scan even with overflow, reconsider the information architecture rather than adding more Tab variants.
+| Mode | Composition | Preferred responsive use |
+|---|---|---|
+| `Scroll` | Keep all Tab Items in original order inside a horizontally scrollable consuming viewport. No More trigger. | Prefer in the `narrow` viewport range. |
+| `Menu` | Keep visible Tab Items on the strip; add More only when one or more tabs are hidden. The shared Menu is outside Tabs. | Prefer in `regular` and `wide` ranges when the tablist exceeds available width. |
+
+Choose one mode per tablist; never combine horizontal scrolling and Menu overflow in the same instance. These are consuming-layout modes, not separate public components or appearance variants.
+
+Prefer `Scroll` in the `narrow` range because horizontal scrolling keeps the full tab sequence directly discoverable without an additional menu interaction. Prefer `Menu` in `regular` / `wide` when a compact strip with the current Tab persistently visible is more useful. These are responsive defaults, not device detection or assumptions about touch capability. A locally constrained container may still choose `Scroll` outside `narrow` if More plus the active Tab cannot fit or scrolling is the clearer interaction.
+
+The consuming layout chooses the mode using the semantic ranges in the [Responsive Layout Specification](../../foundations/visual/responsive-layout/spec.md). Tabs does not automatically switch modes from its own fixed breakpoint. In Menu mode, the presence of the More trigger and the number of visible tabs are calculated from actual available container width and rendered item widths, not from a fixed item count or a new component breakpoint.
+
+### Scroll mode — behavior
+
+- Keep every Tab Item in the original logical order; do not move items into a Menu.
+- The consuming layout provides a single-line horizontal scroll viewport. The Tabs component itself remains content-width / Hug; the viewport owns clipping and scroll behavior.
+- Keep the selected Tab visible on initial render. When keyboard focus or selection moves to an off-screen Tab, scroll it into view without changing selection merely because the user scrolled.
+- Pointer, touch, trackpad, and keyboard scrolling must not create a second selection model. Scrolling alone never activates a Tab or resets its panel.
+- Preserve the 40px Tab height and 24px inter-item gap. Do not show More or Previous / Next overflow buttons.
+
+### Menu overflow — behavior
+
+- The complete ordered tab collection and stable selected tab identity are independent of their visible or hidden presentation.
+- Measure the available inline space and actual rendered item widths, including icons, counts if supplied, gaps, and the localized trigger width. If all tabs fit, render their original order with no trigger or menu.
+- Otherwise reserve room for the More trigger and the active tab, then keep as many leading tabs in original order as fit. Move excess inactive tabs from logical End into the menu. Do not silently skip earlier tabs just to pack later narrow ones.
+- The menu contains only hidden tabs, in original collection order; it must not duplicate any visible tab. The current tab remains visible and is never a menu item.
+- Activating a menu item closes the menu, selects that tab and reveals its associated panel. Promote the chosen tab immediately before More (logical End of the visible tabs), removing inactive tabs from the end as needed. Do not create a duplicate tab or a second selected state.
+- While overflow persists, keep a promoted active tab adjacent to More and restore other tabs in original order as space permits. On a width change that would otherwise hide the active tab, promote it without changing selection. When all tabs fit, restore original order and remove More. Selecting a visible tab may return the strip to the normal original-order calculation, while retaining the current tab.
+- A width change alone must never select a different tab, reset the active panel, or reset its content state. Re-evaluate after item text, counts, fonts, direction, or available width change. Preserve stable identities rather than using visual indices as selection keys.
+- If the active Tab plus More and required spacing cannot fit, use `Scroll` mode for that consuming layout: keep the complete ordered tablist and bring the current Tab into view. Do not clip the active or focused control or combine Scroll and Menu. Exact treatment when an individual label is wider than the viewport remains **TBD**; do not allow clipping of the focused control without an accessible means to reach it.
+
+### Overflow trigger
+
+The trigger is a menu button semantically, not a Tab or a selected panel. It is an internal Tabs subcomponent because the current Menu Button composes a padded Button shell that does not match the flush Line Tabs treatment.
+
+| Property | Contract |
+|---|---|
+| Label | Localized default: Persian «بیشتر», English More; overridable |
+| Height / spacing | 40px, Hug, zero inline padding; the Tabs 24px item gap also separates the trigger from the last visible tab |
+| Typography | Label/SM; 18px shared chevron, 8px internal gap |
+| Default | Label and chevron use fg/secondary |
+| Hover / Active | fg/primary, no background or underline |
+| Open | fg/primary, chevron up; no background or underline |
+| Focus | Shared Focus/Default; preserve open chevron when focused |
+| Chevron | Logical End; down when closed, up when open; does not mirror horizontally |
+| Excluded | Selected state, selected/active indicator, hidden-tab count, size/count/direction axes |
+
+Use the canonical Menu (Medium / Simple) and Menu Item components. The floating surface is anchored with the shared 2px gap and logical positioning/collision behavior; it does not affect strip width or height. Preserve each hidden tab's full textual label, original order, and disabled state. If the count is already included in the source label, retain it as part of the Menu Item label. A separate count object has no approved Menu representation in v1 and remains TBD; do not use Menu Shortcut or trailing metadata for it. When the source tab is Icon-only, use its accessible label as visible menu text. No new Menu or Button style, token, or component-specific color is required.
+
+### Figma representation
+
+Preserve the existing public Tabs component identity, Items Slot, and 21 Tab Item variants. Overflow modes do not create a new Tabs Component Set or an `Overflow` variant axis. The More trigger is not another Tab Item content mode. Its internal set has six authored states (Default, Hover, Active, Focus, Open, Open Focus) and one Label text property. Hover and Active deliberately share the same foreground-only appearance. The Tabs `Items` Slot exposes the `_Tab Item` and `_Tabs Overflow Trigger` Component Sets as preferred values, making both discoverable through the Slot composer while keeping the internal trigger out of the public asset list. The shared Menu remains outside the Slot. Scroll mode is represented by a horizontally scrollable consuming viewport around Tabs, with Tab Items only. Menu mode adds the More trigger to the Items Slot only while tabs are hidden. RTL source layout places More at logical End. LTR runtime mirrors the logical arrangement; the localized label is independent of direction. The LTR Playground snapshot is a static composition specimen with the trigger's label before its chevron; it does not introduce a Direction variant or replace the canonical trigger master.
+
+Playground snapshots show all-fit, Menu overflow closed/open, selection from the menu, active-tab retention in a tighter container, restoration at a wider container, LTR Menu overflow, and Narrow Scroll with no More trigger. They are static authoring examples, not executable responsive or keyboard tests.
+
+### Keyboard and accessibility for menu overflow
+
+- Preserve the tablist/tab/tabpanel relationship for visible tabs. More is a separate button outside the semantic tablist, even when visually composed into its strip. It has an accessible name, menu disclosure semantics (aria-haspopup="menu" and aria-expanded or equivalent), and no aria-selected.
+- The tablist remains one composite stop; horizontal arrows move among visible enabled tabs in the resolved spatial direction. More is reachable by Tab after the tablist and by Shift+Tab in reverse. Home/End, when supported, apply to visible tabs; More does not participate in tablist arrows or selection.
+- Enter/Space on More opens the Menu and moves focus into it. ArrowDown/ArrowUp may open at first/last item per Menu Button contract. Within the menu use the existing Menu keyboard contract, including disabled-item handling. Hidden tabs are represented only by menu commands while the menu is open, not duplicate focusable tabs or tab stops.
+- Escape dismisses without changing the active tab and returns focus to More. Activating a hidden tab closes the menu and moves focus to the newly visible selected tab after the strip is updated. The selected panel remains programmatically associated with that tab. Do not restore focus to More after a successful selection.
+- On resize, do not steal focus from the panel or elsewhere. Preserve a focused item if still available. If a focused inactive tab moves into the menu, move focus to More without selecting another tab. If More disappears while focused or while its menu is open, close the menu and restore focus to the visible active tab. If the focused menu item becomes visible while More remains, preserve context by closing the menu and focusing that visible tab without changing selection solely because of resizing; if the item is no longer available, focus More. Preserve focus visibility and prevent layout-induced focus restoration from triggering automatic selection.
+- A closed menu or hidden tab must not leave inaccessible or duplicate focus targets. Screen-reader and keyboard verification belongs to implementation QA; these are design requirements, not verified runtime claims.
+
+If the peer sections remain difficult to scan, reconsider information architecture rather than adding tab variants.
 
 ## Nested Tabs
 
@@ -236,12 +294,16 @@ Nested Tabs reuse the canonical Line component; canonical v1 does not add Primar
 
 ## Responsive Behavior
 
-- Keep Tabs single-line.
-- Preserve the 40px control height.
-- Let item widths hug their labels.
-- Use horizontal overflow rather than wrapping.
+- Keep Tabs single-line and preserve the 40px control height. Let item widths hug their labels.
+- Use the semantic viewport ranges in the [Responsive Layout Specification](../../foundations/visual/responsive-layout/spec.md); do not add a Tabs-specific global breakpoint or a device-named mode.
+- In `narrow` (below `breakpoint/medium`), prefer `Scroll`: use a horizontal viewport, keep all Tab Items in original order, and do not show More.
+- In `regular` and `wide`, prefer `Menu` when the tablist exceeds available width. If all tabs fit, show all in original order and omit More. If active Tab + More + required spacing cannot fit, choose `Scroll` for that consuming layout.
+- These are defaults, not device detection. A local container constraint may justify `Scroll` in `regular` or `wide`; the consuming layout owns the choice. Never combine both modes in one tablist.
+- In Menu mode, calculate fit from actual available inline size and each rendered item's intrinsic width, including localized labels, icons, text-embedded counts, the localized More label/chevron, and the 24px gaps. The same viewport can produce different outcomes when the container or content differs.
+- Re-evaluate Menu fit when container width, label/count text, font, icon, language, or direction changes. The measurement/observation mechanism is runtime-owned; do not infer a particular API from Figma.
+- Never wrap or use a fixed tab-count threshold to decide how many tabs remain visible. Exact treatment when an individual label is wider than available space remains **TBD**.
 - Do not switch to Content Switcher solely because the viewport became narrow; the semantic role must stay correct.
-- If the content model no longer fits a tablist on small screens, the product may choose an alternate navigation pattern, but that is a responsive product-pattern decision rather than a hidden Tabs variant.
+- If the content model no longer fits a tablist even with the supported overflow strategies, the product may choose an alternate navigation pattern. That is a responsive product-pattern decision, not a hidden Tabs variant.
 
 ## Accessibility Contract
 
@@ -262,7 +324,8 @@ Keyboard contract:
 - `Home` moves to the first Tab and `End` to the last when those keys are supported by the owning implementation;
 - in manual activation, `Enter` or `Space` activates the focused Tab;
 - automatic activation is appropriate only when panel switching has no perceptible latency;
-- keyboard focus remains visibly distinct from Selected state.
+- keyboard focus remains visibly distinct from Selected state;
+- in Scroll mode, horizontal scrolling does not create additional Tab stops; when keyboard focus moves to an off-screen Tab, the consuming viewport brings it into view without activating it in manual-activation mode.
 
 The active Tab must expose its selected state programmatically, and each Tab / Tabpanel relationship must be programmatically determinable.
 
@@ -323,6 +386,7 @@ File key: `rROD8ctH9UfPGAMrRrOzHe`
 - Figma node ID: `23486:300`
 - Component key: `d79023ff7c2575d09ea714814c8d7e75fbac1662`
 - Content property: `Items` native Slot
+- Items Slot preferred values: `_Tab Item` Component Set (`883007580c6e232e8ca2ba70a64c90ed80b73067`) and `_Tabs Overflow Trigger` Component Set (`8ffbbcf92a24d3b1883850591d2e0c9c0e5c9c8d`); shared Menu stays outside the Slot
 - Default height: `40px`
 
 ### _Tab Item
@@ -335,6 +399,16 @@ File key: `rROD8ctH9UfPGAMrRrOzHe`
 - States: `Default / Hover / Active / Focus / Selected / Selected Focus / Disabled`
 - Content properties: `Label / Icon`
 - Variant count: `21`
+
+### _Tabs Overflow Trigger
+
+- Internal Component Set: `_Tabs Overflow Trigger`
+- Figma node ID: `25555:222`
+- Component key: `8ffbbcf92a24d3b1883850591d2e0c9c0e5c9c8d`
+- Variant property: `State = Default / Hover / Active / Focus / Open / Open Focus`
+- Content property: `Label`
+- Variant count: `6`
+- Overflow Playground: `25556:143` (includes Narrow Scroll specimen `25575:311` and LTR static Menu specimen `25570:278`; no Direction variant)
 
 ### Documentation
 
@@ -407,7 +481,14 @@ Verify:
 - Hover has no background; Active uses a 2px `line/emphasis` indicator; Selected uses a 2px `line/accent` indicator;
 - Disabled content uses `fg/disabled`;
 - RTL authoring remains visually correct;
-- legacy Contained / Chip / Size / Grid-aware / Skeleton / overflow-arrow APIs do not appear in canonical components.
+- legacy Contained / Chip / Size / Grid-aware / Skeleton / overflow-arrow APIs do not appear in canonical components;
+- Items Slot preferred values include only the canonical `_Tab Item` and `_Tabs Overflow Trigger` sets; the shared Menu remains outside the Slot;
+- menu-overflow snapshots reuse the original Tabs, Tab Item, Menu and Menu Item sources; no trigger when all fit; only hidden tabs appear in the original-order menu; selected tab is promoted before More and retained on resize; original order returns when all fit;
+- LTR Playground specimen reads left-to-right, places More at logical End, puts its chevron after the label, and aligns the menu to the trigger's logical End; it is static authoring composition, not a Direction variant;
+- counts embedded in a Tab label are preserved verbatim in Menu Item labels; separate count objects remain TBD and are not represented by Shortcut/trailing metadata;
+- trigger text/chevron match state foreground; no selected indicator or hidden-tab count; open menu does not change strip geometry;
+- responsive strategy is consuming-layout-owned, uses measured container/item widths rather than viewport breakpoints, and never wraps; narrow fallback and individual overlong-label treatment remain explicit review/TBD items;
+- runtime QA must cover actual width, localization, count updates, RTL/LTR, narrow fallback, keyboard focus transitions and panel state preservation.
 
 ## Benchmark Evidence
 
