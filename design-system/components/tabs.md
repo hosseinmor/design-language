@@ -211,7 +211,7 @@ Legacy Tabs contained an optional Tag-based counter.
 
 That implementation is not canonical because numeric count is not categorical Tag content.
 
-Canonical Tabs does not hard-wire a counter until the shared Badge/count primitive and repeated Tabs use case are validated. Do not reuse Tag merely to preserve the legacy appearance. If a consuming product already supplies a tab count, retain its full label/count when the tab moves between strip and Menu; do not substitute the hidden-tab count or use the Menu shortcut field as a count. This overflow extension does not resolve the separate first-class Tab counter anatomy gap.
+Canonical Tabs does not hard-wire a counter until the shared Badge/count primitive and repeated Tabs use case are validated. Do not reuse Tag merely to preserve the legacy appearance. If a count is already part of the tab's textual label, preserve that complete label verbatim when the tab moves into Menu (for example, `Files (3)` / `فایل‌ها (۳)`). This is the only currently specified count treatment. If a product renders count as a separate visual object, its Menu equivalent remains **TBD** until the shared Badge/count primitive and first-class Tab counter anatomy are validated. Do not invent a standalone count treatment, move the count into Shortcut/trailing metadata, or substitute the number of hidden tabs. This overflow extension does not resolve the separate first-class Tab counter anatomy gap.
 
 ## Overflow and Long Labels
 
@@ -246,13 +246,13 @@ The trigger is a menu button semantically, not a Tab or a selected panel. It is 
 | Chevron | Logical End; down when closed, up when open; does not mirror horizontally |
 | Excluded | Selected state, selected/active indicator, hidden-tab count, size/count/direction axes |
 
-Use the canonical Menu (Medium / Simple) and Menu Item components. The floating surface is anchored with the shared 2px gap and logical positioning/collision behavior; it does not affect strip width or height. Preserve menu labels and supplied counts, original order, and disabled state. When the source tab is Icon-only, use its accessible label as visible menu text. No new Menu or Button style, token, or component-specific color is required.
+Use the canonical Menu (Medium / Simple) and Menu Item components. The floating surface is anchored with the shared 2px gap and logical positioning/collision behavior; it does not affect strip width or height. Preserve each hidden tab's full textual label, original order, and disabled state. If the count is already included in the source label, retain it as part of the Menu Item label. A separate count object has no approved Menu representation in v1 and remains TBD; do not use Menu Shortcut or trailing metadata for it. When the source tab is Icon-only, use its accessible label as visible menu text. No new Menu or Button style, token, or component-specific color is required.
 
 ### Figma representation
 
-Preserve the existing Tabs and _Tab Item identities, Items Slot, and 21 Tab Item variants. The More trigger is not another Tab Item content mode. Its internal set has six authored states (Default, Hover, Active, Focus, Open, Open Focus) and one Label text property. Hover and Active deliberately share the same foreground-only appearance. Compose open Menu instances separately from the strip; do not add menu content or count variants to Tabs. RTL source layout places the trigger at logical End. LTR runtime mirrors the logical arrangement; the localized label is independent of direction.
+Preserve the existing Tabs and _Tab Item identities, Items Slot, and 21 Tab Item variants. The More trigger is not another Tab Item content mode. Its internal set has six authored states (Default, Hover, Active, Focus, Open, Open Focus) and one Label text property. Hover and Active deliberately share the same foreground-only appearance. The Tabs `Items` Slot exposes the `_Tab Item` and `_Tabs Overflow Trigger` Component Sets as preferred values, making both discoverable through the Slot composer while keeping the internal trigger out of the public asset list. The shared Menu remains outside the Slot. RTL source layout places More at logical End. LTR runtime mirrors the logical arrangement; the localized label is independent of direction. The LTR Playground snapshot is a static composition specimen with the trigger's label before its chevron; it does not introduce a Direction variant or replace the canonical trigger master.
 
-Playground snapshots show all-fit, overflow closed/open, selection from the menu, narrower width retaining selection, and restoration at a wider width. They are editable examples, not an executable resize or keyboard test.
+Playground snapshots show all-fit, overflow closed/open, selection from the menu, narrower width retaining selection, restoration at a wider width, and LTR overflow with More at logical End. They are static authoring examples, not executable resize or keyboard tests.
 
 ### Keyboard and accessibility for menu overflow
 
@@ -275,12 +275,15 @@ Nested Tabs reuse the canonical Line component; canonical v1 does not add Primar
 
 ## Responsive Behavior
 
-- Keep Tabs single-line.
-- Preserve the 40px control height.
-- Let item widths hug their labels.
-- Use horizontal scrolling or menu overflow rather than wrapping. Menu overflow measures actual available width, not breakpoints.
+- Keep Tabs single-line and preserve the 40px control height. Let item widths hug their labels.
+- Horizontal scrolling and Menu overflow are two consuming-layout strategies; Tabs does not switch between them through a fixed viewport breakpoint or a new responsive variant.
+- Choose Menu overflow when the product needs a compact strip with the current Tab persistently visible. Choose the existing horizontal-scroll strategy when keeping the complete tab sequence available through scrolling is preferable. Do not combine both strategies in one strip.
+- When Menu overflow is chosen, calculate fit from the actual available inline size of the Tabs container and each rendered item's intrinsic width, including localized labels, icons, text-embedded counts, the localized More label/chevron, and the 24px gaps. The same viewport can produce different outcomes when the container width or content differs.
+- Re-evaluate when container width, label/count text, font, icon, language, or direction changes. The measurement/observation mechanism is runtime-owned; do not infer a particular API from Figma.
+- Never wrap. Do not use a viewport breakpoint or fixed tab-count threshold to decide how many tabs remain visible.
+- If the active Tab plus More and required spacing cannot fit, the proposed fallback is the existing horizontal-scroll strategy; owner approval is still required. Exact handling when an individual label is wider than available space remains **TBD**.
 - Do not switch to Content Switcher solely because the viewport became narrow; the semantic role must stay correct.
-- If the content model no longer fits a tablist on small screens, the product may choose an alternate navigation pattern, but that is a responsive product-pattern decision rather than a hidden Tabs variant.
+- If the content model no longer fits a tablist even with the supported overflow strategies, the product may choose an alternate navigation pattern. That is a responsive product-pattern decision, not a hidden Tabs variant.
 
 ## Accessibility Contract
 
@@ -362,6 +365,7 @@ File key: `rROD8ctH9UfPGAMrRrOzHe`
 - Figma node ID: `23486:300`
 - Component key: `d79023ff7c2575d09ea714814c8d7e75fbac1662`
 - Content property: `Items` native Slot
+- Items Slot preferred values: `_Tab Item` Component Set (`883007580c6e232e8ca2ba70a64c90ed80b73067`) and `_Tabs Overflow Trigger` Component Set (`8ffbbcf92a24d3b1883850591d2e0c9c0e5c9c8d`); shared Menu stays outside the Slot
 - Default height: `40px`
 
 ### _Tab Item
@@ -383,7 +387,7 @@ File key: `rROD8ctH9UfPGAMrRrOzHe`
 - Variant property: `State = Default / Hover / Active / Focus / Open / Open Focus`
 - Content property: `Label`
 - Variant count: `6`
-- Overflow Playground: `25556:143`
+- Overflow Playground: `25556:143` (includes LTR static specimen `25570:278`; no Direction variant)
 
 ### Documentation
 
@@ -457,8 +461,12 @@ Verify:
 - Disabled content uses `fg/disabled`;
 - RTL authoring remains visually correct;
 - legacy Contained / Chip / Size / Grid-aware / Skeleton / overflow-arrow APIs do not appear in canonical components;
-- menu-overflow snapshots reuse the original Tabs, Tab Item, Menu and Menu Item sources; no trigger when all fit; only hidden tabs in original-order menu; selected tab is promoted before More and retained on resize; original order returns when all fit;
-- trigger text/chevron match state foreground; no selected indicator or hidden count; open menu does not change strip geometry;
+- Items Slot preferred values include only the canonical `_Tab Item` and `_Tabs Overflow Trigger` sets; the shared Menu remains outside the Slot;
+- menu-overflow snapshots reuse the original Tabs, Tab Item, Menu and Menu Item sources; no trigger when all fit; only hidden tabs appear in the original-order menu; selected tab is promoted before More and retained on resize; original order returns when all fit;
+- LTR Playground specimen reads left-to-right, places More at logical End, puts its chevron after the label, and aligns the menu to the trigger's logical End; it is static authoring composition, not a Direction variant;
+- counts embedded in a Tab label are preserved verbatim in Menu Item labels; separate count objects remain TBD and are not represented by Shortcut/trailing metadata;
+- trigger text/chevron match state foreground; no selected indicator or hidden-tab count; open menu does not change strip geometry;
+- responsive strategy is consuming-layout-owned, uses measured container/item widths rather than viewport breakpoints, and never wraps; narrow fallback and individual overlong-label treatment remain explicit review/TBD items;
 - runtime QA must cover actual width, localization, count updates, RTL/LTR, narrow fallback, keyboard focus transitions and panel state preservation.
 
 ## Benchmark Evidence
