@@ -226,7 +226,7 @@ Tabs stay single-line. Keep labels concise, items Hug by default, and the existi
 
 Choose one mode per tablist; never combine horizontal scrolling and Menu overflow in the same instance. These are consuming-layout modes, not separate public components or appearance variants.
 
-Prefer `Scroll` in the `narrow` range because horizontal touch scrolling makes the full tab sequence directly discoverable without an additional menu interaction. Prefer `Menu` in `regular` / `wide` when a compact strip with the current Tab persistently visible is more useful. These are responsive defaults, not device detection. A locally constrained container may still choose `Scroll` outside `narrow` if More plus the active Tab cannot fit or scrolling is the clearer interaction.
+Prefer `Scroll` in the `narrow` range because horizontal scrolling keeps the full tab sequence directly discoverable without an additional menu interaction. Prefer `Menu` in `regular` / `wide` when a compact strip with the current Tab persistently visible is more useful. These are responsive defaults, not device detection or assumptions about touch capability. A locally constrained container may still choose `Scroll` outside `narrow` if More plus the active Tab cannot fit or scrolling is the clearer interaction.
 
 The consuming layout chooses the mode using the semantic ranges in the [Responsive Layout Specification](../../foundations/visual/responsive-layout/spec.md). Tabs does not automatically switch modes from its own fixed breakpoint. In Menu mode, the presence of the More trigger and the number of visible tabs are calculated from actual available container width and rendered item widths, not from a fixed item count or a new component breakpoint.
 
