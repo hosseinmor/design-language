@@ -622,7 +622,7 @@ The Toggle design identity, Size × State × Toggled matrix, label contract, neu
 | Figma component key | `2d44a4df734823788a122e9a9c73fec3bd6e4ff2` |
 | Figma node ID | `23083:1746` |
 | Figma variant properties | `Size` |
-| Figma content property | `Items` native SLOT; preferred values `_Tab Item` + `_Tabs Overflow Trigger`; shared Menu stays outside |
+| Figma content property | `Items` native SLOT |
 | Variant count | `3 = Small / Medium / Large` |
 | Figma sizes | `Small 32 / Medium 40 / Large 48` total control height; no XS |
 | Item content axis | `Content = Text / Icon`; keep one Content value across the control; Icon + Text intentionally unsupported |
@@ -645,7 +645,7 @@ The Toggle design identity, Size × State × Toggled matrix, label contract, neu
 | Property mapping | **Unverified** — do not infer runtime prop names or DOM/ARIA roles from Figma |
 | Storybook | **Unregistered** |
 | Code Connect | **No registered mapping** |
-| Last Figma verification | 2026-12-16 |
+| Last Figma verification | 2026-10-15 |
 
 The Content Switcher design identity, three-size parent model, native Items Slot, State × Content internal Item model, fill-based sizing, Text/Icon boundary, selected treatment, semantic foreground mapping, equal-width composition, responsive rule, RTL behavior, and accessibility contract are verified in `../design-system/components/content-switcher.md`. Runtime API, exact DOM/ARIA and keyboard implementation, Storybook identity, and Figma-to-code property mapping remain deliberately unverified until the owning runtime source is registered.
 
@@ -660,7 +660,7 @@ The Content Switcher design identity, three-size parent model, native Items Slot
 | Figma component | `Tabs` |
 | Figma component key | `d79023ff7c2575d09ea714814c8d7e75fbac1662` |
 | Figma node ID | `23486:300` |
-| Figma content property | `Items` native SLOT |
+| Figma content property | `Items` native SLOT; preferred values `_Tab Item` + `_Tabs Overflow Trigger`; shared Menu stays outside |
 | Canonical appearance | Line only |
 | Canonical size | 40px |
 | Item spacing | `24px` owned by Tabs; Text/Text + Icon use `0px` inline padding |
@@ -688,7 +688,7 @@ The Content Switcher design identity, three-size parent model, native Items Slot
 | Property mapping | **Unverified** — do not infer runtime prop names, DOM/ARIA roles, route behavior, activation mode, or overflow algorithm from Figma |
 | Storybook | **Unregistered** |
 | Code Connect | **No registered mapping** |
-| Last Figma verification | 2026-10-15 |
+| Last Figma verification | 2026-12-16 |
 
 The Tabs design identity, line-only v1 appearance, native Items Slot composition and preferred values, Content × State internal Item model, 40px density, zero-inline-padding + 24px parent-gap layout, Text/Text+Icon/Icon-only content modes, selected/focus treatment, measured-width overflow behavior, static RTL/LTR authoring examples, count-preservation boundary, Content Switcher/navigation/filter boundaries, RTL behavior, and accessibility contract are verified in `../design-system/components/tabs.md`. Runtime API, exact DOM/ARIA implementation, activation mode, routing integration, responsive measurement mechanism, Storybook identity, and Figma-to-code mapping remain deliberately unverified until the owning runtime source is registered.
 
