@@ -657,7 +657,7 @@ The Content Switcher design identity, three-size parent model, native Items Slot
 | DS component | Tabs |
 | Knowledge document | `../design-system/components/tabs.md` |
 | Figma file key | `rROD8ctH9UfPGAMrRrOzHe` |
-| Figma component | `Tabs / Default` |
+| Figma component | `Tabs` |
 | Figma component key | `d79023ff7c2575d09ea714814c8d7e75fbac1662` |
 | Figma node ID | `23486:300` |
 | Figma content property | `Items` native SLOT |
@@ -676,7 +676,7 @@ The Content Switcher design identity, three-size parent model, native Items Slot
 | Interaction treatment | Hover = foreground-only; Active = `fg/primary` + 2px `line/emphasis` bottom indicator; Selected = `fg/primary` + 2px `line/accent` bottom indicator; no Hover/Active backgrounds |
 | Shared tablist line | 1px `line/default` |
 | Focus | shared `focus/default` outer ring with 1px surface gap; Selected Focus authored explicitly |
-| Overflow | no wrap; runtime horizontal scroll/equivalent mechanism; no canonical Previous/Next arrow API |
+| Overflow | no wrap; horizontal scroll or menu overflow; internal `_Tabs Overflow Trigger` node `25555:222`, key `8ffbbcf92a24d3b1883850591d2e0c9c0e5c9c8d`, `State / Label`, 6 variants; compose shared Menu outside strip; Playground `25556:143`; exact runtime implementation unverified |
 | Counter | legacy Tag-based counter removed; wait for validated Badge/count primitive and repeated need |
 | RTL | no RTL variant; logical reading-order composition |
 | Content Switcher boundary | Tabs = peer content panels; Content Switcher / Segmented Control = alternate representations/modes of same content |
