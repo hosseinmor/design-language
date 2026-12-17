@@ -32,7 +32,7 @@ Absent regions collapse without reserved whitespace, except explicitly reserved 
 
 ## Presentation and direction
 
-The main Message has Presentation (Bubble / Plain), Alignment (Start / End) and Direction (RTL / LTR) axes. RTL is the canonical authoring direction. Start is right in RTL and left in LTR; End is the opposite. Text direction and alignment within Content remain independent from container placement.
+The main Message has Presentation (Bubble / Plain), Alignment (Start / End), Direction (RTL / LTR) and Width (Hug / Fill) axes. Bubble supports Hug and Fill; Plain uses Fill only. RTL is the canonical authoring direction. Start is right in RTL and left in LTR; End is the opposite. Text direction and alignment within Content remain independent from container placement.
 
 For AI conversations, the proposed default composition is a neutral user Bubble and full-width Plain assistant response. Human conversations can use two-sided bubbles; team threads can use Plain messages with identity and metadata.
 
@@ -40,19 +40,23 @@ Use existing typography, semantic surface, foreground, spacing and radius founda
 
 ## Responsive design intent
 
-- Short Bubble content hugs its content; do not make every message fill its lane.
-- For ordinary human chat, use a maximum Bubble width of 80% of the available conversation lane, capped at 480px.
-- Where narrow space or attachments require additional room, the Bubble may expand up to available lane width, subject to the same 480px cap. This is a content/available-space consideration, not a new breakpoint or token. The precise conditions for that exception remain open.
-- Plain uses the available assigned width. The surrounding conversation pattern owns any broader readable-column constraint.
+- Short Bubble content remains content-hugging; do not make every message fill its lane.
+- The Message exposes `Width=Hug` and `Width=Fill`. Use Hug for short Bubble content. Use Fill when text must wrap or Reply / Attachments need the assigned lane.
+- Ordinary Bubble messages use an assigned lane up to 80% of the conversation lane. When narrow space or attachment content requires more room, the parent may assign the full available lane. The Bubble Fill Surface is capped at 480px.
+- The surrounding conversation layout owns the 80% / full-lane track and any broader readable-column constraint. Message adds no viewport breakpoint or new token.
+- Plain uses `Width=Fill` only and occupies the width assigned by its parent.
 - Avoid horizontal overflow of ordinary message content; genuinely two-dimensional content may use a local overflow region according to the existing accessibility contract.
 
-### Figma authoring gap
+### Figma authoring contract
 
-The standalone Bubble Surface master has a 480px maximum; complete Message masters retain the 360px lane / 288px nested Surface authoring default. The default Bubble text retains its 264px maximum to preserve ordinary Hug behavior. The redundant Content Slot maximum has been removed. For explicitly sized direct Surface instances, replace the default text with a Fill text node in the Content Slot; the 384px and 480px surfaces were measured with 360px and 456px content respectively. The default complete Message was checked after this change: no new overflow was observed in the existing 320px, 480px and 720px long-text specimens, but the complete Message at 240px still has a 288px Surface and overflows. Do not treat explicit direct-Surface composition as automatic nested-instance reflow. Do not introduce a width variant or token merely to hide this gap. A further temporary complete-Message test (RTL/LTR, 240px/360px, text, attachment-only and reply) checked Hug reply/attachment slots with replacement content. It did not resolve the 288px Surface at 240px and introduced content-fit failures in the test. All experimental master changes were reverted.
+The canonical Message set preserves the original eight variant component identities and adds four Bubble Fill variants. It now has 12 variants: Bubble uses Width=Hug / Fill across both alignments and directions; Plain uses Width=Fill only. Width is a Message-level variant axis because it controls the nested Surface sizing as well as the message composition.
 
-**Additional parent-driven reflow diagnostic (2026-12-17):** In an actual Auto Layout parent, a Message instance set to Fill becomes 240px wide, but its nested Bubble Surface remains 288px when that Surface is Hug. A diagnostic clone configured with Surface Fill, Content/Reply/Attachments slots Fill, and the nested Reply Preview and Attachment instances Fill reflowed to a 240px Surface and 216px inner slots, with no measured overflow. The same Fill configuration expands short content from a 52px Hug Surface to the 288px cap in a 360px lane. A five-column 80% Grid track also does not constrain a 228px Hug Surface to its 192px cell. The live Plain Surface masters also have Reply and Attachments slots fixed at 360px (Content alone is Fill); these require correction in any Fill architecture. These tests establish the trade-off: the tested native Figma layouts do not combine content-hugging with automatic parent-relative width clamping. The unresolved owner choices are (a) use Fill as the default Bubble width and accept full-width short messages, or (b) approve a Message-level Width mode (Hug / Fill), implemented as a variant axis or separate responsive wrapper, preserving the current default but requiring designers to select Fill for narrow or attachment-heavy contexts. No width property, variant, token, breakpoint, or master change is approved by this diagnostic. See the non-normative [Master reflow architecture exploration](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25754-2183). Use direct Surface authoring with explicit lane constraints for narrow compositions; the complete nested Message reflow remains an explicit authoring gap, not an approved width exception. The [240px full-composition specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25725-6309) combine direct Identity, Bubble Surface, Metadata and Actions instances in RTL and LTR. Both lanes measure 240px, with 216px Content and Attachment slots and no measured horizontal overflow. This is an explicit authoring workaround, not automatic resizing of the nested Message master.
-
-Plain Surface Content slots are FILL in both RTL and LTR masters, but Reply and Attachments slots remain FIXED at 360px; their nested Reply Preview and Attachment instances are Fill. The earlier direct Surface specimens at 240px, 320px and 480px did not establish parent-driven reflow of those fixed slot containers. If the Fill architecture is approved, both slots must become FILL in both Plain directions as well as in Bubble. This is a live Figma authoring contract gap, not runtime evidence.
+- **Width=Hug (Bubble):** preserves the existing content-hugging Surface and default text cap (264px) / nested Surface cap (288px at the 360px authoring default). Use for short content; do not rely on it to wrap long text or constrain Reply / Attachments in narrow lanes.
+- **Width=Fill (Bubble):** uses the internal `_Conversation Message / Bubble Surface · Fill` dependency. The Surface and Reply / Content / Attachments slots reflow to the assigned lane. The Fill Surface maximum is 480px. The Reply slot is stretch-enabled; Content and Attachments retain stretchable insertion.
+- **Plain:** remains Width=Fill. Reply and Attachments slot insertion is stretch-enabled in both directions; the 240px full-composition instance was measured with all three slots fitting the assigned width.
+- In Figma, set the Message instance itself to Fill in its parent Auto Layout / Grid, then select Width=Hug or Width=Fill. The parent conversation lane assigns the 80% ordinary track or the full available track for expanded / attachment-heavy cases. Figma does not switch Hug / Fill automatically; the author chooses the mode explicitly.
+- Measured Figma specimens: 240px lane → 192px Message / Surface at 80%, or 240px at full width (216px inner slots); 360px lane → 288px at 80% (264px inner content); 720px lane → 576px at 80%, with the Bubble Surface capped at 480px (456px inner content). Short Hug content measured 52px in a 240px lane.
+- These are Figma authoring measurements, not runtime, browser reflow or assistive-technology parity evidence. The earlier direct-Surface workaround and its 240px overflow diagnostic are retained as historical evidence in the [Figma exploration](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25754-2183); they are superseded by the current Message-level Width contract.
 
 ## Reply versus Quote
 
@@ -74,7 +78,7 @@ The existing Preview slot property on Image was disconnected from its editable v
 
 ### Figma authoring discoverability
 
-The main Message exposes its existing Identity, Surface, Metadata and Actions nested instances in all eight variants. Designers can configure Name/Visual, Reply/Content/Attachments and visibility, Timestamp/Edited/Status, and Actions Slot from the exposed instance groups. Keep nested Presentation and Direction aligned with the parent axes; their independent exposure is an authoring caveat, not a new design axis. No component key, variant count, or default visibility changed.
+The main Message exposes its Identity, Surface, Metadata and Actions nested instances in all twelve variants. Designers can configure Name/Visual, Reply/Content/Attachments and visibility, Timestamp/Edited/Status, and Actions Slot from the exposed instance groups. Width is selected on Message; keep nested Presentation and Direction aligned with the parent axes. The original eight component identities and keys are preserved; four Bubble Fill variants were added. Default visibility is unchanged.
 
 ## Metadata, actions and lifecycle
 
@@ -114,11 +118,11 @@ The above are design specimens rather than wired interaction or runtime evidence
 
 Follow the shared responsive and zoom, focus, keyboard and dynamic-content guidance. Preserve reading order, access to essential actions, and meaningful mixed-direction content; a hover-only tooltip cannot be the sole way to obtain essential truncated information. Do not announce every animation/streaming frame or move focus merely because status updates.
 
-Remaining review: complete Message narrow/wide reflow; owner review of proposed action placement, source navigation and inline editing; verify keyboard/touch/focus access, selected feedback and rich-content editing; Quote Block LTR authoring; comprehensive visual regression and usage examples. Runtime and assistive-technology testing have not been performed.
+Remaining review: owner review of proposed action placement, source navigation and inline editing; verify keyboard/touch/focus access, selected feedback and rich-content editing; Quote Block LTR authoring; comprehensive visual regression and usage examples. Responsive Figma authoring reflow is addressed by Width=Hug / Fill. Runtime and assistive-technology testing have not been performed.
 
 ## Figma documentation organization
 
-The current 2528px documentation frame follows the reviewed presentation-width baseline, with the original eight-variant Message set and an adjacent labeled axes/properties panel, source-linked Playground examples, and the six original internal component sets in Anatomy & composition. Usage notes remain concise; supplementary experiments and superseded diagnostics are grouped separately. Master node IDs, component keys and existing variant counts were preserved. The main set retains its unpublished underscore name. This organization does not imply publication approval or a global change to the presentation standard.
+The current 2528px documentation frame follows the reviewed presentation-width baseline, with the 12-variant Message set (original eight identities plus four Bubble Fill variants) and an adjacent labeled axes/properties panel, source-linked Playground examples, and the six original internal component sets in Anatomy & composition. Usage notes remain concise; supplementary experiments and superseded diagnostics are grouped separately. The original eight variant component IDs and component keys were preserved; four Bubble Fill variants were added. Existing default visibility remains unchanged. The main set retains its unpublished underscore name. This organization does not imply publication approval or a global change to the presentation standard.
 
 ## Live Figma references
 
@@ -128,6 +132,7 @@ The current 2528px documentation frame follows the reviewed presentation-width b
 - [Message Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25599-499)
 - [Reply and Quote composition](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25688-1479)
 - [Responsive authoring examples](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25697-4109)
+- [Responsive behavior · Width=Hug / Width=Fill](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25784-2479)
 - [Action access specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-4675)
 - [Reply navigation specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-5171)
 - [Inline editing specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-5263)
