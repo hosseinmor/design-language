@@ -1,0 +1,140 @@
+---
+id: design-system.component.composer
+collection: design-system
+type: component
+title: Composer
+summary: Composer captures conversational messages and keeps reply context separate from editable quoted content.
+knowledge_state: verified
+document_maturity: draft
+design_status: draft
+design_maturity: usable-for-product-testing
+related:
+  - design-system.component.textarea
+  - design-system.component.rich-text-editor
+  - design-system.component.icon-button
+---
+
+# Composer
+
+## Scope and maturity
+
+Composer is the product-independent message composition surface for human
+conversation, team communication, and AI-assisted conversation. It is not a
+variant of Textarea or Rich Text Editor. The Reply/Quote split below was
+approved for the design direction on 2026-12-17. This draft records that
+decision and its current Figma representation; it does not certify the
+complete Composer contract, publication readiness, or runtime parity.
+
+Keep Textarea, Rich Text Editor, and File Uploader contracts unchanged. Reuse
+the existing semantic color, typography, spacing, radius and Icon Button
+foundations rather than creating component-specific tokens.
+
+## Reply and Quote — approved design decision
+
+A reply and a quotation have different meanings. Their visual treatment
+must preserve that distinction.
+
+| Concern | Reply context | Quote block |
+| --- | --- | --- |
+| Intent | Respond to a source message | Include selected content in a new message |
+| Placement | Independent preview immediately above the editable Composer surface | Inside the editable message content |
+| Content | Source attribution and a compact excerpt; not editable as draft text | Quoted text, editable as part of the draft |
+| Removal | Explicit dismiss action removes the reply association only | Remove or edit the quotation through editing the draft |
+| Sent meaning | Association with the original message remains distinct from the new message body | Quoted content remains part of the new message body |
+
+### Reply Preview
+
+- Compose the detached preview as a sibling of the editable Composer
+  surface, directly above it in the same message-composition region.
+- The preview has a source label, a compact excerpt, and a dismiss action.
+  Dismissing it must preserve the draft text, quotes, attachments, and
+  other unrelated context.
+- A long excerpt may be visually truncated in the preview; truncation is
+  not a modification of the original message.
+- Its presence is optional; when absent it contributes no empty row.
+- A reply is not a thread-navigation pattern and does not imply a
+  separate conversation or product-specific business rule.
+
+### Quote Block
+
+- A quotation is part of the editable message body, not a removable
+  attachment, external reply preview, or separate input field.
+- Distinguish the quote from surrounding authored text with a neutral
+  inline-start marker and secondary foreground, not an elevated card.
+- Quoted text can wrap to available width. Editing or removing it must
+  preserve surrounding draft content.
+- Preserve the quote's distinction from newly authored text in the sent
+  message. The exact editor data model, serialization and commands are
+  runtime-owned and not prescribed here.
+- Do not require a separate dismiss button for an editable quote block.
+
+### Combined use
+
+Reply Preview and Quote Block can coexist. Reply Preview stays outside
+the editable surface; Quote Block stays within the message body. Neither
+creates a new Composer interaction state or a variant axis. Existing
+attachment, reference, action and text regions remain separate in the
+authoring composition. The selection-triggered Reply/Quote action on a
+source message belongs to conversation-message interaction; its placement
+and behavior are not finalized by this document.
+
+## Figma representation — draft, verified 2026-12-17
+
+Source: [Composer exploration and masters](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25578-36).
+[Approved Reply & Quote Playground](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-3020).
+
+| Editable source | Representation |
+| --- | --- |
+| [Composer](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25578-137) | Existing `_Composer` set and all six interaction states preserved. |
+| [Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25652-1660) | Selected `Appearance=Detached` in the unpublished exploration set. The other appearance variants are historical alternatives, not approved choices. |
+| [Quote Block](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-1669) | Unpublished `_Quote Block` internal component, editable text property. |
+
+The selected Reply specimen uses a neutral outlined default surface, no
+elevation, 48px height, existing Large radius, compact 12/16 typography,
+and the existing Ghost XS close Icon Button. The current composition has
+6px separation from the Composer surface. These are current editable
+specimen values, not a new token family. Quote uses the existing
+Body/Compact/SM text style (14/20), secondary foreground, a 2px neutral
+marker, and 8px spacing; text grows vertically with available width.
+
+For Figma authoring, optional `Show quote` and `Quote blocks` Slot are
+present across the existing six states, immediately before the existing
+Message Input. This models inline quote content without replacing the
+existing `Filled`, `Placeholder`, or `Value` properties. Converting
+the existing input frame itself to a Slot was tested and did not preserve
+the Value text override. The sibling slot is therefore an authoring
+workaround inside the same editable surface; it does not define the
+runtime document structure or restrict where a real editor can place
+quotes within the message.
+
+The previous in-surface `Reply` Slot remains solely to preserve the
+historical exploration specimens; it is not the selected Reply
+composition. New design examples use the detached preview outside the
+Composer surface. Remove or migrate the legacy authoring path during
+finalization, rather than treating it as an approved option.
+
+Visual and structural instance QA: detached Reply, inline Quote, combined
+Reply + Quote at 376px, and combined compositions at 320px and 640px.
+The 320px specimen wraps a longer quotation to three lines without
+truncating it; the reply excerpt truncates independently. No runtime
+or accessibility execution test is claimed.
+
+## Open decisions and publication gates
+
+The following are unresolved and should not be inferred from the current
+Figma samples:
+
+- Complete Composer state, content, and action contracts, including
+  disabled/validation behavior of optional quote and reply content,
+  attachment/reference combinations, and generation/stop behavior.
+- Exact editor content insertion/removal commands, quote-only submission,
+  multiple quotes, source attribution and source-message availability.
+- Long-draft growth, overflow, maximum height and narrow/mobile treatment.
+- Final Figma authoring cleanup, LTR and appearance-mode QA, keyboard
+  and accessibility review, and publication readiness.
+- Runtime implementation, exact editor API, storage and serialization,
+  Storybook parity, and executable tests remain outside this design task.
+
+The design direction is approved for the Reply/Quote split; the full
+component remains Draft and must not be used as an accessibility
+retrieval stop signal.
