@@ -83,7 +83,7 @@ All public Chip sets share the same control recipe:
 
 Persistent meaning (`Selected`, `Applied`), transient interaction (`State`) and popup visibility (`open`) are independent. **Opening does not change Chip surface colors.** For Disclosure, only the Chevron direction changes through an exposed nested `Chevron / Open` control (not a parent Variant axis); for Removable, no separate Figma Open control or visual treatment is needed.
 
-The current family intentionally has no public `Type=Filter/Input/Suggestion` axis and no public `Color` axis.
+The current family intentionally has no public `Type=Filter/Input/Suggestion` axis and no public `Color` axis. Removable has no `Appearance` axis.
 
 ## Public Figma Model
 
@@ -139,7 +139,7 @@ Rules:
 - Variant count: `15 = 3 Size × 5 State`
 - Trailing remove affordance: mandatory
 
-Purpose: represent a **committed value/object** that can be removed. Because the value is already committed, Removable uses the same Accent value treatment as other committed/selected Chip states.
+Purpose: represent a **committed value/object** that can be removed. Committed values use a neutral filled, borderless treatment. Commitment alone does not require Accent; the presence of the value and the mandatory remove affordance communicate its role. Accent remains the persistent state treatment of Selectable Selected and Disclosure Applied. Removable has no Appearance or Color axis.
 
 Examples:
 
@@ -150,7 +150,7 @@ Examples:
 
 #### Leading visual
 
-The optional leading visual may be an icon or avatar when the value benefits from recognition. Keep this as content composition; do not add an Icon/Avatar variant axis unless geometry later requires it.
+The optional leading visual may be an icon or avatar when the value benefits from recognition. Use `fg/secondary` for monochrome leading icons in enabled states and `fg/disabled` when disabled; do not recolor avatar imagery. In Figma, swapping the nested icon can restore the icon source's default foreground instead of inheriting the previous glyph override. Verify the semantic foreground after each swap and apply a consuming-instance color override where needed; keep the instance linked. Keep this as content composition; do not add an Icon/Avatar variant axis unless geometry later requires it.
 
 #### Detail
 
@@ -333,7 +333,7 @@ or
 
 `[ Word · متوسط × ] [ Excel · پیشرفته × ]`
 
-The owning input/picker controls creation, validation, keyboard navigation, ordering, and collection behavior.
+The owning input/picker controls creation, validation, keyboard navigation, ordering, and collection behavior. Composer references, recipients, selected skills, software with proficiency, applied removable filter values, and tokenized input all use the same Removable appearance. An applied filter trigger can retain its own Disclosure Applied treatment; individual committed removable values do not require Accent.
 
 ## Software Lifecycle
 
@@ -385,13 +385,15 @@ Current mappings:
 - Disclosure applied default/focus: `surface/accent-muted + line/accent + fg/accent`;
 - Disclosure applied hover: `surface/accent-muted-hover + line/accent + fg/accent`;
 - Disclosure applied active: `surface/accent-muted-active + line/accent + fg/accent`;
-- Removable default/focus: `surface/accent-muted + line/accent + fg/accent`;
-- Removable hover: `surface/accent-muted-hover + line/accent + fg/accent`;
-- Removable active: `surface/accent-muted-active + line/accent + fg/accent`;
-- disabled: shared disabled foreground/line/surface treatment;
+- Removable default/focus: `surface/neutral-muted`, no border;
+- Removable hover: `surface/neutral-muted-hover`, no border;
+- Removable active: `surface/neutral-muted-active`, no border;
+- Removable enabled foreground: Label `fg/primary`; Detail, Divider, monochrome Leading visual and Remove icon `fg/secondary`;
+- Removable disabled: `surface/disabled` and `fg/disabled`, no border; Remove retains its independent disabled treatment;
+- other Chip disabled states: shared disabled foreground/line/surface treatment;
 - focus: preserve the underlying persistent state and add the shared focus effect.
 
-Structured Chip colors must stay in their semantic family: default/unselected/unapplied and Action use `surface/default` with transparent Hover/Active overlay; Selected Selectable and Applied Disclosure use their direct semantic state tokens. Removable has a stable committed Accent base, while Hover/Active feedback is applied to **Body only**, leaving the separate Remove control unchanged. **Open never alters a Chip surface color or Focus ring.**
+Structured Chip colors must stay in their semantic family: default/unselected/unapplied and Action use `surface/default` with transparent Hover/Active overlay; Selected Selectable and Applied Disclosure use their direct semantic state tokens. Removable has a stable neutral committed base. Body Hover/Active drives the whole-Chip neutral surface state; the separate Remove control retains its own local transparent Hover/Active feedback and does not change the root state. **Open never alters a Chip surface color or Focus ring.**
 
 Do not:
 
@@ -600,7 +602,7 @@ Verify:
 - radius is the shared Full variable for the current Chip direction;
 - State is Default / Hover / Active / Focus / Disabled;
 - Selectable has persistent Selected and uses a leading ✓ at logical Start, never ×;
-- Removable always has ×, optional Detail / leading visual, independent Body/Remove visual feedback, and no Figma Open property;
+- Removable always has ×, optional Detail / leading visual, independent Body/Remove visual feedback, neutral borderless treatment in all states, and no Figma Open or Appearance property;
 - Removable body-action capability does not create invalid nested-button semantics;
 - Disclosure has persistent Applied, optional Summary, and mandatory chevron;
 - Disclosure exposes a nested Chevron/ Open false/true control that changes only the icon orientation; runtime owns independent expanded state. Removable has no visual Open property;
