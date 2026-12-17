@@ -51,7 +51,9 @@
     "design-system.component.choice-group",
     "design-system.component.coachmark",
     "design-system.component.combo-button",
+    "design-system.component.composer",
     "design-system.component.content-switcher",
+    "design-system.component.conversation-message",
     "design-system.component.date-input",
     "design-system.component.date-picker",
     "design-system.component.dialog",
@@ -1388,6 +1390,36 @@
       "type": "related"
     },
     {
+      "from": "design-system.component.composer",
+      "to": "design-system.component.chip",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.component.file-uploader",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.component.icon-button",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.component.menu",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.component.rich-text-editor",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.component.textarea",
+      "type": "related"
+    },
+    {
       "from": "design-system.component.content-switcher",
       "to": "design-system.component.tabs",
       "type": "related"
@@ -1400,6 +1432,21 @@
     {
       "from": "design-system.component.content-switcher",
       "to": "design-system.reference.component-mapping",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.conversation-message",
+      "to": "design-system.accessibility.responsive-and-zoom",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.conversation-message",
+      "to": "design-system.component.icon-button",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.conversation-message",
+      "to": "design-system.component.toggle-button",
       "type": "related"
     },
     {
