@@ -5,9 +5,10 @@ type: component
 title: Composer
 summary: Composer captures conversational messages and keeps reply context separate from editable quoted content.
 knowledge_state: verified
-document_maturity: draft
+document_maturity: reviewed
 design_status: draft
 design_maturity: usable-for-product-testing
+last_reviewed: '2026-12-17'
 related:
   - design-system.component.textarea
   - design-system.component.rich-text-editor
@@ -15,6 +16,14 @@ related:
   - design-system.component.chip
   - design-system.component.file-uploader
   - design-system.component.menu
+  - design-system.accessibility.component-authoring-contract
+  - design-system.accessibility.core
+  - design-system.accessibility.forms
+  - design-system.accessibility.keyboard-navigation
+  - design-system.accessibility.focus-management
+  - design-system.accessibility.screen-reader-semantics
+  - design-system.accessibility.dynamic-content-and-feedback
+  - design-system.accessibility.pointer-touch-and-gestures
 ---
 
 # Composer
@@ -23,10 +32,17 @@ related:
 
 Composer is the product-independent message composition surface for human
 conversation, team communication, and AI-assisted conversation. It is not a
-variant of Textarea or Rich Text Editor. The Reply/Quote split below was
-approved for the design direction on 2026-12-17. This draft records that
-decision and its current Figma representation; it does not certify the
-complete Composer contract, publication readiness, or runtime parity.
+variant of Textarea or Rich Text Editor. **Reviewed design scope — 2026-12-17.** The `document_maturity: reviewed`
+status applies to the bounded design contract recorded here: the generic
+component boundary; Reply/Quote distinction and composition; the single
+content-add entry and action placement; reuse of existing shared components;
+and the current editable Figma structure and documented visual QA.
+
+`design_status: draft` and `design_maturity: usable-for-product-testing`
+remain intentional. The full interaction model and component-specific
+accessibility contract are not complete. Reviewed document maturity does
+not certify Figma Library publication, runtime implementation, Storybook
+parity, or accessibility conformance.
 
 Keep Textarea, Rich Text Editor, and File Uploader contracts unchanged. Reuse
 the existing semantic color, typography, spacing, radius and Icon Button
@@ -133,7 +149,7 @@ archive. Structural inspection of the active Playground found no
 Composer with redundant Add/Attach/Image toolbar entries. The reference
 Chip appearance update is tracked independently in [PR #72](https://github.com/hosseinmor/design-language/pull/72); see the reference composition verification below.
 
-## Figma representation — draft, verified 2026-12-17
+## Figma representation — approved design scope, verified 2026-12-17
 
 Source: [Composer / Documentation](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-2175) on the `Composer` page.
 [Curated Playground](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-2221).
@@ -359,6 +375,34 @@ is illustrative. Actual caret, keyboard, focus, scroll and reflow
 behavior remain untested. Further accessibility and appearance QA are
 open. No proposal here supersedes the approved Reply/Quote split.
 
+## Accessibility status and retrieval boundary
+
+Composer is a composite interactive component. Its visual authoring assets
+and bounded design composition have been reviewed, but the component-specific
+accessibility contract has not. **This document is not an accessibility
+retrieval stop signal**, even though its bounded design documentation is
+reviewed.
+
+For Composer design, implementation, or accessibility review, follow the
+[Accessibility Task Router](../../accessibility/router.md) and
+[Component Accessibility Authoring Contract](../../accessibility/component-accessibility-authoring-contract.md).
+Load the applicable specialized guidance, including [Accessibility Core](../../accessibility/core.md),
+[Accessible Forms](../../accessibility/forms.md),
+[Keyboard Navigation](../../accessibility/keyboard-navigation.md),
+[Focus Management](../../accessibility/focus-management.md),
+[Screen Reader Semantics](../../accessibility/screen-reader-semantics.md),
+[Dynamic Content and Feedback](../../accessibility/dynamic-content-and-feedback.md),
+and [Pointer, Touch, and Gestures](../../accessibility/pointer-touch-and-gestures.md).
+The composed [Icon Button](icon-button.md), [Menu](menu.md), [Chip](chip.md),
+and [File Uploader](file-uploader.md) retain ownership of their own
+component contracts.
+
+Do not infer Composer-specific roles, accessible names, state semantics,
+keyboard shortcuts, focus movement, announcements, target sizing, or
+cancellation behavior from the visual Figma specimens. Resolve and document
+applicable behavior through owner review before promoting the accessibility
+contract.
+
 ## Open decisions and publication gates
 
 The following are unresolved and should not be inferred from the current
@@ -377,5 +421,13 @@ Figma samples:
 The approved design scope is the editable Figma assets, Reply/Quote
 composition, single content-add entry, and reuse of the canonical
 Removable Chip for References. The remaining behavior proposals are
-not approved by this asset finalization. The full component remains
-Draft and must not be used as an accessibility retrieval stop signal.
+not approved by this asset finalization.
+
+The maturity fields describe separate dimensions: `document_maturity: reviewed`
+records review of the bounded design documentation; `design_status: draft`
+records that the full component design is still in progress; and
+`design_maturity: usable-for-product-testing` describes the current asset's
+product-testing readiness. None implies Library publication, runtime
+implementation, or accessibility certification. Keep the accessibility
+retrieval path open until the applicable component-specific contract is
+defined, reviewed, and free of blocking known gaps.
