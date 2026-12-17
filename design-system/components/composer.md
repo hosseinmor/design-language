@@ -78,6 +78,58 @@ authoring composition. The selection-triggered Reply/Quote action on a
 source message belongs to conversation-message interaction; its placement
 and behavior are not finalized by this document.
 
+## Content entry and action placement — approved design decision
+
+Composer supports one visible content-add entry point by default. Choose its
+trigger according to the available content-add capabilities, not the
+number of supported file types.
+
+| Available content-add capabilities | Recommended entry |
+| --- | --- |
+| File attachment only | Direct paperclip Icon Button |
+| Reference insertion only | A recognizable direct action for adding references |
+| Multiple distinct content-add commands | Plus Icon Button opening the existing Menu |
+
+When the file picker accepts images, do not add a redundant image command
+solely because images are a distinct file format. Separate commands are
+appropriate only when they represent genuinely different workflows, such
+as capture versus file selection. The consuming product owns the supported
+commands, labels, permissions, and actual pickers.
+
+Keep content addition, voice input, and submission distinct:
+
+- Start actions: content-add entry, and optional independent tools or
+  context controls when justified by the consuming experience.
+- End actions: optional voice input or other actions related to message
+  submission.
+- Primary Action: Send / Stop as appropriate to the existing composition.
+
+The representative advanced toolbar is Plus + Mic + Send. Do not present
+Plus, paperclip, and image together as redundant default entry points.
+A voice input action is not a content-add menu item by default.
+
+Use the existing [Icon Button](icon-button.md) and [Menu](menu.md)
+components. The plus trigger is a low-emphasis icon-only menu trigger
+with a meaningful accessible name and Tooltip (for example, Add content).
+Follow the existing Menu disclosure, keyboard, focus and dismissal
+contracts; the labeled Menu Button component is not required for this
+icon-only composition. Menu commands remain commands, not a Select value.
+The floating Menu must not change the Composer's editable surface size.
+Popup placement, collision handling, and executable behavior remain
+runtime responsibilities. The expanded Figma specimen illustrates the
+Menu above the Composer, aligned to the logical Start add action.
+
+**Figma reconciliation (2026-12-17):** the existing Start/End action
+Slots, Primary Action, all six State variants, and master identity are
+unchanged. The active Playground's advanced and reference specimens now
+use one Add trigger; the attachment-only specimen uses a direct
+paperclip. A source-linked [expanded Menu specimen](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25712-3683)
+uses the canonical Menu and Menu Items for illustrative file and
+reference commands. The prior multi-entry exploration remains in the
+archive. Structural inspection of the active Playground found no
+Composer with redundant Add/Attach/Image toolbar entries. The reference
+Chip appearance review remains a separate, unresolved dependency.
+
 ## Figma representation — draft, verified 2026-12-17
 
 Source: [Composer / Documentation](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-2175) on the `Composer` page.
