@@ -48,7 +48,7 @@ Use existing typography, semantic surface, foreground, spacing and radius founda
 
 ### Figma authoring gap
 
-The standalone Bubble Surface master has a 480px maximum; complete Message masters retain the 360px lane / 288px nested Surface authoring default. The default Bubble text retains its 264px maximum to preserve ordinary Hug behavior. The redundant Content Slot maximum has been removed. For explicitly sized direct Surface instances, replace the default text with a Fill text node in the Content Slot; the 384px and 480px surfaces were measured with 360px and 456px content respectively. The default complete Message was checked after this change: no new overflow was observed in the existing 320px, 480px and 720px long-text specimens, but the complete Message at 240px still has a 288px Surface and overflows. Do not treat explicit direct-Surface composition as automatic nested-instance reflow. Do not introduce a width variant or token merely to hide this gap.
+The standalone Bubble Surface master has a 480px maximum; complete Message masters retain the 360px lane / 288px nested Surface authoring default. The default Bubble text retains its 264px maximum to preserve ordinary Hug behavior. The redundant Content Slot maximum has been removed. For explicitly sized direct Surface instances, replace the default text with a Fill text node in the Content Slot; the 384px and 480px surfaces were measured with 360px and 456px content respectively. The default complete Message was checked after this change: no new overflow was observed in the existing 320px, 480px and 720px long-text specimens, but the complete Message at 240px still has a 288px Surface and overflows. Do not treat explicit direct-Surface composition as automatic nested-instance reflow. Do not introduce a width variant or token merely to hide this gap. A further temporary complete-Message test (RTL/LTR, 240px/360px, text, attachment-only and reply) checked Hug reply/attachment slots with replacement content. It did not resolve the 288px Surface at 240px and introduced content-fit failures in the test. All experimental master changes were reverted. Use direct Surface authoring with explicit lane constraints for narrow compositions; the complete nested Message reflow remains an explicit authoring gap, not an approved width exception.
 
 Plain Surface Reply, Content and Attachments slots fill the assigned width; their default contents fit in fresh direct Surface specimens in RTL and LTR at 240px, 320px and 480px. This is measured Figma geometry, not runtime verification. Custom slot content still requires composition-specific checks.
 
@@ -63,6 +63,16 @@ Quote Block is authored message content, not a reference preview. Reuse the exis
 ## Attachments
 
 Persisted file and image content uses the Attachments slot. Upload, progress, retry and draft removal belong to the authoring flow. Sent attachment operations are supplied by the consuming product. Attachment-only and multiple-attachment composition are supported in the design. Essential truncated filenames require a usable full-information path.
+
+### Figma attachment authoring and Composer boundary
+
+Live Composer Attachment Preview (node 25635:863) uses Selected / Uploading / Ready / Error, a 168px default width, 32px media slot and muted surface. Persisted Message Attachment (node 25592:836) uses File / Image, a 264px default width, 48px image preview and outlined default surface. Both use 8px padding and 6px radius. Keep the contextual geometry and lifecycle separate; do not merge them merely because they represent the same file. Draft remove/upload retry belong to Composer; persisted operations such as open/download belong to the consuming message product. No change was made to Composer.
+
+The existing Preview slot property on Image was disconnected from its editable visual node. It is now connected to a real 48×48 Slot with the original placeholder retained inside it. The property ID is preserved. Fresh thumbnail replacement and existing image-instance preservation were checked in Figma.
+
+### Figma authoring discoverability
+
+The main Message exposes its existing Identity, Surface, Metadata and Actions nested instances in all eight variants. Designers can configure Name/Visual, Reply/Content/Attachments and visibility, Timestamp/Edited/Status, and Actions Slot from the exposed instance groups. Keep nested Presentation and Direction aligned with the parent axes; their independent exposure is an authoring caveat, not a new design axis. No component key, variant count, or default visibility changed.
 
 ## Metadata, actions and lifecycle
 
