@@ -119,6 +119,86 @@ The 320px specimen wraps a longer quotation to three lines without
 truncating it; the reply excerpt truncates independently. No runtime
 or accessibility execution test is claimed.
 
+## Message Input behavior — proposals awaiting owner review
+
+The following is an exploration of the open growth, keyboard, eligibility
+and generation questions. It is not approved system guidance. Do not
+derive a runtime API or a new variant axis from the examples.
+
+### Growth and overflow
+
+- Preserve the existing one-line minimum (20px text line height), 12px
+  surface padding, 8px gap and 32px primary action specimen.
+- Candidate default: auto-grow the editable message content to a 120px
+  maximum content viewport (six 20px lines) and scroll the message body
+  internally beyond it. Compare 80px and 160px alternatives.
+- Quotes are part of the same scrollable message body. Attachment and
+  reference regions, detached Reply Preview and Action Area stay outside
+  the message-body scroll region. The action area remains available.
+- The consuming conversation layout must be able to reduce the available
+  height, especially in constrained panels and with a mobile keyboard.
+  Do not assume a viewport breakpoint or globally fixed height. Overall
+  overflow when context alone exhausts available space remains open.
+- No new global height token, size axis or resize handle is proposed.
+  Keep caret and focused controls visible; preserve normal text editing.
+
+### Keyboard and send eligibility
+
+Candidate desktop shortcut: Enter submits only when the editor owns
+the event and the draft is eligible; Shift+Enter inserts a newline.
+Do not send during IME composition or while Enter is consumed by another
+control (for example a suggestion menu). Preserve ordinary editing and
+keyboard navigation. Mobile soft-keyboard behavior, user preference and
+alternative newline-first policies require owner/product review. The
+visible Send action remains available as the explicit submission path.
+
+Candidate default: a non-whitespace message body enables Send when
+submission is permitted and the required content is ready. Empty or
+whitespace-only input does not qualify. Reply or reference context alone
+does not establish eligibility. Quote-only and ready-attachment-only
+submission are open consuming-product decisions; the specimen shows
+them disabled solely as one candidate, not an approved default.
+
+If a selected attachment must finish uploading before submission, keep
+Send disabled until ready. If a failed attachment would invalidate the
+submission, preserve the draft and provide recovery or removal before
+sending. Do not silently drop a file or assume upload timing. The
+product decides whether a transfer is required before submission.
+Follow the existing File Uploader lifecycle boundaries and Icon Button
+contract: expose meaningful unavailable reasons through persistent
+context, not only a disabled tooltip.
+
+### Generation
+
+For a single-response-at-a-time AI conversation, compare replacing Send
+with a Stop action in the same position while generation is ongoing.
+Permit preparation of a subsequent draft without sending it while the
+request is active. Stopping must not clear that draft. Whether generation
+is interruptible, concurrent submissions or queues are supported, and
+whether partial results persist belongs to the consuming product and
+runtime. No stop affordance without actual cancellation capability.
+The same shared Icon Button focus/name/tooltip requirements apply.
+
+### Figma exploration evidence
+
+[Message Input behavior exploration](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25685-3073).
+
+Live Composer instances show actual 20px, 60px and 120px Message Input
+heights with overall 84px, 124px and 184px heights. The capped specimens
+are detached static viewport explorations, not the current Composer
+master or verified runtime scrolling. With identical nine-line content,
+the 80/120/160px viewports produce 144/184/224px base Composer heights.
+Combined Reply, ready attachment, reference and quote specimens at 320px
+and 376px demonstrate the proposed fixed-context/scrolling-body split.
+The sample Send/Stop states are authoring examples, not automated
+eligibility logic. No master change was made during this exploration.
+
+Visual review: inspected rendered RTL examples. The mixed-quote viewport
+can show a partial final line at the clip boundary; the scroll thumb
+is illustrative. Actual caret, keyboard, focus, scroll and reflow
+behavior remain untested. Further accessibility and appearance QA are
+open. No proposal here supersedes the approved Reply/Quote split.
+
 ## Open decisions and publication gates
 
 The following are unresolved and should not be inferred from the current
