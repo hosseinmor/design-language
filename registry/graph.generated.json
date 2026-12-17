@@ -1390,6 +1390,46 @@
     },
     {
       "from": "design-system.component.composer",
+      "to": "design-system.accessibility.component-authoring-contract",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.accessibility.core",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.accessibility.dynamic-content-and-feedback",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.accessibility.focus-management",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.accessibility.forms",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.accessibility.keyboard-navigation",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.accessibility.pointer-touch-and-gestures",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
+      "to": "design-system.accessibility.screen-reader-semantics",
+      "type": "related"
+    },
+    {
+      "from": "design-system.component.composer",
       "to": "design-system.component.chip",
       "type": "related"
     },
