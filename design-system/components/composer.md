@@ -32,7 +32,9 @@ related:
 
 Composer is the product-independent message composition surface for human
 conversation, team communication, and AI-assisted conversation. It is not a
-variant of Textarea or Rich Text Editor. **Reviewed design scope — 2026-12-17.** The `document_maturity: reviewed`
+variant of Textarea or Rich Text Editor.
+
+**Reviewed design scope — 2026-12-17.** The `document_maturity: reviewed`
 status applies to the bounded design contract recorded here: the generic
 component boundary; Reply/Quote distinction and composition; the single
 content-add entry and action placement; reuse of existing shared components;
