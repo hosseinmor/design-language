@@ -48,7 +48,9 @@ Use existing typography, semantic surface, foreground, spacing and radius founda
 
 ### Figma authoring gap
 
-The standalone Bubble Surface master has a 480px maximum; complete Message masters retain the 360px lane / 288px nested Surface authoring default. The inner Bubble text limit remains 264px to prevent a verified default-instance regression. Direct Surface instances can be explicitly sized and their content can fill in narrow compositions; this is not evidence that the full nested Message instance automatically reflows to a percentage of its lane. Wide text utilization and full-Message reflow remain unresolved. Do not introduce a width variant or token merely to hide this gap.
+The standalone Bubble Surface master has a 480px maximum; complete Message masters retain the 360px lane / 288px nested Surface authoring default. The default Bubble text retains its 264px maximum to preserve ordinary Hug behavior. The redundant Content Slot maximum has been removed. For explicitly sized direct Surface instances, replace the default text with a Fill text node in the Content Slot; the 384px and 480px surfaces were measured with 360px and 456px content respectively. The default complete Message was checked after this change: no new overflow was observed in the existing 320px, 480px and 720px long-text specimens, but the complete Message at 240px still has a 288px Surface and overflows. Do not treat explicit direct-Surface composition as automatic nested-instance reflow. Do not introduce a width variant or token merely to hide this gap.
+
+Plain Surface Reply, Content and Attachments slots fill the assigned width; their default contents fit in fresh direct Surface specimens in RTL and LTR at 240px, 320px and 480px. This is measured Figma geometry, not runtime verification. Custom slot content still requires composition-specific checks.
 
 ## Reply versus Quote
 
@@ -74,7 +76,7 @@ Metadata and Actions are optional compositions, not lifecycle axes. The consumin
 - Use permitted commands rather than sender role to decide visibility. Copy and Edit may be quick actions; Reply uses a text Menu command until a dedicated icon is available. Delete is a Danger Menu Item and an entry point, not final destructive confirmation. Confirmation and authorization are product-owned. Retry and Regenerate are distinct product actions even if they use the same icon.
 - Keep keyboard access through the stable trigger. Keep any revealed controls visible while they have focus; Escape dismisses the Menu according to its contract and restores focus. Hover-only duplicates must not introduce hidden Tab stops or reorder the stable trigger. Use the existing Icon Button Tooltip, accessible-name, and shared focus contracts. The exact keyboard order for optional quick duplicates remains to be validated.
 
-The Figma desktop two-message example measured 40px row heights in Rest, Hover and Focus; Overflow kept the same x position for each respective message. The Actions Slot clipping was disabled so the canonical focus effect is not clipped by that Slot; visual/keyboard focus verification is still incomplete. No new variant or token was introduced.
+The Figma desktop two-message example measured 40px row heights in Rest, Hover and Focus; Overflow kept the same x position for each respective message. Clipping was disabled on the Actions Slot and Attachment Action Slot so they do not clip the canonical focus effect. The focus effect is present in the authored Icon Button Focus state, but it was not visible in the reviewed action specimen screenshot; visual/keyboard focus verification remains incomplete. No new variant or token was introduced.
 
 ### Reply navigation — proposal for owner review
 
@@ -92,9 +94,14 @@ Follow the shared responsive and zoom, focus, keyboard and dynamic-content guida
 
 Remaining review: complete Message narrow/wide reflow; owner review of proposed action placement, source navigation and inline editing; verify keyboard/touch/focus access, selected feedback and rich-content editing; Quote Block LTR authoring; comprehensive visual regression and usage examples. Runtime and assistive-technology testing have not been performed.
 
+## Figma documentation organization
+
+The current 2528px documentation frame follows the reviewed presentation-width baseline, with the original eight-variant Message set and an adjacent labeled axes/properties panel, source-linked Playground examples, and the six original internal component sets in Anatomy & composition. Usage notes remain concise; supplementary experiments and superseded diagnostics are grouped separately. Master node IDs, component keys and existing variant counts were preserved. The main set retains its unpublished underscore name. This organization does not imply publication approval or a global change to the presentation standard.
+
 ## Live Figma references
 
-- [Conversation Message exploration](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25583-36)
+- [Conversation Message / Documentation](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25709-1938)
+- [Conversation Message page, including supplementary exploration and archive](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25583-36)
 - [Message Surface](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25592-929)
 - [Message Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25599-499)
 - [Reply and Quote composition](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25688-1479)
