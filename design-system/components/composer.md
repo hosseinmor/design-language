@@ -80,13 +80,14 @@ and behavior are not finalized by this document.
 
 ## Figma representation — draft, verified 2026-12-17
 
-Source: [Composer exploration and masters](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25578-36).
-[Approved Reply & Quote Playground](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-3020).
+Source: [Composer / Documentation](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-2175) on the `Composer · Draft` page.
+[Curated Playground](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-2221).
+[Original Reply & Quote exploration specimens (archive)](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-3020).
 
 | Editable source | Representation |
 | --- | --- |
 | [Composer](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25578-137) | Existing `_Composer` set and all six interaction states preserved. |
-| [Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25652-1660) | Selected `Appearance=Detached` in the unpublished exploration set. The other appearance variants are historical alternatives, not approved choices. |
+| [Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25652-1660) | Original approved Detached master, now standalone as `_Reply Preview`, with three authoring properties: `Show remove`, `Context label`, `Message excerpt`. The previous appearance set retains the three superseded variants in the archive; no Appearance axis remains on the active source. |
 | [Quote Block](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-1669) | Unpublished `_Quote Block` internal component, editable text property. |
 
 The selected Reply specimen uses a neutral outlined default surface, no
@@ -107,17 +108,42 @@ workaround inside the same editable surface; it does not define the
 runtime document structure or restrict where a real editor can place
 quotes within the message.
 
-The previous in-surface `Reply` Slot remains solely to preserve the
-historical exploration specimens; it is not the selected Reply
-composition. New design examples use the detached preview outside the
-Composer surface. Remove or migrate the legacy authoring path during
-finalization, rather than treating it as an approved option.
+The previous in-surface `Reply` Slot and `Show reply` property remain solely to preserve five existing historical exploration instances; they are marked as archive-only in the authoring panel and are not the selected Reply composition. All curated examples use the detached preview outside the Composer surface. Migration or retirement of those legacy overrides is required before publication; do not treat the legacy path as an approved option.
 
 Visual and structural instance QA: detached Reply, inline Quote, combined
 Reply + Quote at 376px, and combined compositions at 320px and 640px.
 The 320px specimen wraps a longer quotation to three lines without
 truncating it; the reply excerpt truncates independently. No runtime
 or accessibility execution test is claimed.
+
+### Presentation cleanup and source identity — 2026-12-17
+
+The [presentation guideline](../../integrations/figma-component-presentation.md)
+distinguishes the reviewed 2528px baseline from the unapproved 1600px
+migration proposal. Composer uses the reviewed width, Header, 01 Component
+set and 02 Playground. Conditional 03 Anatomy & composition and 04 Usage
+& handoff are used for this composite draft without asserting global approval
+of the proposed 1600px layout.
+
+The original Composer set (25578:137; six variants) is physically inside
+Section 01 beside its Axes & properties panel. The original Attachment
+Preview set (25635:863; four lifecycle variants), original selected
+Reply Preview (25652:1660), and Quote Block (25682:1669) are physically
+inside Section 03. All four active master node IDs and keys are unchanged.
+The Reply master was extracted from the exploratory Appearance set; the
+set itself (25652:1682) remains archived with the three alternatives.
+The selected Reply's property keys changed from set-level to
+component-level; a probe and post-migration inspection confirmed preservation
+of the linked Reply instances and their overridden content.
+
+The curated Playground has 15 source-linked Composer instances grouped by
+typical usage, alternate composition and edge cases, including 320px and
+640px compositions. Structural inspection found no unlinked instances;
+rendered visual review confirmed the wide example and the properties panel
+are no longer clipped. Shared documentation utilities were reused without
+changing their masters. The original exploratory frames and alternative
+masters are preserved in [Archive — legacy & scratch](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-3158)
+outside the active work area. No publication or runtime behavior is implied.
 
 ## Message Input behavior — proposals awaiting owner review
 
@@ -181,7 +207,7 @@ The same shared Icon Button focus/name/tooltip requirements apply.
 
 ### Figma exploration evidence
 
-[Message Input behavior exploration](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25685-3073).
+[Archived Message Input behavior exploration](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25685-3073).
 
 Live Composer instances show actual 20px, 60px and 120px Message Input
 heights with overall 84px, 124px and 184px heights. The capped specimens
@@ -210,8 +236,9 @@ Figma samples:
 - Exact editor content insertion/removal commands, quote-only submission,
   multiple quotes, source attribution and source-message availability.
 - Long-draft growth, overflow, maximum height and narrow/mobile treatment.
-- Final Figma authoring cleanup, LTR and appearance-mode QA, keyboard
-  and accessibility review, and publication readiness.
+- Legacy Reply authoring migration/retirement, LTR and appearance-mode QA,
+  keyboard and accessibility review, and publication readiness. The visual
+  presentation cleanup is complete for the reviewed RTL specimens.
 - Runtime implementation, exact editor API, storage and serialization,
   Storybook parity, and executable tests remain outside this design task.
 
