@@ -375,7 +375,9 @@ is illustrative. Actual caret, keyboard, focus, scroll and reflow
 behavior remain untested. Further accessibility and appearance QA are
 open. No proposal here supersedes the approved Reply/Quote split.
 
-## Accessibility status and retrieval boundary
+## Accessibility
+
+### Status and retrieval boundary
 
 Composer is a composite interactive component. Its visual authoring assets
 and bounded design composition have been reviewed, but the component-specific
@@ -396,6 +398,21 @@ and [Pointer, Touch, and Gestures](../../accessibility/pointer-touch-and-gesture
 The composed [Icon Button](icon-button.md), [Menu](menu.md), [Chip](chip.md),
 and [File Uploader](file-uploader.md) retain ownership of their own
 component contracts.
+
+### Open accessibility decisions
+
+- Native/platform semantics for the editable message surface and the
+  accessible names and descriptions of the Composer, its action groups,
+  and contextual content.
+- Keyboard behavior for editing and composition actions, including
+  submission shortcuts, newline insertion, IME composition, and conflicts
+  with open menus or other controls.
+- Focus order, visibility, and restoration when reply context, quotes,
+  attachments, references, menus, and action states change.
+- Programmatic state and status feedback for validation, attachment
+  upload/error, submission, generation, and cancellation.
+- Pointer/touch target sizing and operability for nested actions and
+  removable references.
 
 Do not infer Composer-specific roles, accessible names, state semantics,
 keyboard shortcuts, focus movement, announcements, target sizing, or
