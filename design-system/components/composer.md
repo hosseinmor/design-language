@@ -12,6 +12,9 @@ related:
   - design-system.component.textarea
   - design-system.component.rich-text-editor
   - design-system.component.icon-button
+  - design-system.component.chip
+  - design-system.component.file-uploader
+  - design-system.component.menu
 ---
 
 # Composer
@@ -226,9 +229,11 @@ external-file consumer regression have not been executed.
   inserted Quote blocks, use Fill width and Hug height. Figma's Disabled
   variant does not automatically disable independently inserted Slot content;
   consuming designers must configure those controls appropriately.
-- Structural inspection of the Playground (15 curated + 16 appearance
-  specimens): 31 Composer instances, eight linked Reply instances, eight
-  linked Quote instances, and no unlinked instances.
+- Structural inspection of the Playground after the approved single-entry
+  composition: 32 Composer instances (16 curated + 16 appearance),
+  no unlinked instances, no redundant Add/Attach/Image entry points,
+  and nine References linked to the canonical Removable Chip source
+  with inherited neutral fills and no border.
 - [Appearance-mode QA](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25698-2624):
   rendered JobVision/Cando × Light/Dark, with reply + quote, attachments,
   error + focus, and minimal disabled specimens. This is visual evidence,
@@ -258,10 +263,9 @@ component (set `23124:358`, key `193062043a2194024cc06c6d45f11b96b4a238b3`).
 The approved direction of the separate Chip change is neutral filled,
 borderless committed values, with no new Appearance axis or Reference
 Chip. Chip owns the appearance and state mappings; Composer does not
-redefine them. The change is present in the live Figma source and in
-[Chip PR #72](https://github.com/hosseinmor/design-language/pull/72),
-which is still Draft; canonical main retains the prior Accent contract
-until the Chip change is merged.
+redefine them. The change is present in the live Figma source and in the canonical
+Chip contract on `main`, following merge of
+[Chip PR #72](https://github.com/hosseinmor/design-language/pull/72).
 
 Verified all nine Reference instances in the current active Composer
 Playground: they remain linked to the original XS Removable source,
@@ -272,9 +276,8 @@ alias, including the dark specimens. The four Product/Appearance
 specimens were rendered and visually reviewed. No Composer source,
 variant, or token override was necessary.
 
-This resolves the visual dependency in live Figma; the documentation
-reconciliation remains dependent on the Chip PR being merged. It is
-not a runtime or external Library-distribution verification.
+This resolves the visual and Design Language dependency. It is not a
+runtime or external Library-distribution verification.
 
 ## Message Input behavior — proposals awaiting owner review
 
@@ -371,6 +374,8 @@ Figma samples:
 - Runtime implementation, exact editor API, storage and serialization,
   Storybook parity, and executable tests remain outside this design task.
 
-The design direction is approved for the Reply/Quote split; the full
-component remains Draft and must not be used as an accessibility
-retrieval stop signal.
+The approved design scope is the editable Figma assets, Reply/Quote
+composition, single content-add entry, and reuse of the canonical
+Removable Chip for References. The remaining behavior proposals are
+not approved by this asset finalization. The full component remains
+Draft and must not be used as an accessibility retrieval stop signal.
