@@ -1,0 +1,30 @@
+name: Temporary Composer registry generation
+on:
+  push:
+    branches:
+      - design/composer-reply-quote
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Generate registry with repository script
+        run: |
+          python tooling/generate_manifest.py generate
+          python tooling/generate_manifest.py check
+      - name: Export generated registry
+        run: |
+          python - <<'PY'
+          import base64
+          from pathlib import Path
+          for name in ('manifest.generated.json','graph.generated.json'):
+              data = base64.b64encode((Path('registry') / name).read_bytes()).decode('ascii')
+              for offset in range(0, len(data), 2000):
+                  print(f"COMPOSER_REGISTRY_EXPORT:{name}:{offset}:{data[offset:offset+2000]}")
+          PY
