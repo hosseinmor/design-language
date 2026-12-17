@@ -56,7 +56,7 @@ A Reply Preview references a prior message. It carries the source identity and a
 
 The Composer owns the detached draft Reply Preview and its remove action. Preserve that approved authoring composition. The Message-side historical Draft variants are retained for existing exploratory instances, not recommended insertion targets.
 
-Quote Block is authored message content, not a reference preview. Reuse the existing Composer Quote Block in the Message Content slot; it wraps to the available width rather than applying the one-line Reply truncation contract. Reply and Quote can coexist. The exact source-message navigation behavior, unavailable-source treatment, and shared Reply internals remain open; do not infer them from visual similarity.
+Quote Block is authored message content, not a reference preview. Reuse the existing Composer Quote Block in the Message Content slot; it wraps to the available width rather than applying the one-line Reply truncation contract. Reply and Quote can coexist. Source navigation and unavailable-source treatment are proposed below for owner review. Shared Reply internals remain open; do not infer them from visual similarity.
 
 ## Attachments
 
@@ -66,13 +66,31 @@ Persisted file and image content uses the Attachments slot. Upload, progress, re
 
 Metadata and Actions are optional compositions, not lifecycle axes. The consuming product supplies permitted actions and status. Reuse Icon Button for one-time actions. Persistent feedback selection must not be represented as an ordinary Icon Button state; the shared Toggle Button contract is still draft. Preserve partial content for interrupted or failed generation where permitted by the product.
 
-Persistent AI footer, desktop hover/focus toolbar, and touch overflow have exploratory examples; their final placement, discoverability, focus behavior, selected feedback, retry and editing contracts remain open.
+### Action placement — proposal for owner review
+
+- AI responses: persistent footer for relevant permitted actions, in logical order Copy, Regenerate/Retry, Overflow. Do not expose unavailable or misleading actions. Partial content remains readable and copyable where permitted.
+- Human chat: stable persistent Overflow near the bubble; optional quick actions appear in a side rail on hover/focus when available space permits. The Overflow position and message geometry must remain unchanged. All permitted quick actions remain available through the Menu, whether the duplicates are visible or not. Do not reserve an empty vertical toolbar row. In narrow layouts, use persistent footer Overflow rather than overlapping adjacent messages. The side-rail composition is a pattern, not a new Message variant.
+- Touch: persistent Overflow, using Medium (40px) Icon Button in the specimen, and canonical Menu. No required command may depend on hover, long press, or swipe. Do not show an empty Overflow if no commands are available.
+- Use permitted commands rather than sender role to decide visibility. Copy and Edit may be quick actions; Reply uses a text Menu command until a dedicated icon is available. Delete is a Danger Menu Item and an entry point, not final destructive confirmation. Confirmation and authorization are product-owned. Retry and Regenerate are distinct product actions even if they use the same icon.
+- Keep keyboard access through the stable trigger. Keep any revealed controls visible while they have focus; Escape dismisses the Menu according to its contract and restores focus. Hover-only duplicates must not introduce hidden Tab stops or reorder the stable trigger. Use the existing Icon Button Tooltip, accessible-name, and shared focus contracts. The exact keyboard order for optional quick duplicates remains to be validated.
+
+The Figma desktop two-message example measured 40px row heights in Rest, Hover and Focus; Overflow kept the same x position for each respective message. The Actions Slot clipping was disabled so the canonical focus effect is not clipped by that Slot; visual/keyboard focus verification is still incomplete. No new variant or token was introduced.
+
+### Reply navigation — proposal for owner review
+
+When the original is available and the viewer is authorized, the sent Reply Preview may act as one navigation target with a visible link cue on the source identity (for example “در پاسخ به مریم”). Expose a descriptive accessible name for the source-message destination; do not nest interactive controls inside the preview. Activating the preview reveals the original in context and provides an orientation/focus path for keyboard users. It must not select or edit that message. Use passive, noninteractive preview when navigation is not available, and a neutral unavailable placeholder when necessary. Never leak protected author, excerpt or attachment information. Source lookup, history loading, permissions, deletion, failure feedback and context restoration belong to the conversation/product flow. Quote Block is not a source-navigation control.
+
+### Inline editing — proposal for owner review
+
+For plain-text messages with editing permission, replace the read-only content at the message location with the existing Textarea and explicit Primary Save / Ghost Cancel. Focus the editor on entry and provide a descriptive accessible name even when its visible label is hidden. Retain the original until save succeeds. Prevent duplicate submission while saving; pending cancellation depends on product semantics. On save failure, preserve the draft, communicate the error without treating a network failure as invalid field input, and allow retry or cancellation. On successful save, restore the readable message and display Edited metadata; Cancel restores the original without sending another message. Return focus to the initiating action or stable Overflow when practical. Structured/rich content requires its owning editor rather than coercion to plain text. Attachment edit permissions, simultaneous edits, and AI regeneration/branching semantics remain product-owned or unresolved. Do not add a new lifecycle variant to Message for this composition.
+
+The above are design specimens rather than wired interaction or runtime evidence. Selected feedback remains deferred until the shared Toggle Button contract is complete.
 
 ## Accessibility and known gaps
 
 Follow the shared responsive and zoom, focus, keyboard and dynamic-content guidance. Preserve reading order, access to essential actions, and meaningful mixed-direction content; a hover-only tooltip cannot be the sole way to obtain essential truncated information. Do not announce every animation/streaming frame or move focus merely because status updates.
 
-Remaining review: complete Message narrow/wide reflow; Reply source navigation and accessibility; final toolbar placement and keyboard/touch access; editing and selected feedback; Quote Block LTR authoring; comprehensive visual regression and usage examples. Runtime and assistive-technology testing have not been performed.
+Remaining review: complete Message narrow/wide reflow; owner review of proposed action placement, source navigation and inline editing; verify keyboard/touch/focus access, selected feedback and rich-content editing; Quote Block LTR authoring; comprehensive visual regression and usage examples. Runtime and assistive-technology testing have not been performed.
 
 ## Live Figma references
 
@@ -81,6 +99,9 @@ Remaining review: complete Message narrow/wide reflow; Reply source navigation a
 - [Message Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25599-499)
 - [Reply and Quote composition](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25688-1479)
 - [Responsive authoring examples](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25697-4109)
+- [Action access specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-4675)
+- [Reply navigation specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-5171)
+- [Inline editing specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-5263)
 - [Composer Quote Block](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25682-1669)
 
 No legacy ATS component or shared foundation is changed by this draft.
