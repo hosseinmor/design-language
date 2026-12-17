@@ -128,7 +128,7 @@ uses the canonical Menu and Menu Items for illustrative file and
 reference commands. The prior multi-entry exploration remains in the
 archive. Structural inspection of the active Playground found no
 Composer with redundant Add/Attach/Image toolbar entries. The reference
-Chip appearance review remains a separate, unresolved dependency.
+Chip appearance update is tracked independently in [PR #72](https://github.com/hosseinmor/design-language/pull/72); see the reference composition verification below.
 
 ## Figma representation — draft, verified 2026-12-17
 
@@ -250,6 +250,31 @@ The Figma design assets are prepared for **test-library distribution**
 within the current design scope. This is not a maturity promotion,
 approval of the outstanding behavior proposals, runtime or accessibility
 certification, or a claim that the library has been published.
+
+### Reference composition verification — 2026-12-17
+
+The References Slot continues to consume the existing [Chip / Removable](chip.md)
+component (set `23124:358`, key `193062043a2194024cc06c6d45f11b96b4a238b3`).
+The approved direction of the separate Chip change is neutral filled,
+borderless committed values, with no new Appearance axis or Reference
+Chip. Chip owns the appearance and state mappings; Composer does not
+redefine them. The change is present in the live Figma source and in
+[Chip PR #72](https://github.com/hosseinmor/design-language/pull/72),
+which is still Draft; canonical main retains the prior Accent contract
+until the Chip change is merged.
+
+Verified all nine Reference instances in the current active Composer
+Playground: they remain linked to the original XS Removable source,
+preserve labels and leading-icon selections, inherit the neutral
+borderless surface, and retain the existing References preferred Slot
+value. Monochrome leading icons have the shared secondary foreground
+alias, including the dark specimens. The four Product/Appearance
+specimens were rendered and visually reviewed. No Composer source,
+variant, or token override was necessary.
+
+This resolves the visual dependency in live Figma; the documentation
+reconciliation remains dependent on the Chip PR being merged. It is
+not a runtime or external Library-distribution verification.
 
 ## Message Input behavior — proposals awaiting owner review
 
