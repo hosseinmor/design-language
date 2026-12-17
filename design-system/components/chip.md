@@ -150,7 +150,7 @@ Examples:
 
 #### Leading visual
 
-The optional leading visual may be an icon or avatar when the value benefits from recognition. Use `fg/secondary` for monochrome leading icons in enabled states and `fg/disabled` when disabled; do not recolor avatar imagery. Keep this as content composition; do not add an Icon/Avatar variant axis unless geometry later requires it.
+The optional leading visual may be an icon or avatar when the value benefits from recognition. Use `fg/secondary` for monochrome leading icons in enabled states and `fg/disabled` when disabled; do not recolor avatar imagery. In Figma, swapping the nested icon can restore the icon source's default foreground instead of inheriting the previous glyph override. Verify the semantic foreground after each swap and apply a consuming-instance color override where needed; keep the instance linked. Keep this as content composition; do not add an Icon/Avatar variant axis unless geometry later requires it.
 
 #### Detail
 
