@@ -1,0 +1,381 @@
+---
+id: design-system.component.composer
+collection: design-system
+type: component
+title: Composer
+summary: Composer captures conversational messages and keeps reply context separate from editable quoted content.
+knowledge_state: verified
+document_maturity: draft
+design_status: draft
+design_maturity: usable-for-product-testing
+related:
+  - design-system.component.textarea
+  - design-system.component.rich-text-editor
+  - design-system.component.icon-button
+  - design-system.component.chip
+  - design-system.component.file-uploader
+  - design-system.component.menu
+---
+
+# Composer
+
+## Scope and maturity
+
+Composer is the product-independent message composition surface for human
+conversation, team communication, and AI-assisted conversation. It is not a
+variant of Textarea or Rich Text Editor. The Reply/Quote split below was
+approved for the design direction on 2026-12-17. This draft records that
+decision and its current Figma representation; it does not certify the
+complete Composer contract, publication readiness, or runtime parity.
+
+Keep Textarea, Rich Text Editor, and File Uploader contracts unchanged. Reuse
+the existing semantic color, typography, spacing, radius and Icon Button
+foundations rather than creating component-specific tokens.
+
+## Reply and Quote — approved design decision
+
+A reply and a quotation have different meanings. Their visual treatment
+must preserve that distinction.
+
+| Concern | Reply context | Quote block |
+| --- | --- | --- |
+| Intent | Respond to a source message | Include selected content in a new message |
+| Placement | Independent preview immediately above the editable Composer surface | Inside the editable message content |
+| Content | Source attribution and a compact excerpt; not editable as draft text | Quoted text, editable as part of the draft |
+| Removal | Explicit dismiss action removes the reply association only | Remove or edit the quotation through editing the draft |
+| Sent meaning | Association with the original message remains distinct from the new message body | Quoted content remains part of the new message body |
+
+### Reply Preview
+
+- Compose the detached preview as a sibling of the editable Composer
+  surface, directly above it in the same message-composition region.
+- The preview has a source label, a compact excerpt, and a dismiss action.
+  Dismissing it must preserve the draft text, quotes, attachments, and
+  other unrelated context.
+- A long excerpt may be visually truncated in the preview; truncation is
+  not a modification of the original message.
+- Its presence is optional; when absent it contributes no empty row.
+- A reply is not a thread-navigation pattern and does not imply a
+  separate conversation or product-specific business rule.
+
+### Quote Block
+
+- A quotation is part of the editable message body, not a removable
+  attachment, external reply preview, or separate input field.
+- Distinguish the quote from surrounding authored text with a neutral
+  inline-start marker and secondary foreground, not an elevated card.
+- Quoted text can wrap to available width. Editing or removing it must
+  preserve surrounding draft content.
+- Preserve the quote's distinction from newly authored text in the sent
+  message. The exact editor data model, serialization and commands are
+  runtime-owned and not prescribed here.
+- Do not require a separate dismiss button for an editable quote block.
+
+### Combined use
+
+Reply Preview and Quote Block can coexist. Reply Preview stays outside
+the editable surface; Quote Block stays within the message body. Neither
+creates a new Composer interaction state or a variant axis. Existing
+attachment, reference, action and text regions remain separate in the
+authoring composition. The selection-triggered Reply/Quote action on a
+source message belongs to conversation-message interaction; its placement
+and behavior are not finalized by this document.
+
+## Content entry and action placement — approved design decision
+
+Composer supports one visible content-add entry point by default. Choose its
+trigger according to the available content-add capabilities, not the
+number of supported file types.
+
+| Available content-add capabilities | Recommended entry |
+| --- | --- |
+| File attachment only | Direct paperclip Icon Button |
+| Reference insertion only | A recognizable direct action for adding references |
+| Multiple distinct content-add commands | Plus Icon Button opening the existing Menu |
+
+When the file picker accepts images, do not add a redundant image command
+solely because images are a distinct file format. Separate commands are
+appropriate only when they represent genuinely different workflows, such
+as capture versus file selection. The consuming product owns the supported
+commands, labels, permissions, and actual pickers.
+
+Keep content addition, voice input, and submission distinct:
+
+- Start actions: content-add entry, and optional independent tools or
+  context controls when justified by the consuming experience.
+- End actions: optional voice input or other actions related to message
+  submission.
+- Primary Action: Send / Stop as appropriate to the existing composition.
+
+The representative advanced toolbar is Plus + Mic + Send. Do not present
+Plus, paperclip, and image together as redundant default entry points.
+A voice input action is not a content-add menu item by default.
+
+Use the existing [Icon Button](icon-button.md) and [Menu](menu.md)
+components. The plus trigger is a low-emphasis icon-only menu trigger
+with a meaningful accessible name and Tooltip (for example, Add content).
+Follow the existing Menu disclosure, keyboard, focus and dismissal
+contracts; the labeled Menu Button component is not required for this
+icon-only composition. Menu commands remain commands, not a Select value.
+The floating Menu must not change the Composer's editable surface size.
+Popup placement, collision handling, and executable behavior remain
+runtime responsibilities. The expanded Figma specimen illustrates the
+Menu above the Composer, aligned to the logical Start add action.
+
+**Figma reconciliation (2026-12-17):** the existing Start/End action
+Slots, Primary Action, all six State variants, and master identity are
+unchanged. The active Playground's advanced and reference specimens now
+use one Add trigger; the attachment-only specimen uses a direct
+paperclip. A source-linked [expanded Menu specimen](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25712-3683)
+uses the canonical Menu and Menu Items for illustrative file and
+reference commands. The prior multi-entry exploration remains in the
+archive. Structural inspection of the active Playground found no
+Composer with redundant Add/Attach/Image toolbar entries. The reference
+Chip appearance update is tracked independently in [PR #72](https://github.com/hosseinmor/design-language/pull/72); see the reference composition verification below.
+
+## Figma representation — draft, verified 2026-12-17
+
+Source: [Composer / Documentation](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-2175) on the `Composer` page.
+[Curated Playground](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-2221).
+[Original Reply & Quote exploration specimens (archive)](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-3020).
+
+| Editable source | Representation |
+| --- | --- |
+| [Composer](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25578-137) | Original `Composer` set and all six interaction states preserved; prepared for Figma design-asset publication. |
+| [Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25652-1660) | Original approved Detached master, now standalone as `Composer / Reply Preview`, with three authoring properties: `Show remove`, `Context label`, `Message excerpt`. The previous appearance set retains the three superseded variants in the archive; no Appearance axis remains on the active source. |
+| [Attachment Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25635-863) | `Composer / Attachment Preview`; Selected, Uploading, Ready, Error. |
+| [Quote Block](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-1669) | `Composer / Quote Block`, editable text property; separately discoverable composition asset. |
+
+The selected Reply specimen uses a neutral outlined default surface, no
+elevation, 48px height, existing Large radius, compact 12/16 typography,
+and the existing Ghost XS close Icon Button. The current composition has
+6px separation from the Composer surface. These are current editable
+specimen values, not a new token family. Quote uses the existing
+Body/Compact/SM text style (14/20), secondary foreground, a 2px neutral
+marker, and 8px spacing; text grows vertically with available width.
+
+For Figma authoring, optional `Show quote` and `Quote blocks` Slot are
+present across the existing six states, immediately before the existing
+Message Input. This models inline quote content without replacing the
+existing `Filled`, `Placeholder`, or `Value` properties. Converting
+the existing input frame itself to a Slot was tested and did not preserve
+the Value text override. The sibling slot is therefore an authoring
+workaround inside the same editable surface; it does not define the
+runtime document structure or restrict where a real editor can place
+quotes within the message.
+
+The legacy in-surface `Reply` Slot and `Show reply` property have been removed from all six active variants. Five dependent historical exploration instances were detached only in the archive to preserve their visual evidence and original height. All current examples use the detached Reply Preview outside the Composer surface.
+
+Visual and structural instance QA: detached Reply, inline Quote, combined
+Reply + Quote at 376px, and combined compositions at 320px and 640px.
+The 320px specimen wraps a longer quotation to three lines without
+truncating it; the reply excerpt truncates independently. No runtime
+or accessibility execution test is claimed.
+
+### Presentation cleanup and source identity — 2026-12-17
+
+The [presentation guideline](../../integrations/figma-component-presentation.md)
+distinguishes the reviewed 2528px baseline from the unapproved 1600px
+migration proposal. Composer uses the reviewed width, Header, 01 Component
+set and 02 Playground. Conditional 03 Anatomy & composition and 04 Usage
+& handoff are used for this composite draft without asserting global approval
+of the proposed 1600px layout.
+
+The original Composer set (25578:137; six variants) is physically inside
+Section 01 beside its Axes & properties panel. The original Attachment
+Preview set (25635:863; four lifecycle variants), original selected
+Reply Preview (25652:1660), and Quote Block (25682:1669) are physically
+inside Section 03. All four active master node IDs and keys are unchanged.
+The Reply master was extracted from the exploratory Appearance set; the
+set itself (25652:1682) remains archived with the three alternatives.
+The selected Reply's property keys changed from set-level to
+component-level; a probe and post-migration inspection confirmed preservation
+of the linked Reply instances and their overridden content.
+
+The original curated Playground has 15 source-linked Composer instances grouped by
+typical usage, alternate composition and edge cases, including 320px and
+640px compositions. Structural inspection found no unlinked instances;
+rendered visual review confirmed the wide example and the properties panel
+are no longer clipped. Shared documentation utilities were reused without
+changing their masters. The original exploratory frames and alternative
+masters are preserved in [Archive — legacy & scratch](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-3158)
+outside the active work area. No publication or runtime behavior is implied.
+
+### Figma design-asset publication preparation — 2026-12-17
+
+The four intended discoverable Library assets are `Composer`,
+`Composer / Attachment Preview`, `Composer / Reply Preview`, and
+`Composer / Quote Block`. Original main node IDs, keys and variant counts
+remain unchanged. The superseded Reply Appearance set retains its
+underscore-prefixed archive name; verify the actual exclusion list in the
+Figma Publish dialog before distribution. Library publication itself and
+external-file consumer regression have not been executed.
+
+- Attachments and Quote blocks have the corresponding Composer asset as a
+  preferred Slot value; References prefers the existing Chip family.
+- Primary Action is an exposed Icon Button instance across all six states.
+  Configure action icon and state according to the consuming composition.
+  The exposure does not define automated Send eligibility.
+- The standalone Reply master initially lost persisted property definitions
+  following extraction from its Appearance set. Rebound the original text
+  and remove layers to restored component properties; tested a fresh
+  instance, repaired 12 existing instances, and restored the previously
+  recorded long-excerpt overrides in the curated and archive samples.
+- Repaired Hover's missing Placeholder, Filled and Value references.
+  Fresh-instance tests retained draft, placeholder and Filled during
+  transitions through all six states. A separate narrow-instance test
+  preserved Quote and Attachment content through the state transitions;
+  320px quote content wrapped to 60px without truncation. For manually
+  inserted Quote blocks, use Fill width and Hug height. Figma's Disabled
+  variant does not automatically disable independently inserted Slot content;
+  consuming designers must configure those controls appropriately.
+- Structural inspection of the Playground after the approved single-entry
+  composition: 32 Composer instances (16 curated + 16 appearance),
+  no unlinked instances, no redundant Add/Attach/Image entry points,
+  and nine References linked to the canonical Removable Chip source
+  with inherited neutral fills and no border.
+- [Appearance-mode QA](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25698-2624):
+  rendered JobVision/Cando × Light/Dark, with reply + quote, attachments,
+  error + focus, and minimal disabled specimens. This is visual evidence,
+  not measured contrast or assistive-technology certification.
+- [LTR direction reference](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25699-4667):
+  static anatomy snapshot with mirrored logical Start/End actions and
+  markers, left-aligned text, and verified quote wrapping. The live master
+  remains RTL-first. No additional Direction axis or automatic Figma
+  mirroring is asserted.
+- Official [Figma token-compliance audit](../../integrations/figma-token-compliance.md)
+  scoped to the four active masters: 117 owned layers; 57 semantic color
+  bindings, zero raw/wrong/unresolved colors; 26 styled text layers,
+  zero unstyled; 76/76 nonzero spacing values bound after Quote gap
+  reconciliation; 15/17 radii bound. The two remaining 1px marker
+  radii are local optical geometry (2px-wide marker ends), not control
+  radius roles. No new tokens were created.
+
+The Figma design assets are prepared for **test-library distribution**
+within the current design scope. This is not a maturity promotion,
+approval of the outstanding behavior proposals, runtime or accessibility
+certification, or a claim that the library has been published.
+
+### Reference composition verification — 2026-12-17
+
+The References Slot continues to consume the existing [Chip / Removable](chip.md)
+component (set `23124:358`, key `193062043a2194024cc06c6d45f11b96b4a238b3`).
+The approved direction of the separate Chip change is neutral filled,
+borderless committed values, with no new Appearance axis or Reference
+Chip. Chip owns the appearance and state mappings; Composer does not
+redefine them. The change is present in the live Figma source and in the canonical
+Chip contract on `main`, following merge of
+[Chip PR #72](https://github.com/hosseinmor/design-language/pull/72).
+
+Verified all nine Reference instances in the current active Composer
+Playground: they remain linked to the original XS Removable source,
+preserve labels and leading-icon selections, inherit the neutral
+borderless surface, and retain the existing References preferred Slot
+value. Monochrome leading icons have the shared secondary foreground
+alias, including the dark specimens. The four Product/Appearance
+specimens were rendered and visually reviewed. No Composer source,
+variant, or token override was necessary.
+
+This resolves the visual and Design Language dependency. It is not a
+runtime or external Library-distribution verification.
+
+## Message Input behavior — proposals awaiting owner review
+
+The following is an exploration of the open growth, keyboard, eligibility
+and generation questions. It is not approved system guidance. Do not
+derive a runtime API or a new variant axis from the examples.
+
+### Growth and overflow
+
+- Preserve the existing one-line minimum (20px text line height), 12px
+  surface padding, 8px gap and 32px primary action specimen.
+- Candidate default: auto-grow the editable message content to a 120px
+  maximum content viewport (six 20px lines) and scroll the message body
+  internally beyond it. Compare 80px and 160px alternatives.
+- Quotes are part of the same scrollable message body. Attachment and
+  reference regions, detached Reply Preview and Action Area stay outside
+  the message-body scroll region. The action area remains available.
+- The consuming conversation layout must be able to reduce the available
+  height, especially in constrained panels and with a mobile keyboard.
+  Do not assume a viewport breakpoint or globally fixed height. Overall
+  overflow when context alone exhausts available space remains open.
+- No new global height token, size axis or resize handle is proposed.
+  Keep caret and focused controls visible; preserve normal text editing.
+
+### Keyboard and send eligibility
+
+Candidate desktop shortcut: Enter submits only when the editor owns
+the event and the draft is eligible; Shift+Enter inserts a newline.
+Do not send during IME composition or while Enter is consumed by another
+control (for example a suggestion menu). Preserve ordinary editing and
+keyboard navigation. Mobile soft-keyboard behavior, user preference and
+alternative newline-first policies require owner/product review. The
+visible Send action remains available as the explicit submission path.
+
+Candidate default: a non-whitespace message body enables Send when
+submission is permitted and the required content is ready. Empty or
+whitespace-only input does not qualify. Reply or reference context alone
+does not establish eligibility. Quote-only and ready-attachment-only
+submission are open consuming-product decisions; the specimen shows
+them disabled solely as one candidate, not an approved default.
+
+If a selected attachment must finish uploading before submission, keep
+Send disabled until ready. If a failed attachment would invalidate the
+submission, preserve the draft and provide recovery or removal before
+sending. Do not silently drop a file or assume upload timing. The
+product decides whether a transfer is required before submission.
+Follow the existing File Uploader lifecycle boundaries and Icon Button
+contract: expose meaningful unavailable reasons through persistent
+context, not only a disabled tooltip.
+
+### Generation
+
+For a single-response-at-a-time AI conversation, compare replacing Send
+with a Stop action in the same position while generation is ongoing.
+Permit preparation of a subsequent draft without sending it while the
+request is active. Stopping must not clear that draft. Whether generation
+is interruptible, concurrent submissions or queues are supported, and
+whether partial results persist belongs to the consuming product and
+runtime. No stop affordance without actual cancellation capability.
+The same shared Icon Button focus/name/tooltip requirements apply.
+
+### Figma exploration evidence
+
+[Archived Message Input behavior exploration](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25685-3073).
+
+Live Composer instances show actual 20px, 60px and 120px Message Input
+heights with overall 84px, 124px and 184px heights. The capped specimens
+are detached static viewport explorations, not the current Composer
+master or verified runtime scrolling. With identical nine-line content,
+the 80/120/160px viewports produce 144/184/224px base Composer heights.
+Combined Reply, ready attachment, reference and quote specimens at 320px
+and 376px demonstrate the proposed fixed-context/scrolling-body split.
+The sample Send/Stop states are authoring examples, not automated
+eligibility logic. No master change was made during this exploration.
+
+Visual review: inspected rendered RTL examples. The mixed-quote viewport
+can show a partial final line at the clip boundary; the scroll thumb
+is illustrative. Actual caret, keyboard, focus, scroll and reflow
+behavior remain untested. Further accessibility and appearance QA are
+open. No proposal here supersedes the approved Reply/Quote split.
+
+## Open decisions and publication gates
+
+The following are unresolved and should not be inferred from the current
+Figma samples:
+
+- Complete Composer state, content, and action contracts, including
+  disabled/validation behavior of optional quote and reply content,
+  attachment/reference combinations, and generation/stop behavior.
+- Exact editor content insertion/removal commands, quote-only submission,
+  multiple quotes, source attribution and source-message availability.
+- Long-draft growth, overflow, maximum height and narrow/mobile treatment.
+- Actual library publication and external consumer regression, live LTR authoring support (static direction reference exists), and keyboard/accessibility behavior review. The RTL Figma asset preparation and representative four-mode visual review are complete.
+- Runtime implementation, exact editor API, storage and serialization,
+  Storybook parity, and executable tests remain outside this design task.
+
+The approved design scope is the editable Figma assets, Reply/Quote
+composition, single content-add entry, and reuse of the canonical
+Removable Chip for References. The remaining behavior proposals are
+not approved by this asset finalization. The full component remains
+Draft and must not be used as an accessibility retrieval stop signal.
