@@ -80,15 +80,16 @@ and behavior are not finalized by this document.
 
 ## Figma representation — draft, verified 2026-12-17
 
-Source: [Composer / Documentation](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-2175) on the `Composer · Draft` page.
+Source: [Composer / Documentation](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-2175) on the `Composer` page.
 [Curated Playground](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-2221).
 [Original Reply & Quote exploration specimens (archive)](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-3020).
 
 | Editable source | Representation |
 | --- | --- |
-| [Composer](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25578-137) | Existing `_Composer` set and all six interaction states preserved. |
-| [Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25652-1660) | Original approved Detached master, now standalone as `_Reply Preview`, with three authoring properties: `Show remove`, `Context label`, `Message excerpt`. The previous appearance set retains the three superseded variants in the archive; no Appearance axis remains on the active source. |
-| [Quote Block](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-1669) | Unpublished `_Quote Block` internal component, editable text property. |
+| [Composer](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25578-137) | Original `Composer` set and all six interaction states preserved; prepared for Figma design-asset publication. |
+| [Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25652-1660) | Original approved Detached master, now standalone as `Composer / Reply Preview`, with three authoring properties: `Show remove`, `Context label`, `Message excerpt`. The previous appearance set retains the three superseded variants in the archive; no Appearance axis remains on the active source. |
+| [Attachment Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25635-863) | `Composer / Attachment Preview`; Selected, Uploading, Ready, Error. |
+| [Quote Block](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-1669) | `Composer / Quote Block`, editable text property; separately discoverable composition asset. |
 
 The selected Reply specimen uses a neutral outlined default surface, no
 elevation, 48px height, existing Large radius, compact 12/16 typography,
@@ -108,7 +109,7 @@ workaround inside the same editable surface; it does not define the
 runtime document structure or restrict where a real editor can place
 quotes within the message.
 
-The previous in-surface `Reply` Slot and `Show reply` property remain solely to preserve five existing historical exploration instances; they are marked as archive-only in the authoring panel and are not the selected Reply composition. All curated examples use the detached preview outside the Composer surface. Migration or retirement of those legacy overrides is required before publication; do not treat the legacy path as an approved option.
+The legacy in-surface `Reply` Slot and `Show reply` property have been removed from all six active variants. Five dependent historical exploration instances were detached only in the archive to preserve their visual evidence and original height. All current examples use the detached Reply Preview outside the Composer surface.
 
 Visual and structural instance QA: detached Reply, inline Quote, combined
 Reply + Quote at 376px, and combined compositions at 320px and 640px.
@@ -136,7 +137,7 @@ The selected Reply's property keys changed from set-level to
 component-level; a probe and post-migration inspection confirmed preservation
 of the linked Reply instances and their overridden content.
 
-The curated Playground has 15 source-linked Composer instances grouped by
+The original curated Playground has 15 source-linked Composer instances grouped by
 typical usage, alternate composition and edge cases, including 320px and
 640px compositions. Structural inspection found no unlinked instances;
 rendered visual review confirmed the wide example and the properties panel
@@ -144,6 +145,59 @@ are no longer clipped. Shared documentation utilities were reused without
 changing their masters. The original exploratory frames and alternative
 masters are preserved in [Archive — legacy & scratch](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25691-3158)
 outside the active work area. No publication or runtime behavior is implied.
+
+### Figma design-asset publication preparation — 2026-12-17
+
+The four intended discoverable Library assets are `Composer`,
+`Composer / Attachment Preview`, `Composer / Reply Preview`, and
+`Composer / Quote Block`. Original main node IDs, keys and variant counts
+remain unchanged. The superseded Reply Appearance set retains its
+underscore-prefixed archive name; verify the actual exclusion list in the
+Figma Publish dialog before distribution. Library publication itself and
+external-file consumer regression have not been executed.
+
+- Attachments and Quote blocks have the corresponding Composer asset as a
+  preferred Slot value; References prefers the existing Chip family.
+- Primary Action is an exposed Icon Button instance across all six states.
+  Configure action icon and state according to the consuming composition.
+  The exposure does not define automated Send eligibility.
+- The standalone Reply master initially lost persisted property definitions
+  following extraction from its Appearance set. Rebound the original text
+  and remove layers to restored component properties; tested a fresh
+  instance, repaired 12 existing instances, and restored the previously
+  recorded long-excerpt overrides in the curated and archive samples.
+- Repaired Hover's missing Placeholder, Filled and Value references.
+  Fresh-instance tests retained draft, placeholder and Filled during
+  transitions through all six states. A separate narrow-instance test
+  preserved Quote and Attachment content through the state transitions;
+  320px quote content wrapped to 60px without truncation. For manually
+  inserted Quote blocks, use Fill width and Hug height. Figma's Disabled
+  variant does not automatically disable independently inserted Slot content;
+  consuming designers must configure those controls appropriately.
+- Structural inspection of the Playground (15 curated + 16 appearance
+  specimens): 31 Composer instances, eight linked Reply instances, eight
+  linked Quote instances, and no unlinked instances.
+- [Appearance-mode QA](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25698-2624):
+  rendered JobVision/Cando × Light/Dark, with reply + quote, attachments,
+  error + focus, and minimal disabled specimens. This is visual evidence,
+  not measured contrast or assistive-technology certification.
+- [LTR direction reference](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25699-4667):
+  static anatomy snapshot with mirrored logical Start/End actions and
+  markers, left-aligned text, and verified quote wrapping. The live master
+  remains RTL-first. No additional Direction axis or automatic Figma
+  mirroring is asserted.
+- Official [Figma token-compliance audit](../../integrations/figma-token-compliance.md)
+  scoped to the four active masters: 117 owned layers; 57 semantic color
+  bindings, zero raw/wrong/unresolved colors; 26 styled text layers,
+  zero unstyled; 76/76 nonzero spacing values bound after Quote gap
+  reconciliation; 15/17 radii bound. The two remaining 1px marker
+  radii are local optical geometry (2px-wide marker ends), not control
+  radius roles. No new tokens were created.
+
+The Figma design assets are prepared for **test-library distribution**
+within the current design scope. This is not a maturity promotion,
+approval of the outstanding behavior proposals, runtime or accessibility
+certification, or a claim that the library has been published.
 
 ## Message Input behavior — proposals awaiting owner review
 
@@ -236,9 +290,7 @@ Figma samples:
 - Exact editor content insertion/removal commands, quote-only submission,
   multiple quotes, source attribution and source-message availability.
 - Long-draft growth, overflow, maximum height and narrow/mobile treatment.
-- Legacy Reply authoring migration/retirement, LTR and appearance-mode QA,
-  keyboard and accessibility review, and publication readiness. The visual
-  presentation cleanup is complete for the reviewed RTL specimens.
+- Actual library publication and external consumer regression, live LTR authoring support (static direction reference exists), and keyboard/accessibility behavior review. The RTL Figma asset preparation and representative four-mode visual review are complete.
 - Runtime implementation, exact editor API, storage and serialization,
   Storybook parity, and executable tests remain outside this design task.
 
