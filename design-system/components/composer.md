@@ -64,6 +64,15 @@ must preserve that distinction.
   attachment, external reply preview, or separate input field.
 - Distinguish the quote from surrounding authored text with a neutral
   inline-start marker and secondary foreground, not an elevated card.
+- Provide RTL and LTR authoring masters so the marker remains at logical
+  Start (right in RTL, left in LTR). Direction controls marker placement;
+  it does not dictate the quoted text's direction or alignment. Set text
+  direction/alignment according to the quoted content, independently of
+  the surrounding message or Composer direction.
+- Keep the two direction-specific masters visually equivalent: same
+  typography, marker geometry, spacing, color roles, and editable Text
+  property. Do not add a global Composer Direction variant solely for this
+  internal composition.
 - Quoted text can wrap to available width. Editing or removing it must
   preserve surrounding draft content.
 - Preserve the quote's distinction from newly authored text in the sent
@@ -144,7 +153,7 @@ Source: [Composer / Documentation](https://www.figma.com/design/rROD8ctH9UfPGAMr
 | [Composer](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25578-137) | Original `Composer` set and all six interaction states preserved; prepared for Figma design-asset publication. |
 | [Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25652-1660) | Original approved Detached master, now standalone as `Composer / Reply Preview`, with three authoring properties: `Show remove`, `Context label`, `Message excerpt`. The previous appearance set retains the three superseded variants in the archive; no Appearance axis remains on the active source. |
 | [Attachment Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25635-863) | `Composer / Attachment Preview`; Selected, Uploading, Ready, Error. |
-| [Quote Block](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-1669) | `Composer / Quote Block`, editable text property; separately discoverable composition asset. |
+| [Quote Block · RTL](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25682-1669) | `Composer / Quote Block`, editable text property; existing master identity preserved. |\n| [Quote Block · LTR](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25824-13138) | `Composer / Quote Block · LTR`, separate discoverable companion with the same editable Text property and logical Start marker on the left. |
 
 The selected Reply specimen uses a neutral outlined default surface, no
 elevation, 48px height, existing Large radius, compact 12/16 typography,
@@ -153,6 +162,9 @@ and the existing Ghost XS close Icon Button. The current composition has
 specimen values, not a new token family. Quote uses the existing
 Body/Compact/SM text style (14/20), secondary foreground, a 2px neutral
 marker, and 8px spacing; text grows vertically with available width.
+The RTL and LTR masters differ only in marker placement and default text
+alignment for their respective content direction; text alignment remains
+independently overridable when the quote language differs from the layout.
 
 For Figma authoring, optional `Show quote` and `Quote blocks` Slot are
 present across the existing six states, immediately before the existing
@@ -184,8 +196,8 @@ of the proposed 1600px layout.
 The original Composer set (25578:137; six variants) is physically inside
 Section 01 beside its Axes & properties panel. The original Attachment
 Preview set (25635:863; four lifecycle variants), original selected
-Reply Preview (25652:1660), and Quote Block (25682:1669) are physically
-inside Section 03. All four active master node IDs and keys are unchanged.
+Reply Preview (25652:1660), and RTL Quote Block (25682:1669) plus its LTR
+companion (25824:13138) are physically inside Section 03. All four active master node IDs and keys are unchanged.
 The Reply master was extracted from the exploratory Appearance set; the
 set itself (25652:1682) remains archived with the three alternatives.
 The selected Reply's property keys changed from set-level to
