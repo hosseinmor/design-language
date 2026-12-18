@@ -53,7 +53,6 @@
     "design-system.component.combo-button",
     "design-system.component.composer",
     "design-system.component.content-switcher",
-    "design-system.component.conversation-message",
     "design-system.component.date-input",
     "design-system.component.date-picker",
     "design-system.component.dialog",
@@ -1432,21 +1431,6 @@
     {
       "from": "design-system.component.content-switcher",
       "to": "design-system.reference.component-mapping",
-      "type": "related"
-    },
-    {
-      "from": "design-system.component.conversation-message",
-      "to": "design-system.accessibility.responsive-and-zoom",
-      "type": "related"
-    },
-    {
-      "from": "design-system.component.conversation-message",
-      "to": "design-system.component.icon-button",
-      "type": "related"
-    },
-    {
-      "from": "design-system.component.conversation-message",
-      "to": "design-system.component.toggle-button",
       "type": "related"
     },
     {
