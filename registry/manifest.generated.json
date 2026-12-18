@@ -1194,14 +1194,22 @@
       "summary": "Composer captures conversational messages and keeps reply context separate from editable quoted content.",
       "status": "draft",
       "owner": "Design System team",
-      "last_reviewed": null,
+      "last_reviewed": "2026-12-17",
       "related": [
         "design-system.component.textarea",
         "design-system.component.rich-text-editor",
         "design-system.component.icon-button",
         "design-system.component.chip",
         "design-system.component.file-uploader",
-        "design-system.component.menu"
+        "design-system.component.menu",
+        "design-system.accessibility.component-authoring-contract",
+        "design-system.accessibility.core",
+        "design-system.accessibility.forms",
+        "design-system.accessibility.keyboard-navigation",
+        "design-system.accessibility.focus-management",
+        "design-system.accessibility.screen-reader-semantics",
+        "design-system.accessibility.dynamic-content-and-feedback",
+        "design-system.accessibility.pointer-touch-and-gestures"
       ],
       "topics": [
         "components",
