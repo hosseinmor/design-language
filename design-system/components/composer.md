@@ -88,7 +88,11 @@ creates a new Composer interaction state or a variant axis. Existing
 attachment, reference, action and text regions remain separate in the
 authoring composition. The selection-triggered Reply/Quote action on a
 source message belongs to conversation-message interaction; its placement
-and behavior are not finalized by this document.
+and behavior are not finalized by this document. Reply navigation, when
+provided, is a product-level composition of the sent Reply Preview and the
+owning conversation flow, not a Composer component behavior or variant.
+Source lookup, permissions, history loading and context restoration remain
+product-owned.
 
 ## Content entry and action placement — approved design decision
 
