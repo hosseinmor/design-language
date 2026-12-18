@@ -36,9 +36,9 @@ Absent regions collapse without reserved whitespace, except explicitly reserved 
 
 The main Message has Presentation (Bubble / Plain), Alignment (Start / End), Direction (RTL / LTR) and Width (Hug / Fill) axes. Bubble supports Hug and Fill; Plain uses Fill only. RTL is the canonical authoring direction. Start is right in RTL and left in LTR; End is the opposite. Text direction and alignment within Content remain independent from container placement.
 
-For AI conversations, the proposed default composition is a neutral user Bubble and full-width Plain assistant response. Human conversations can use two-sided bubbles; team threads can use Plain messages with identity and metadata.
+For AI conversations, the user-authored Bubble uses the existing `surface/accent-muted` token; the assistant response remains full-width Plain. This is a deliberately narrow conversation-pattern exception, not a Message variant or a change to the generic Bubble master. Human conversation bubbles remain neutral (`surface/muted`); team threads can use Plain messages with identity and metadata.
 
-Use existing typography, semantic surface, foreground, spacing and radius foundations; no new token is introduced. Use Body/SM for ordinary message text. Current Bubble padding is 12px horizontal and 8px vertical, radius Large (12px), and background surface/muted.
+Use existing typography, semantic surface, foreground, spacing and radius foundations; no new token is introduced. Use Body/SM for ordinary message text. Generic Bubble and human-chat Bubble use `surface/muted`; the AI conversation's user-authored Bubble may use the narrowly scoped `surface/accent-muted` exception above. Keep the assistant Plain response unfilled.
 
 ## Responsive design intent
 
