@@ -70,7 +70,7 @@ Quote Block is authored message content, not a reference preview. Reuse the exis
 
 ## Attachments
 
-Persisted file and image content uses the Attachments slot. Upload, progress, retry and draft removal belong to the authoring flow. Sent attachment operations are supplied by the consuming product. Attachment-only and multiple-attachment composition are supported in the design. Essential truncated filenames require a usable full-information path.
+Persisted file and image content uses the Attachments slot. Upload, progress, retry and draft removal belong to the authoring flow. Sent attachment operations are supplied by the consuming product. Attachment-only and multiple-attachment composition are supported in the design. Essential truncated filenames require a usable full-information path. In RTL compositions, filename and file metadata align to the right; in LTR compositions, they align to the left. The preview/document affordance, file information and available action follow the logical reading order.
 
 ### Figma attachment authoring and Composer boundary
 
