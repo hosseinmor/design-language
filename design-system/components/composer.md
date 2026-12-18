@@ -297,103 +297,192 @@ variant, or token override was necessary.
 This resolves the visual and Design Language dependency. It is not a
 runtime or external Library-distribution verification.
 
-## Message Input behavior — proposals awaiting owner review
+## Message Input behavior — reviewed component contract
 
-The following is an exploration of the open growth, keyboard, eligibility
-and generation questions. It is not approved system guidance. Do not
-derive a runtime API or a new variant axis from the examples.
+The following defaults define the reusable Composer interaction contract.
+They describe design-system behavior, not a runtime API. A consuming product
+may choose a different submission policy only when its workflow requires it
+and the alternative remains keyboard- and assistive-technology-operable.
 
 ### Growth and overflow
 
 - Preserve the existing one-line minimum (20px text line height), 12px
-  surface padding, 8px gap and 32px primary action specimen.
-- Candidate default: auto-grow the editable message content to a 120px
-  maximum content viewport (six 20px lines) and scroll the message body
-  internally beyond it. Compare 80px and 160px alternatives.
-- Quotes are part of the same scrollable message body. Attachment and
-  reference regions, detached Reply Preview and Action Area stay outside
-  the message-body scroll region. The action area remains available.
-- The consuming conversation layout must be able to reduce the available
-  height, especially in constrained panels and with a mobile keyboard.
-  Do not assume a viewport breakpoint or globally fixed height. Overall
-  overflow when context alone exhausts available space remains open.
-- No new global height token, size axis or resize handle is proposed.
-  Keep caret and focused controls visible; preserve normal text editing.
+  Surface padding, 8px gap and 32px Primary Action specimen.
+- Message Input auto-grows with content up to a maximum 120px content
+  viewport (six 20px lines). Beyond that limit, the editable message body
+  scrolls internally.
+- The scroll viewport owns only the editable message body. Quote content
+  inserted into the draft scrolls with that body. Attachment and Reference
+  regions, detached Reply Preview, Action Area and Bottom Accessory remain
+  outside that scroll viewport.
+- The consuming conversation layout must provide a usable available height,
+  especially in constrained panels and with a mobile keyboard. The Composer
+  must not cover the active caret or focused controls; the surrounding
+  layout owns viewport/panel resizing and overall overflow when contextual
+  regions exhaust available space.
+- No global height token, size axis or resize handle is introduced.
 
-### Keyboard and send eligibility
+### Keyboard and editing
 
-Candidate desktop shortcut: Enter submits only when the editor owns
-the event and the draft is eligible; Shift+Enter inserts a newline.
-Do not send during IME composition or while Enter is consumed by another
-control (for example a suggestion menu). Preserve ordinary editing and
-keyboard navigation. Mobile soft-keyboard behavior, user preference and
-alternative newline-first policies require owner/product review. The
-visible Send action remains available as the explicit submission path.
+- Preserve native text-editing behavior and the platform's standard Tab
+  navigation. The editor is one stop in the sequential focus order; nested
+  actions remain independently focusable in DOM/logical reading order.
+- On desktop, Enter submits only when the editor owns the key event, the
+  draft is eligible, no composition session is active, and no editor
+  suggestion/command surface consumes the key. Shift+Enter inserts a
+  newline.
+- During IME composition, Enter MUST commit the composition and MUST NOT
+  submit the message. Implementations must use the platform composition
+  state (for example `isComposing` / equivalent), not timing heuristics.
+- When a Mention, Reference suggestion, or other editor-owned popup is open,
+  its documented keyboard model owns the relevant keys (including Enter,
+  Escape and arrow keys). Enter selects/accepts the active suggestion where
+  appropriate; it does not also submit. Escape dismisses the active popup
+  before any higher-level dismissal behavior.
+- Outside an active popup, Escape does not clear the draft, remove context,
+  or cancel generation by default.
+- The visible Primary Action remains an explicit submission route. On
+  touch/mobile, do not assume a hardware Enter shortcut; use the platform
+  keyboard's action affordance only when its behavior is clear and does not
+  remove access to newline insertion. Preserve an explicit way to insert
+  newlines on mobile.
+- Do not introduce Composer-specific arrow-key navigation between toolbar
+  controls. Native Tab/Shift+Tab and each nested component's own interaction
+  contract remain authoritative.
 
-Candidate default: a non-whitespace message body enables Send when
-submission is permitted and the required content is ready. Empty or
-whitespace-only input does not qualify. Reply or reference context alone
-does not establish eligibility. Quote-only and ready-attachment-only
-submission are open consuming-product decisions; the specimen shows
-them disabled solely as one candidate, not an approved default.
+### Focus order and restoration
 
-If a selected attachment must finish uploading before submission, keep
-Send disabled until ready. If a failed attachment would invalidate the
-submission, preserve the draft and provide recovery or removal before
-sending. Do not silently drop a file or assume upload timing. The
-product decides whether a transfer is required before submission.
-Follow the existing File Uploader lifecycle boundaries and Icon Button
-contract: expose meaningful unavailable reasons through persistent
-context, not only a disabled tooltip.
+- Keep visual order, DOM order and logical RTL/LTR order aligned. The
+  recommended sequence is editable Message Input, visible Start Actions,
+  visible End Actions (including Primary Action), then any subsequent
+  controls in the consuming composition. Hidden optional regions contribute
+  no focus stops.
+- Reply Preview, attachment/reference previews and Bottom Accessory are
+  not focusable as containers unless their own content contains an actual
+  interactive control. Every nested remove/retry/action control retains its
+  own accessible name and focus behavior.
+- When an item is removed while focus is on its remove action, move focus
+  deliberately to the next logical item action; if there is no next item,
+  move to the previous item action; if the collection becomes empty, return
+  focus to the control that opened/added the collection or to the editor
+  when that trigger no longer exists. Do not leave focus on a removed node
+  or send it to the document body.
+- When a popup closes, return focus to its invoking control unless the
+  user's action intentionally moved focus to a newly created context.
+- When Reply/Quote context is removed, preserve editor focus and draft
+  selection if focus was in the editor. Do not steal focus for passive
+  context updates.
 
-### Generation
+### Submission eligibility and states
 
-For a single-response-at-a-time AI conversation, compare replacing Send
-with a Stop action in the same position while generation is ongoing.
-Permit preparation of a subsequent draft without sending it while the
-request is active. Stopping must not clear that draft. Whether generation
-is interruptible, concurrent submissions or queues are supported, and
-whether partial results persist belongs to the consuming product and
-runtime. No stop affordance without actual cancellation capability.
-The same shared Icon Button focus/name/tooltip requirements apply.
+- A non-whitespace message body is the default minimum condition for enabling
+  Send, provided submission is permitted and required content is ready.
+- Reply, Quote, Reference or other context alone does not make an empty
+  message eligible. Quote-only and ready-attachment-only submissions are
+  consuming-product policies; Composer does not assume they are allowed.
+- If a selected attachment must finish uploading before submission, Send
+  remains unavailable until it is ready. A failed required attachment
+  prevents submission until it is retried successfully or removed.
+- Preserve the draft and all context on failure. Never silently drop an
+  attachment or clear user-entered text after a failed submission.
+- Disabled/unavailable reasons must be available as persistent explanatory
+  text or a programmatic description where needed; a tooltip alone is not
+  sufficient.
+- Filled, Composer State and nested Primary Action State remain independent
+  Figma properties. The consuming implementation owns the actual eligibility
+  logic and configures the nested Icon Button accordingly.
 
-### Figma exploration evidence
+### Generation and cancellation
 
-[Archived Message Input behavior exploration](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25685-3073).
+- For a single-response-at-a-time AI conversation, the consuming composition
+  may replace Send with Stop in the same Primary Action position while a
+  response is being generated.
+- Stop is available only when the underlying operation can actually be
+  cancelled. It is a distinct action with an accessible name such as
+  “Stop generating”; it is not a disabled Send button.
+- Stopping generation must not clear a subsequently prepared draft. Preserve
+  the draft and its selection.
+- Whether generation is interruptible, concurrent submissions or queues are
+  supported, and whether partial results persist belongs to the consuming
+  product/runtime. Composer does not prescribe those business rules.
 
-Live Composer instances show actual 20px, 60px and 120px Message Input
-heights with overall 84px, 124px and 184px heights. The capped specimens
-are detached static viewport explorations, not the current Composer
-master or verified runtime scrolling. With identical nine-line content,
-the 80/120/160px viewports produce 144/184/224px base Composer heights.
-Combined Reply, ready attachment, reference and quote specimens at 320px
-and 376px demonstrate the proposed fixed-context/scrolling-body split.
-The sample Send/Stop states are authoring examples, not automated
-eligibility logic. No master change was made during this exploration.
+### Semantics and accessible naming
 
-Visual review: inspected rendered RTL examples. The mixed-quote viewport
-can show a partial final line at the clip boundary; the scroll thumb
-is illustrative. Actual caret, keyboard, focus, scroll and reflow
-behavior remain untested. Further accessibility and appearance QA are
-open. No proposal here supersedes the approved Reply/Quote split.
+- Implement Message Input with a native multiline text-entry control
+  (textarea or an equivalent platform-native editor where rich text is
+  required). Do not use a generic container with simulated textbox behavior.
+- Provide a persistent accessible label for the editor. Placeholder text is
+  supplementary and MUST NOT be its only accessible name. The consuming
+  product supplies the actual localized label and placeholder.
+- Icon-only actions use the shared Icon Button contract and have meaningful,
+  localized accessible names. Tooltip text supplements, but does not replace,
+  the accessible name.
+- Non-interactive Reply/Quote summaries, attachment metadata, References and
+  Bottom Accessory content remain ordinary content in reading order; do not
+  assign interactive roles to their containers.
+- Each attachment exposes its filename and meaningful type/status
+  information. Remove and Retry are separate named actions. Reference chips
+  use the canonical Chip semantics; Composer must not redefine them.
+- Validation/error text is programmatically associated with the editor or
+  relevant control. Expose invalid state only while the corresponding
+  validation error is active.
+- Expose upload progress/failure, submission success/failure and generation
+  status through the least interruptive appropriate status mechanism.
+  Routine progress/status updates must not repeatedly interrupt typing.
+  Do not move focus to a spinner or status message. Use an assertive alert
+  only for genuinely urgent information.
+- Do not add `role="application"`, custom toolbar roles, or live regions
+  to the entire Composer by default.
 
-## Open decisions and publication gates
+### Pointer, touch and responsive operation
 
-The following are unresolved and should not be inferred from the current
-Figma samples:
+- Every nested interactive action meets the shared 24×24 CSS px minimum
+  target-size requirement or a documented WCAG exception. Frequent touch
+  actions should use the larger shared JV target guidance where practical.
+- All actions must work without hover. Drag-and-drop attachment support, if
+  offered, must have an equivalent file-picker action; dragging cannot be
+  the only way to attach a file.
+- Narrow layouts may wrap or reflow action groups according to their Slots,
+  but must preserve logical order, access to Primary Action and visible
+  focus. Do not solve overflow by clipping focusable controls.
+- RTL/LTR changes visual/logical ordering, not the underlying keyboard
+  sequence or semantic relationships.
 
-- Complete Composer state, content, and action contracts, including
-  disabled/validation behavior of optional quote and reply content,
-  attachment/reference combinations, and generation/stop behavior.
-- Exact editor content insertion/removal commands, quote-only submission,
-  multiple quotes, source attribution and source-message availability.
-- Long-draft growth, overflow, maximum height and narrow/mobile treatment.
-- Actual library publication and external consumer regression, live LTR authoring support (static direction reference exists), and keyboard/accessibility behavior review. The RTL Figma asset preparation and representative four-mode visual review are complete.
-- Runtime implementation, exact editor API, storage and serialization,
-  Storybook parity, and executable tests remain outside this design task.
+### Testing required before accessibility sign-off
 
-The approved design scope is the editable Figma assets, Reply/Quote
-composition, single content-add entry, and reuse of the canonical
-Removable Chip for References. The remaining behavior proposals are
-not approved by this asset finalization. The full component remains
-Draft and must not be used as an accessibility retrieval stop signal.
+- Keyboard-only: Tab/Shift+Tab order, Enter, Shift+Enter, Escape, open
+  suggestion navigation, popup ownership, and focus restoration after
+  remove/retry/close actions.
+- IME: verify Enter commits composition without submitting for representative
+  Persian and other supported input methods.
+- Screen reader: inspect editor name/role/value, action names, error
+  descriptions, attachment status, and async status feedback in the
+  supported browser/assistive-technology matrix.
+- Pointer/touch: verify target dimensions, no hover-only actions, file-picker
+  alternative to drag-and-drop, and operation with the on-screen keyboard.
+- Responsive/RTL: verify narrow widths, zoom/reflow, caret visibility,
+  scrollable draft behavior and logical focus order.
+- Failure paths: upload failure/retry/removal, submission failure, generation
+  cancellation, and preservation of draft/context.
+
+These are the approved design-system defaults. Runtime implementation,
+browser/assistive-technology testing and Storybook parity remain separate
+implementation/release gates and are not claimed by this design contract.
+
+## Remaining publication and implementation gates
+
+- Actual Figma Library publication and external consumer regression remain
+  unperformed; the Composer asset remains unpublished pending owner review.
+- Live LTR authoring support is not established by the static direction
+  reference. The reviewed contract requires logical RTL/LTR behavior, but
+  automatic Figma mirroring is not claimed.
+- Runtime implementation, exact editor API, storage/serialization,
+  Storybook parity and executable tests remain outside this design task.
+- The keyboard, semantics, focus, pointer and status contracts above are
+  design requirements. They are not evidence that runtime behavior has been
+  implemented or tested.
+
+The design-system interaction and accessibility defaults are now defined.
+The component remains Draft until the outstanding design publication gates
+and required visual/owner review are complete. Do not infer runtime parity
+or accessibility certification from this documentation.
