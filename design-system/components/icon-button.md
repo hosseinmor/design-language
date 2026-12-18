@@ -270,6 +270,12 @@ The icon itself should normally be decorative for assistive technology when the 
 
 Do not include the word “button” in the accessible name; native Button semantics already expose the role.
 
+## Figma Focus effect rendering
+
+All 28 `State=Focus` variants use the shared `Focus/Default` Effect Style. Figma's effect renderer requires a non-zero-alpha geometry fill on the effect-owning layer for this ring to render. The Icon Button Focus masters therefore carry a 1% fill bound to the existing `surface/default` semantic variable. This is a rendering carrier only: it must not be treated as a visible component surface, replace the component border, alter dimensions, or introduce a new token. Keep the shared Effect Style as the sole source of Focus ring geometry and color. The effect-owning layer and its ancestors must not clip the external ring.
+
+This is a Figma authoring constraint only. Runtime Focus continues to follow the shared `:focus-visible` contract and its CSS `outline` implementation; do not reproduce the 1% fill workaround in code.
+
 ## Keyboard and Focus
 
 Prefer a native `<button>` element for action semantics.
