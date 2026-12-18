@@ -333,8 +333,8 @@ component-property references.
 ### Bottom Accessory layout and visual contract
 
 - Width: Fill Container; track the Composer's available width.
-- Height: 28px for the approved Page Context specimen; the Slot itself hugs
-  consumer content vertically, subject to the consuming composition.
+- Height: Hug Contents. The Slot uses 6px top/bottom inset; with the
+  16px Page Context icon/text row this produces the approved 28px specimen.
 - Gap between Surface and Accessory: 0.
 - Background: `surface/neutral-muted`.
 - Top corners: `0px · None`; bottom corners: `12px · Large`.
