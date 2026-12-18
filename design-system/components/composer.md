@@ -316,19 +316,28 @@ product-specific property.
 - Keep the existing six State variants and all existing child component
   identities and property references.
 
-The master now has two structural levels:
+The master uses an outer vertical assembly with two in-flow children
+and one conditional background layer:
 
 1. **Composer Surface** — contains the existing editable surface, including
    Attachments, References, Quote blocks, Message Input, Action Area and
-   Error message where applicable. Preserve its existing surface fill,
-   border, 12px Large radius, 12px content inset and internal spacing.
-2. **Bottom Accessory** — a full-bleed sibling row below the Surface, with
-   zero gap. It is outside the Surface and outside the Message Input scroll
-   viewport.
+   Error message where applicable. Preserve its existing fill, border,
+   12px radius, 12px content inset and internal spacing.
+2. **Bottom Accessory Background** — an internal, absolute-positioned
+   background overlay, shown by the same `Show bottom accessory` Boolean.
+   It is anchored to the outer assembly's bottom edge and overlaps the
+   Surface's lower 12px. This masks the Surface's lower rounded corners and
+   border only while the accessory is visible; the original Surface radius
+   and border remain untouched when the accessory is hidden.
+3. **Bottom Accessory** — a full-bleed native Slot after the Surface in the
+   outer vertical Auto Layout, with zero gap. It is outside the Message Input
+   scroll viewport. Its own fill is transparent; the internal background
+   overlay supplies the neutral surface behind its content.
 
-The Surface wrapper is an internal layout container, not a new public
-component or property. Existing child nodes retain their identities and
-component-property references.
+The overlay is not a public component or a second content Slot. It must stay
+behind the Slot content, stretch to the outer width, and remain anchored to
+the bottom as Message Input and Surface height change. Existing child nodes
+retain their identities and component-property references.
 
 ### Bottom Accessory layout and visual contract
 
@@ -336,11 +345,15 @@ component-property references.
 - Height: Hug Contents. The Slot uses 6px top/bottom inset; with the
   16px Page Context icon/text row this produces the approved 28px specimen.
 - Gap between Surface and Accessory: 0.
-- Background: `surface/neutral-muted`.
-- Top corners: `0px · None`; bottom corners: `12px · Large`.
-- Bind the background and corner radii to their existing semantic/Figma
-  variables. Do not create new tokens.
-- Keep the Surface's existing border and radius unchanged.
+- Background: `surface/neutral-muted`, provided by the conditional
+  Bottom Accessory Background overlay behind the Slot.
+- The visible accessory region has square top corners and `12px · Large`
+  bottom corners. The overlay masks the Surface's lower 12px so the
+  transition is flush, with no rounded seam or gap.
+- Bind the overlay fill and the Slot's bottom radii to existing
+  semantic/Figma variables. Do not create new tokens.
+- When the accessory is hidden, the overlay and Slot both collapse and the
+  original Surface border and four 12px corners remain visually unchanged.
 - The optional row remains outside the Message Input's 120px scroll viewport.
   As Message Input grows, the accessory stays after the Surface at the
   bottom of the Composer assembly.
@@ -395,7 +408,10 @@ Before publishing the component:
   mapping;
 - verify Fill Container and 28px specimen height at wide and narrow widths;
 - verify the default-off state collapses with no reserved space;
-- verify the Surface's existing border, fill and Large radius are preserved;
+- verify the Surface's existing border, fill and Large radius are preserved
+  when the accessory is hidden, and masked only at the bottom when shown;
+- verify the overlay stays bottom-anchored through multiline growth and does
+  not cover Message Input, Action Area or Slot content;
 - verify `surface/neutral-muted`, `fg/tertiary`, `0px · None` and
   `12px · Large` bindings;
 - verify RTL/LTR content order and alignment;
