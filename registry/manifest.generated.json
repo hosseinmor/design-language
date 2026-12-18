@@ -1254,10 +1254,7 @@
         "design-system.accessibility.dynamic-content-and-feedback"
       ],
       "topics": [
-        "components",
-        "conversation",
         "conversation-message",
-        "messaging",
         "design-system-component"
       ],
       "path": "design-system/components/conversation-message.md"
