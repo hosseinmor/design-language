@@ -437,15 +437,12 @@ structural update: the new Boolean resolves to false, and the hidden
 background/Slot add no layout height. Five dedicated QA instances exercise
 the enabled accessory states.
 
-### Token semantics note for review
+### Token semantics — resolved
 
-The requested D2 treatment is implemented with `surface/neutral-muted`.
-The current [Color Semantics](../tokens/color/semantics.md) describes this
-token as a visible neutral interactive treatment, while the Page Context
-example is read-only metadata. Preserve the selected visual direction for
-this review, but confirm whether this is an intentional use of that token
-or a semantic-token reconciliation that needs owner approval. Do not
-silently substitute `surface/muted` or redefine either token here.
+The Bottom Accessory assembly is passive structural backing, not an
+interactive control. It uses the existing `surface/muted` role. The
+interactive `surface/neutral-muted` role is not used for this accessory.
+No new token or semantic exception was introduced.
 
 ### Figma review gates
 
@@ -466,11 +463,12 @@ Before publishing the component:
 - verify the Composer Surface has no duplicate parent fill and all
   Composer-owned spacing values are bound to existing 6px, 8px and 12px
   variables;
-- verify `surface/neutral-muted`, `fg/tertiary`, `0px · None` and
+- verify `surface/muted`, `fg/tertiary`, `0px · None` and
   `12px · Large` bindings;
 - verify RTL/LTR content order and alignment;
-- verify multiline growth and coexistence with Attachments, References,
-  Quote blocks and Action Area;
+- verify multiline Message Input growth independently from the fixed-height
+  Bottom Accessory, and coexistence with Attachments, References, Quote blocks
+  and Action Area;
 - verify existing instances and property overrides before any Library
   publication.
 
