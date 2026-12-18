@@ -8,7 +8,7 @@ knowledge_state: verified
 document_maturity: reviewed
 design_status: draft
 design_maturity: usable-for-product-testing
-last_reviewed: '2026-12-17'
+last_reviewed: '2026-12-18'
 related:
   - design-system.component.textarea
   - design-system.component.rich-text-editor
@@ -128,6 +128,30 @@ Keep content addition, voice input, and submission distinct:
 The representative advanced toolbar is Plus + Mic + Send. Do not present
 Plus, paperclip, and image together as redundant default entry points.
 A voice input action is not a content-add menu item by default.
+
+### Primary Action ownership
+
+Primary Action is a nested instance of the shared Icon Button, not a
+Composer-specific button implementation.
+
+- Keep its Style fixed to Primary and Size fixed to Small.
+- Configure its Icon and State on the nested Icon Button instance in the
+  consuming Figma composition. Do not add duplicate Composer-level Icon,
+  Style, Size or State properties.
+- The master default is Disabled, representing an empty/non-submittable
+  draft. A consumer specimen with a submittable draft configures the nested
+  Icon Button as Enabled.
+- Send and Stop are icon/command choices for the same action position.
+  During AI generation, the consumer may swap Send for Stop and keep the
+  action operable; the Composer does not prescribe the generation lifecycle
+  or cancellation result.
+- Composer Filled and Composer State are independent from the nested
+  Icon Button's State. Figma authoring must configure the nested action
+  explicitly; no automatic dependency is implied.
+
+Do not expand the Composer variant matrix to represent Icon Button states.
+The nested Icon Button retains ownership of its own focus, hover, active and
+disabled treatments.
 
 Use the existing [Icon Button](icon-button.md) and [Menu](menu.md)
 components. The plus trigger is a low-emphasis icon-only menu trigger
@@ -297,6 +321,161 @@ variant, or token override was necessary.
 This resolves the visual and Design Language dependency. It is not a
 runtime or external Library-distribution verification.
 
+## Bottom Accessory — design extension for review
+
+**Status: implemented in the editable Figma source; awaiting visual review.**
+This is a generic Composer extension, not a Page Context feature and not a
+product-specific property.
+
+### Component architecture
+
+- Add a native **Bottom Accessory** Slot as a sibling of **Composer Surface**,
+  after the Surface in the outer vertical Auto Layout.
+- Expose the Slot through the Boolean **Show bottom accessory**, default
+  `false`. When false, the Slot is hidden and contributes no layout space.
+- Do not add a State variant, appearance axis, Page Context property, or
+  product-specific content to the Composer master.
+- The Slot accepts arbitrary consumer-owned content. The Page Context row is
+  a Playground example only; it is not fixed master content.
+- Keep the existing six State variants and all existing child component
+  identities and property references.
+
+The master uses an outer vertical assembly with two in-flow children and a
+conditional assembly background behind them:
+
+1. **Composer Surface** — contains the existing editable surface, including
+   Attachments, References, Quote blocks, Message Input, Action Area and
+   Error message where applicable. Preserve its existing fill, border,
+   12px radius, 12px content inset and internal spacing. Its existing
+   **Surface Background** retains the original border and all four 12px
+   corners in both accessory states.
+2. **Bottom Accessory Assembly Background** — an internal, absolute-positioned
+   background rectangle at the outer assembly level, shown by the same
+   `Show bottom accessory` Boolean. It sits behind Composer Surface and
+   Bottom Accessory, stretches to the full width and complete height of the outer
+   assembly, and uses structural `surface/muted` with 12px Large radius on
+   all four corners. It provides passive backing visible around the Surface's
+   rounded lower corners and behind the accessory row. It does not overlap,
+   mask, or alter the Surface.
+3. **Bottom Accessory** — a full-bleed native Slot after the Surface in the
+   outer vertical Auto Layout, with zero gap. It is outside the Message Input
+   scroll viewport. The Slot is transparent (no fill, stroke or independent
+   corner treatment) and hugs its content; the assembly background shows
+   through behind it.
+
+The assembly background is not a public component or a second content Slot.
+It is absolute-positioned and excluded from layout, so it adds no height.
+The Slot has a fixed 28px height; its content must fit within that row. Existing child
+nodes retain their identities and component-property references.
+
+**Surface and spacing ownership in Figma:** the `Composer Surface` frame
+itself is transparent. Its nested `Surface Background` is the sole owner of
+the white `surface/default` fill, border, radius and shared Focus effect;
+do not add a duplicate fill to the parent frame. Bind the Surface's 12px
+padding and 8px gap, the Quote blocks 8px gap, and the Bottom Accessory's
+6px vertical / 12px horizontal padding to the existing spacing variables.
+The Start/End action Slots and Bottom Accessory Slot do not clip their
+consumer content, preserving nested focus effects and other intended
+overflow.
+
+### Bottom Accessory layout and visual contract
+
+- Width: Fill Container; track the Composer's available width.
+- Height: fixed 28px. The Slot uses 6px top/bottom inset around a
+  16px single-line content row. Long text truncates to one line; it must not
+  wrap or increase the accessory height.
+- Gap between Surface and Accessory: 0.
+- Background: structural `surface/muted`, bound to the conditional assembly
+  background behind Composer Surface and the Slot.
+- The outer assembly background has `12px · Large` radius on all corners.
+  The Surface keeps its own border and all four 12px corners; its rounded
+  lower corners remain visible against the neutral backing.
+- The Slot itself is transparent and has no independent corner treatment.
+  The background visible behind it comes from the outer assembly.
+- Bind the assembly background fill and its four radii to existing
+  semantic/Figma variables. Do not create new tokens.
+- When the accessory is hidden, the assembly background and Slot both
+  collapse/hide; the original Surface remains visually unchanged.
+- The optional row remains outside the Message Input's 120px scroll viewport.
+  As Message Input grows, the accessory stays after the Surface at the
+  bottom of the Composer assembly.
+- The Slot must reflow with the available container width; do not add a
+  breakpoint or fixed-width assumption.
+
+### Page Context example — Playground only
+
+The selected reference is [D2 · Attached bottom](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25835-9669),
+based on the [Context / Attached Bar comparison](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25835-9432).
+
+The example content is read-only and contains:
+- a 16px Work icon;
+- 12px `Body/Compact/XS` text;
+- `fg/tertiary` for both icon and text;
+- logical trailing alignment in RTL and logical leading alignment in LTR;
+- no chevron, remove action, hover treatment, or interactive affordance.
+
+The sample content must remain replaceable through the Slot. Do not expose
+its label, icon, or Page Context meaning as Composer component properties.
+
+### Compatibility and visual QA
+
+The [Bottom Accessory Playground QA](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25842-3431)
+contains five source-linked examples:
+- Composer without the accessory;
+- accessory enabled with RTL content;
+- accessory enabled with LTR content;
+- multiline message with a fixed 28px accessory to verify that the draft
+  grows independently while the accessory stays fixed and long accessory
+  labels truncate to one line; the assembly background still spans the
+  complete composition while the Surface keeps its full border and corners;
+- 320px narrow composition combining Attachment, Reference, Quote and
+  secondary Action Area content with the accessory.
+
+The six existing State variants remain unchanged. All 32 pre-existing
+Composer instances in the original Playground were checked after the
+structural update: the new Boolean resolves to false, and the hidden
+background/Slot add no layout height. Five dedicated QA instances exercise
+the enabled accessory states.
+
+### Token semantics — resolved
+
+The Bottom Accessory assembly is passive structural backing, not an
+interactive control. It uses the existing `surface/muted` role. The
+interactive `surface/neutral-muted` role is not used for this accessory.
+No new token or semantic exception was introduced.
+
+### Figma review gates
+
+Before publishing the component:
+- inspect the six variants and verify the native Slot/Boolean property
+  mapping;
+- verify Fill Container and 28px specimen height at wide and narrow widths;
+- verify the default-off state collapses with no reserved space;
+- verify the Surface's existing border, fill and all four Large corners
+  remain unchanged with the accessory both hidden and shown;
+- verify the transparent Slot hugs content (including the 44px two-line QA
+  case) and the conditional assembly background stretches to the full
+  combined height and width;
+- verify the assembly background stays behind Surface and Slot content and
+  does not cover Message Input, Action Area or accessory content;
+- verify Start/End action Slots do not clip the shared external Focus effect
+  on nested Icon Buttons;
+- verify the Composer Surface has no duplicate parent fill and all
+  Composer-owned spacing values are bound to existing 6px, 8px and 12px
+  variables;
+- verify `surface/muted`, `fg/tertiary`, `0px · None` and
+  `12px · Large` bindings;
+- verify RTL/LTR content order and alignment;
+- verify multiline Message Input growth independently from the fixed-height
+  Bottom Accessory, and coexistence with Attachments, References, Quote blocks
+  and Action Area;
+- verify existing instances and property overrides before any Library
+  publication.
+
+This Figma work is design evidence only. Runtime max-height/scroll behavior,
+runtime API, Storybook parity and implementation are not certified here.
+Do not publish the Composer component until the visual review is complete.
+
 ## Message Input behavior — partially resolved; remaining proposals await owner review
 
 The structural ownership of text overflow and the 120px Message Input cap
@@ -393,6 +572,12 @@ is illustrative. Actual caret, keyboard, focus, scroll and reflow
 behavior remain untested. Further accessibility and appearance QA are
 open. No proposal here supersedes the approved Reply/Quote split.
 
+**Resolved authoring decisions — 2026-12-18.** The editable Surface owns
+its visible Focus target; nested actions own their individual Focus targets.
+Primary Action remains a nested Icon Button with its own Icon and State
+configuration. The passive Bottom Accessory assembly backing uses
+`surface/muted`, not an interactive neutral-control surface.
+
 ## Accessibility
 
 ### Status and retrieval boundary
@@ -416,6 +601,32 @@ and [Pointer, Touch, and Gestures](../../accessibility/pointer-touch-and-gesture
 The composed [Icon Button](icon-button.md), [Menu](menu.md), [Chip](chip.md),
 and [File Uploader](file-uploader.md) retain ownership of their own
 component contracts.
+
+### Open accessibility decisions
+
+### Resolved focus-target decision
+
+The Composer contains independently perceived focus targets. Apply the
+shared [Focus Management](../../accessibility/focus-management.md) contract
+to the target that actually owns visible focus:
+
+- When the editable message surface owns visible focus, show the shared
+  Focus ring on the `Surface Background`, which is the perceived boundary
+  of the editable control.
+- When a nested action (including Primary Action, content-add, or voice
+  input) owns visible focus, show the shared Focus ring on that Icon Button
+  only. Do not also apply the Composer Surface Focus ring.
+- The Composer `State=Focus` Figma variant represents visible focus on the
+  editable message surface. It does not represent focus anywhere inside the
+  Composer. A focused nested action uses its own Icon Button Focus state
+  while the Composer remains in its non-focused Surface state.
+- Error + Focus on the editable surface preserves the Error border and adds
+  the shared external Focus ring. Action focus does not clear or replace an
+  independently present Composer validation state.
+
+This resolves only the visual focus-target ownership. Focus order,
+movement, restoration, editing shortcuts, announcements and other
+component-specific accessibility behavior remain open.
 
 ### Open accessibility decisions
 
