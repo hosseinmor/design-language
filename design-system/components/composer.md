@@ -297,6 +297,117 @@ variant, or token override was necessary.
 This resolves the visual and Design Language dependency. It is not a
 runtime or external Library-distribution verification.
 
+## Bottom Accessory — design extension for review
+
+**Status: implemented in the editable Figma source; awaiting visual review.**
+This is a generic Composer extension, not a Page Context feature and not a
+product-specific property.
+
+### Component architecture
+
+- Add a native **Bottom Accessory** Slot as a sibling of **Composer Surface**,
+  after the Surface in the outer vertical Auto Layout.
+- Expose the Slot through the Boolean **Show bottom accessory**, default
+  `false`. When false, the Slot is hidden and contributes no layout space.
+- Do not add a State variant, appearance axis, Page Context property, or
+  product-specific content to the Composer master.
+- The Slot accepts arbitrary consumer-owned content. The Page Context row is
+  a Playground example only; it is not fixed master content.
+- Keep the existing six State variants and all existing child component
+  identities and property references.
+
+The master now has two structural levels:
+
+1. **Composer Surface** — contains the existing editable surface, including
+   Attachments, References, Quote blocks, Message Input, Action Area and
+   Error message where applicable. Preserve its existing surface fill,
+   border, 12px Large radius, 12px content inset and internal spacing.
+2. **Bottom Accessory** — a full-bleed sibling row below the Surface, with
+   zero gap. It is outside the Surface and outside the Message Input scroll
+   viewport.
+
+The Surface wrapper is an internal layout container, not a new public
+component or property. Existing child nodes retain their identities and
+component-property references.
+
+### Bottom Accessory layout and visual contract
+
+- Width: Fill Container; track the Composer's available width.
+- Height: 28px for the approved Page Context specimen; the Slot itself hugs
+  consumer content vertically, subject to the consuming composition.
+- Gap between Surface and Accessory: 0.
+- Background: `surface/neutral-muted`.
+- Top corners: `0px · None`; bottom corners: `12px · Large`.
+- Bind the background and corner radii to their existing semantic/Figma
+  variables. Do not create new tokens.
+- Keep the Surface's existing border and radius unchanged.
+- The optional row remains outside the Message Input's 120px scroll viewport.
+  As Message Input grows, the accessory stays after the Surface at the
+  bottom of the Composer assembly.
+- The Slot must reflow with the available container width; do not add a
+  breakpoint or fixed-width assumption.
+
+### Page Context example — Playground only
+
+The selected reference is [D2 · Attached bottom](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25835-9669),
+based on the [Context / Attached Bar comparison](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25835-9432).
+
+The example content is read-only and contains:
+- a 16px Work icon;
+- 12px `Body/Compact/XS` text;
+- `fg/tertiary` for both icon and text;
+- logical trailing alignment in RTL and logical leading alignment in LTR;
+- no chevron, remove action, hover treatment, or interactive affordance.
+
+The sample content must remain replaceable through the Slot. Do not expose
+its label, icon, or Page Context meaning as Composer component properties.
+
+### Compatibility and visual QA
+
+The [Bottom Accessory Playground QA](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25842-3431)
+contains five source-linked examples:
+- Composer without the accessory;
+- accessory enabled with RTL content;
+- accessory enabled with LTR content;
+- multiline message with the accessory remaining below the Surface;
+- 320px narrow composition combining Attachment, Reference, Quote and
+  secondary Action Area content with the accessory.
+
+The six existing State variants remain unchanged. Eleven pre-existing
+Composer instances in the original Playground were checked after the
+structural update: the new Boolean is false, existing dimensions and
+content overrides remain intact, and the optional row adds no height.
+
+### Token semantics note for review
+
+The requested D2 treatment is implemented with `surface/neutral-muted`.
+The current [Color Semantics](../tokens/color/semantics.md) describes this
+token as a visible neutral interactive treatment, while the Page Context
+example is read-only metadata. Preserve the selected visual direction for
+this review, but confirm whether this is an intentional use of that token
+or a semantic-token reconciliation that needs owner approval. Do not
+silently substitute `surface/muted` or redefine either token here.
+
+### Figma review gates
+
+Before publishing the component:
+- inspect the six variants and verify the native Slot/Boolean property
+  mapping;
+- verify Fill Container and 28px specimen height at wide and narrow widths;
+- verify the default-off state collapses with no reserved space;
+- verify the Surface's existing border, fill and Large radius are preserved;
+- verify `surface/neutral-muted`, `fg/tertiary`, `0px · None` and
+  `12px · Large` bindings;
+- verify RTL/LTR content order and alignment;
+- verify multiline growth and coexistence with Attachments, References,
+  Quote blocks and Action Area;
+- verify existing instances and property overrides before any Library
+  publication.
+
+This Figma work is design evidence only. Runtime max-height/scroll behavior,
+runtime API, Storybook parity and implementation are not certified here.
+Do not publish the Composer component until the visual review is complete.
+
 ## Message Input behavior — partially resolved; remaining proposals await owner review
 
 The structural ownership of text overflow and the 120px Message Input cap
