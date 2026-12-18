@@ -344,6 +344,16 @@ It is absolute-positioned and excluded from layout, so it adds no height.
 The Slot alone determines the accessory row's Hug height. Existing child
 nodes retain their identities and component-property references.
 
+**Surface and spacing ownership in Figma:** the `Composer Surface` frame
+itself is transparent. Its nested `Surface Background` is the sole owner of
+the white `surface/default` fill, border, radius and shared Focus effect;
+do not add a duplicate fill to the parent frame. Bind the Surface's 12px
+padding and 8px gap, the Quote blocks 8px gap, and the Bottom Accessory's
+6px vertical / 12px horizontal padding to the existing spacing variables.
+The Start/End action Slots and Bottom Accessory Slot do not clip their
+consumer content, preserving nested focus effects and other intended
+overflow.
+
 ### Bottom Accessory layout and visual contract
 
 - Width: Fill Container; track the Composer's available width.
@@ -426,6 +436,11 @@ Before publishing the component:
   combined height and width;
 - verify the assembly background stays behind Surface and Slot content and
   does not cover Message Input, Action Area or accessory content;
+- verify Start/End action Slots do not clip the shared external Focus effect
+  on nested Icon Buttons;
+- verify the Composer Surface has no duplicate parent fill and all
+  Composer-owned spacing values are bound to existing 6px, 8px and 12px
+  variables;
 - verify `surface/neutral-muted`, `fg/tertiary`, `0px · None` and
   `12px · Large` bindings;
 - verify RTL/LTR content order and alignment;
