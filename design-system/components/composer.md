@@ -396,10 +396,11 @@ contains five source-linked examples:
 - 320px narrow composition combining Attachment, Reference, Quote and
   secondary Action Area content with the accessory.
 
-The six existing State variants remain unchanged. Eleven pre-existing
+The six existing State variants remain unchanged. All 32 pre-existing
 Composer instances in the original Playground were checked after the
-structural update: the new Boolean is false, existing dimensions and
-content overrides remain intact, and the optional row adds no height.
+structural update: the new Boolean resolves to false, and the hidden
+background/Slot add no layout height. Five dedicated QA instances exercise
+the enabled accessory states.
 
 ### Token semantics note for review
 
