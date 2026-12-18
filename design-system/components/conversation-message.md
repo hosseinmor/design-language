@@ -122,7 +122,9 @@ The above are product-level pattern explorations, not component specifications. 
 
 Follow the shared responsive and zoom, focus, keyboard and dynamic-content guidance. Preserve reading order, access to essential actions, and meaningful mixed-direction content; a hover-only tooltip cannot be the sole way to obtain essential truncated information. Do not announce every animation/streaming frame or move focus merely because status updates.
 
-Remaining review: owner review of proposed source navigation and inline editing; selected feedback and rich-content editing; comprehensive visual regression and usage examples. Quote Block LTR authoring is represented by a separate Composer companion master and a live Message composition specimen. Icon Button's inverse-surface foreground treatment is not represented by the current component Style API; do not imply inverse Icon Button support without an owner-approved contract. Responsive Figma authoring reflow is addressed by Width=Hug / Fill. Runtime and assistive-technology testing have not been performed.
+Visual regression — Figma authoring review completed: all 12 master variants; AI / human / team compositions; lifecycle specimens; RTL/LTR logical alignment; Reply and Quote including the LTR Quote Block composition; action Rest / Hover / Keyboard Focus and touch; responsive 240px, 360px and 720px lanes; rich content; attachment handoff including attachment-only; truncation; and protected-content views. No blocking clipping, overlap or direction-placement defect was observed in the reviewed specimens. This is a Figma visual review, not browser or runtime regression.
+
+Remaining gates: product-owner decisions for detailed Reply Navigation and Inline Editing behavior; selected feedback after the shared Toggle Button contract; rich-content editing; registry validation and Figma publication / external-library consumer regression. Icon Button inverse-surface foreground remains unresolved. Runtime `:focus-visible`, keyboard behavior, screen-reader announcements and assistive-technology testing have not been performed.
 
 ## Figma documentation organization
 
