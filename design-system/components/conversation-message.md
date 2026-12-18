@@ -64,7 +64,7 @@ A Reply Preview references a prior message. It carries the source identity and a
 
 The Composer owns the detached draft Reply Preview and its remove action. Preserve that approved authoring composition. The Message-side historical Draft variants are retained for existing exploratory instances, not recommended insertion targets.
 
-Quote Block is authored message content, not a reference preview. Reuse the existing Composer Quote Block in the Message Content slot; it wraps to the available width rather than applying the one-line Reply truncation contract. Reply and Quote can coexist. Source navigation and unavailable-source treatment are proposed below for owner review. Shared Reply internals remain open; do not infer them from visual similarity.
+Quote Block is authored message content, not a reference preview. Reuse the existing Composer Quote Block in the Message Content slot; select the RTL or LTR companion according to the layout direction so its marker stays at logical Start. The quote text direction/alignment remains independent and follows its content. It wraps to the available width rather than applying the one-line Reply truncation contract. Reply and Quote can coexist. Source navigation and unavailable-source treatment are proposed below for owner review. Shared Reply internals remain open; do not infer them from visual similarity.
 
 ## Attachments
 
@@ -118,7 +118,7 @@ The above are design specimens rather than wired interaction or runtime evidence
 
 Follow the shared responsive and zoom, focus, keyboard and dynamic-content guidance. Preserve reading order, access to essential actions, and meaningful mixed-direction content; a hover-only tooltip cannot be the sole way to obtain essential truncated information. Do not announce every animation/streaming frame or move focus merely because status updates.
 
-Remaining review: owner review of proposed action placement, source navigation and inline editing; verify the exact keyboard order and behavior of optional quick-action duplicates; selected feedback and rich-content editing; Quote Block LTR authoring; comprehensive visual regression and usage examples. Icon Button's inverse-surface foreground treatment is not represented by the current component Style API; do not imply inverse Icon Button support without an owner-approved contract. Responsive Figma authoring reflow is addressed by Width=Hug / Fill. Runtime and assistive-technology testing have not been performed.
+Remaining review: owner review of proposed source navigation and inline editing; selected feedback and rich-content editing; comprehensive visual regression and usage examples. Quote Block LTR authoring is represented by a separate Composer companion master; verify it in the consuming Message content composition during visual regression. Icon Button's inverse-surface foreground treatment is not represented by the current component Style API; do not imply inverse Icon Button support without an owner-approved contract. Responsive Figma authoring reflow is addressed by Width=Hug / Fill. Runtime and assistive-technology testing have not been performed.
 
 ## Figma documentation organization
 
@@ -136,6 +136,6 @@ The current 2528px documentation frame follows the reviewed presentation-width b
 - [Action access specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-4675)
 - [Reply navigation specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-5171)
 - [Inline editing specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-5263)
-- [Composer Quote Block](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25682-1669)
+- [Composer Quote Block · RTL](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25682-1669)\n- [Composer Quote Block · LTR](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25824-13138)
 
 No legacy ATS component or shared foundation is changed by this draft.
