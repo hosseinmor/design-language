@@ -165,6 +165,8 @@ marker, and 8px spacing; text grows vertically with available width.
 The RTL and LTR masters differ only in marker placement and default text
 alignment for their respective content direction; text alignment remains
 independently overridable when the quote language differs from the layout.
+The LTR companion is also demonstrated in the Conversation Message Quote-only
+specimen; this confirms composition use without changing the Message variants.
 
 For Figma authoring, optional `Show quote` and `Quote blocks` Slot are
 present across the existing six states, immediately before the existing
