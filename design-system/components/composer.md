@@ -299,9 +299,9 @@ runtime or external Library-distribution verification.
 
 ## Message Input behavior — partially resolved; remaining proposals await owner review
 
-The structural ownership of text overflow is now reviewed. The exact maximum
-height and the remaining keyboard, eligibility and generation behavior are
-still proposals, not approved system guidance. Do not derive a runtime API or
+The structural ownership of text overflow and the 120px Message Input cap
+are reviewed. Keyboard, eligibility and generation behavior remain open
+proposals, not approved system guidance. Do not derive a runtime API or
 a new variant axis from the examples.
 
 ### Growth and overflow
@@ -319,13 +319,16 @@ a new variant axis from the examples.
 - This boundary prevents long text from pushing the toolbar out of view;
   it does not establish a fixed maximum height for the overall Composer.
 
-**Still open — numeric cap and layout constraints**
+**Reviewed numeric cap**
 
+- The Message Input auto-grows from its one-line minimum to a maximum
+  content viewport of **120px (six 20px lines)**. Beyond this cap, the
+  Message Input scrolls internally; the surrounding Composer does not
+  become a fixed-height 120px container.
 - Preserve the existing one-line minimum (20px text line height), 12px
   surface padding, 8px gap and 32px primary action specimen.
-- 120px (six 20px lines) is the current candidate maximum Message Input
-  viewport, with 80px and 160px alternatives retained for comparison.
-  The numeric cap is **not yet approved**.
+- The 80px and 160px Figma comparisons are retained as unselected historical
+  alternatives, not supported sizing options or variants.
 - The consuming conversation layout must be able to reduce the available
   height, especially in constrained panels and with a mobile keyboard.
   Do not assume a viewport breakpoint or globally fixed height. Overall
