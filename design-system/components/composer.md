@@ -352,7 +352,7 @@ conditional assembly background behind them:
 2. **Bottom Accessory Assembly Background** — an internal, absolute-positioned
    background rectangle at the outer assembly level, shown by the same
    `Show bottom accessory` Boolean. It sits behind Composer Surface and
-   Bottom Accessory, stretches to the full width and Hug height of the outer
+   Bottom Accessory, stretches to the full width and complete height of the outer
    assembly, and uses structural `surface/muted` with 12px Large radius on
    all four corners. It provides passive backing visible around the Surface's
    rounded lower corners and behind the accessory row. It does not overlap,
@@ -365,7 +365,7 @@ conditional assembly background behind them:
 
 The assembly background is not a public component or a second content Slot.
 It is absolute-positioned and excluded from layout, so it adds no height.
-The Slot alone determines the accessory row's Hug height. Existing child
+The Slot has a fixed 28px height; its content must fit within that row. Existing child
 nodes retain their identities and component-property references.
 
 **Surface and spacing ownership in Figma:** the `Composer Surface` frame
@@ -381,10 +381,11 @@ overflow.
 ### Bottom Accessory layout and visual contract
 
 - Width: Fill Container; track the Composer's available width.
-- Height: Hug Contents. The Slot uses 6px top/bottom inset; with the
-  16px Page Context icon/text row this produces the approved 28px specimen.
+- Height: fixed 28px. The Slot uses 6px top/bottom inset around a
+  16px single-line content row. Long text truncates to one line; it must not
+  wrap or increase the accessory height.
 - Gap between Surface and Accessory: 0.
-- Background: `surface/neutral-muted`, bound to the conditional assembly
+- Background: structural `surface/muted`, bound to the conditional assembly
   background behind Composer Surface and the Slot.
 - The outer assembly background has `12px · Large` radius on all corners.
   The Surface keeps its own border and all four 12px corners; its rounded
@@ -423,10 +424,10 @@ contains five source-linked examples:
 - Composer without the accessory;
 - accessory enabled with RTL content;
 - accessory enabled with LTR content;
-- multiline message with a two-line, 44px Hug accessory to verify that the
-  transparent Slot grows with its content and the assembly background
-  stretches to the full combined height while the Surface keeps its
-  complete border and rounded lower corners;
+- multiline message with a fixed 28px accessory to verify that the draft
+  grows independently while the accessory stays fixed and long accessory
+  labels truncate to one line; the assembly background still spans the
+  complete composition while the Surface keeps its full border and corners;
 - 320px narrow composition combining Attachment, Reference, Quote and
   secondary Action Area content with the accessory.
 
