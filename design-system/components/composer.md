@@ -297,22 +297,35 @@ variant, or token override was necessary.
 This resolves the visual and Design Language dependency. It is not a
 runtime or external Library-distribution verification.
 
-## Message Input behavior — proposals awaiting owner review
+## Message Input behavior — partially resolved; remaining proposals await owner review
 
-The following is an exploration of the open growth, keyboard, eligibility
-and generation questions. It is not approved system guidance. Do not
-derive a runtime API or a new variant axis from the examples.
+The structural ownership of text overflow is now reviewed. The exact maximum
+height and the remaining keyboard, eligibility and generation behavior are
+still proposals, not approved system guidance. Do not derive a runtime API or
+a new variant axis from the examples.
 
 ### Growth and overflow
 
+**Reviewed structural decision**
+
+- Apply any maximum-height constraint to the **Message Input** region, not
+  to the overall Composer container.
+- When the Message Input reaches its eventual cap, its text-editing viewport
+  scrolls internally. Keep the Action Area outside that scroll region and
+  available to the user.
+- Keep References, Attachments and detached Reply Preview outside the
+  Message Input scroll region. Quote blocks remain part of the editable
+  message body and scroll with it.
+- This boundary prevents long text from pushing the toolbar out of view;
+  it does not establish a fixed maximum height for the overall Composer.
+
+**Still open — numeric cap and layout constraints**
+
 - Preserve the existing one-line minimum (20px text line height), 12px
   surface padding, 8px gap and 32px primary action specimen.
-- Candidate default: auto-grow the editable message content to a 120px
-  maximum content viewport (six 20px lines) and scroll the message body
-  internally beyond it. Compare 80px and 160px alternatives.
-- Quotes are part of the same scrollable message body. Attachment and
-  reference regions, detached Reply Preview and Action Area stay outside
-  the message-body scroll region. The action area remains available.
+- 120px (six 20px lines) is the current candidate maximum Message Input
+  viewport, with 80px and 160px alternatives retained for comparison.
+  The numeric cap is **not yet approved**.
 - The consuming conversation layout must be able to reduce the available
   height, especially in constrained panels and with a mobile keyboard.
   Do not assume a viewport breakpoint or globally fixed height. Overall
