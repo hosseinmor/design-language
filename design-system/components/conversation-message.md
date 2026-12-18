@@ -118,13 +118,56 @@ For plain-text messages with editing permission, replace the read-only content a
 
 The above are product-level pattern explorations, not component specifications. They are design specimens rather than wired interaction or runtime evidence. Product Knowledge owns eligibility, permissions, source availability, save semantics, history loading and failure policy; the shared pattern guidance should be promoted only after those product decisions are agreed. Selected feedback remains deferred until the shared Toggle Button contract is complete.
 
+## Related conversation patterns and composition boundaries
+
+These decisions define reusable composition guidance only. They do not add Message variants or transfer product permissions, persistence, delivery, or feature policy into this component contract.
+
+### Message grouping and timeline
+
+- Group consecutive human messages from the same author as a conversation-level pattern. Show author identity at the start of a group rather than repeating it on every message; start a new group when the author changes or the conversation context requires a new group.
+- Timestamp placement and repetition are owned by the conversation timeline. A grouped presentation may show time at the end of a group and repeat it when a new group or meaningful time interval begins. AI response metadata remains attached to its response.
+- Date Separator is an independent timeline element, not a Message variant. Use a low-emphasis centered treatment and support localized absolute and relative dates (for example, Today / Yesterday).
+- System Event is independent from authored messages. It has no ordinary sender Bubble; it may use a neutral icon, concise event text and timestamp. Its alignment and event semantics are selected by the owning conversation pattern.
+- Generating Indicator is an independent AI conversation element for the pre-content preparing state. Once streaming content begins, show the partial response in the Message itself; do not replace streaming content with a permanent spinner. Preserve partial content on interruption.
+
+### Message actions and editing compositions
+
+- Action visibility is capability- and permission-based, never inferred solely from sender role. Keep destructive or infrequent commands in Overflow; use stable, predictable ordering for the visible quick actions. AI-only actions remain in the AI response footer.
+- Delete is offered only when permitted. Do not require a confirmation for every deletion; use confirmation only when the operation is consequential and cannot be safely undone. Prefer an Undo affordance when the product supports reversible deletion.
+- If a deleted message has replies or other references, preserve its timeline position with a neutral tombstone so the conversation remains understandable. The referenced-message preview uses the same generic unavailable treatment for deleted and inaccessible sources; do not reveal which condition applies. If no reference depends on the message, the owning product may remove it from the timeline. Retention, hard-delete and audit requirements remain product-owned.
+- Plain-text Inline Editing composes the Message with the existing Textarea in place. Keep the original content until save succeeds, prevent duplicate submission, preserve the draft on failure, and restore the original on cancel. On success return to the read-only Message and show Edited metadata. Rich/structured content uses its owning editor; do not add an editor or editing variant to Message.
+- Rich Content Editing remains a product-level composition and is intentionally not specified as part of this component. The Message Content Slot renders the saved content; it does not own the editor.
+
+### Replies, protected content and references
+
+- Reply Navigation composes a sent Reply Preview with the owning conversation flow. Activating an available, authorized preview navigates to the original message in context, loads it when needed, and briefly highlights the target. If the source is deleted or inaccessible, show the same non-interactive generic state (“پیام اصلی در دسترس نیست”). Navigation, history loading, access checks and failure policy remain product-owned.
+- Protected messages use a compact, fixed-size neutral placeholder whose dimensions do not reveal the hidden content length. Preserve timeline order and timestamp. Show author identity only when authorized. Do not leak protected content through Reply, Quote, attachment thumbnails, link previews, search snippets or copied text; hide content-dependent actions when access is absent.
+- Quote is authored content; Reply is a reference to another message. Their visual and semantic roles must remain distinct. RTL/LTR Quote Block selection follows layout direction; the quoted text direction/alignment follows its own content.
+- Mentions are rendered as semantic inline content in the Message slot. Mention creation and selection belong to Composer; activation and profile visibility remain permission-aware product behavior.
+- Link previews are optional product-level compositions, not a required Message anatomy part. A visible link itself follows the shared Link contract.
+
+### Attachments and rich content
+
+- Multiple image attachments may use a responsive thumbnail grid; file attachments use a vertical list. Mixed image/file sets are supported. Do not let intrinsic attachment dimensions expand the Message beyond its assigned lane. For larger image sets, a +N affordance may summarize undisplayed thumbnails.
+- Image thumbnails may crop to a consistent grid cell while the original image remains available in a dedicated Image Viewer. Viewer navigation and mobile full-screen behavior belong to the shared Image Viewer / owning product pattern, not Message.
+- Composer draft attachments and sent Message attachments are separate lifecycle responsibilities. Upload, remove, retry and pre-send validation stay in Composer; sent attachments are displayed in the Message Attachments slot.
+- Copy on a Message copies its textual content, not binary attachments. Code blocks may expose a scoped Copy action; tables should retain a useful tabular clipboard representation when supported. Give brief, non-disruptive success feedback.
+- Long-message collapsing is controlled by the conversation container/pattern, not by a Message height variant. If collapsed, preserve access to the complete content and keep independently useful Code/Table interactions available.
+- Truncated Reply previews and filenames need a usable access path to the full value; hover-only Tooltip is insufficient. Quote content wraps rather than inheriting the one-line Reply truncation rule.
+
+### Metadata
+
+- Edited is a low-emphasis metadata indicator near the timestamp. Edit history, if offered, is a separate product-level pattern.
+- Delivery status, retry eligibility, author identity and other metadata are shown only when meaningful and permitted. Retry of a failed outgoing message must not create a duplicate; AI Regenerate is distinct from retrying user delivery. Preserve partial or failed content where available.
+- Metadata slots remain generic. ATS-specific role, vacancy or workflow information must not become fixed Message anatomy.
+
 ## Accessibility and known gaps
 
 Follow the shared responsive and zoom, focus, keyboard and dynamic-content guidance. Preserve reading order, access to essential actions, and meaningful mixed-direction content; a hover-only tooltip cannot be the sole way to obtain essential truncated information. Do not announce every animation/streaming frame or move focus merely because status updates.
 
 Visual regression — Figma authoring review completed: all 12 master variants; AI / human / team compositions; lifecycle specimens; RTL/LTR logical alignment; Reply and Quote including the LTR Quote Block composition; action Rest / Hover / Keyboard Focus and touch; responsive 240px, 360px and 720px lanes; rich content; attachment handoff including attachment-only; truncation; and protected-content views. No blocking clipping, overlap or direction-placement defect was observed in the reviewed specimens. This is a Figma visual review, not browser or runtime regression.
 
-Remaining gates: product-owner decisions for detailed Reply Navigation and Inline Editing behavior; selected feedback after the shared Toggle Button contract; rich-content editing; registry validation and Figma publication / external-library consumer regression. Icon Button inverse-surface foreground remains unresolved. Runtime `:focus-visible`, keyboard behavior, screen-reader announcements and assistive-technology testing have not been performed.
+Remaining gates: selected feedback after the shared Toggle Button contract; registry validation and Figma publication / external-library consumer regression. Product-specific implementation policy for Reply Navigation, Inline Editing, deletion/retention and rich-content editing remains with each owning product. Icon Button inverse-surface foreground remains unresolved. Runtime `:focus-visible`, keyboard behavior, screen-reader announcements and assistive-technology testing have not been performed.
 
 ## Figma documentation organization
 
