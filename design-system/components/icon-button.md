@@ -201,6 +201,10 @@ Do not depend on Tooltip as the only way to explain why a disabled action is una
 
 Do not make a disabled control focusable solely so its Tooltip can appear.
 
+## Inverse-surface Focus gap
+
+The current Figma component set exposes a single `State=Focus` treatment using `Focus/Default`; it has no inverse foreground Style or context property. The shared `Focus/Inverse` Effect Style exists at foundation level, but this does not by itself establish that Icon Button is approved for use on inverse surfaces. Do not imply inverse Icon Button support or apply an ad hoc foreground/effect override as a reusable contract. If an inverse-surface use case is required, resolve it through the Icon Button owner and reconcile the Figma Style API and this contract together. The Figma-only 1% `surface/default` geometry fill used to render Focus/Default must not be copied into runtime; runtime continues to use the shared `:focus-visible` / `outline` contract.
+
 ## Tooltip Contract
 
 Every operable Icon Button **MUST** provide a visible Tooltip label.
