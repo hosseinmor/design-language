@@ -1254,6 +1254,7 @@
         "design-system.accessibility.dynamic-content-and-feedback"
       ],
       "topics": [
+        "components",
         "conversation-message",
         "design-system-component"
       ],
