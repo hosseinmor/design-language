@@ -317,31 +317,32 @@ product-specific property.
   identities and property references.
 
 The master uses an outer vertical assembly with two in-flow children and a
-conditional seam mask nested inside the Surface:
+conditional assembly background behind them:
 
 1. **Composer Surface** — contains the existing editable surface, including
    Attachments, References, Quote blocks, Message Input, Action Area and
    Error message where applicable. Preserve its existing fill, border,
    12px radius, 12px content inset and internal spacing. Its existing
-   **Surface Background** retains the original border and four 12px corners.
-2. **Bottom Accessory Seam Mask** — an internal, absolute-positioned
-   12px-high rectangle inside Composer Surface, shown by the same
-   `Show bottom accessory` Boolean. It is stacked above Surface Background
-   and below the interactive content, spans the Surface width, and is
-   anchored to the Surface's bottom edge. When enabled, it masks only the
-   lower 12px of the Surface background, hiding the lower border and rounded
-   corners at the join. Because it belongs to Composer Surface, it follows
-   multiline Surface growth rather than the height of the overall assembly.
+   **Surface Background** retains the original border and all four 12px
+   corners in both accessory states.
+2. **Bottom Accessory Assembly Background** — an internal, absolute-positioned
+   background rectangle at the outer assembly level, shown by the same
+   `Show bottom accessory` Boolean. It sits behind Composer Surface and
+   Bottom Accessory, stretches to the full width and Hug height of the outer
+   assembly, and uses `surface/neutral-muted` with 12px Large radius on
+   all four corners. It provides the backing visible around the Surface's
+   rounded lower corners and behind the accessory row. It does not overlap,
+   mask, or alter the Surface.
 3. **Bottom Accessory** — a full-bleed native Slot after the Surface in the
    outer vertical Auto Layout, with zero gap. It is outside the Message Input
-   scroll viewport. The Slot itself owns the `surface/neutral-muted` fill,
-   has square top corners and Large bottom corners, and hugs its content.
+   scroll viewport. The Slot is transparent (no fill, stroke or independent
+   corner treatment) and hugs its content; the assembly background shows
+   through behind it.
 
-The seam mask is not a public component or a second content Slot. Its height
-is fixed to the 12px Large-radius join; it does not grow with accessory
-content. The Slot background grows with the Slot, so no fixed-height layer
-is responsible for painting the accessory. Existing child nodes retain
-their identities and component-property references.
+The assembly background is not a public component or a second content Slot.
+It is absolute-positioned and excluded from layout, so it adds no height.
+The Slot alone determines the accessory row's Hug height. Existing child
+nodes retain their identities and component-property references.
 
 ### Bottom Accessory layout and visual contract
 
@@ -349,14 +350,17 @@ their identities and component-property references.
 - Height: Hug Contents. The Slot uses 6px top/bottom inset; with the
   16px Page Context icon/text row this produces the approved 28px specimen.
 - Gap between Surface and Accessory: 0.
-- Background: `surface/neutral-muted`, bound directly to the native Slot.
-- The visible accessory region has square top corners and `12px · Large`
-  bottom corners. A 12px seam mask inside Composer Surface hides the
-  Surface's lower border and rounded corners, creating a flush transition.
-- Bind the Slot fill, mask fill and Slot bottom radii to existing
+- Background: `surface/neutral-muted`, bound to the conditional assembly
+  background behind Composer Surface and the Slot.
+- The outer assembly background has `12px · Large` radius on all corners.
+  The Surface keeps its own border and all four 12px corners; its rounded
+  lower corners remain visible against the neutral backing.
+- The Slot itself is transparent and has no independent corner treatment.
+  The background visible behind it comes from the outer assembly.
+- Bind the assembly background fill and its four radii to existing
   semantic/Figma variables. Do not create new tokens.
-- When the accessory is hidden, the mask and Slot both collapse and the
-  original Surface border and four 12px corners remain visually unchanged.
+- When the accessory is hidden, the assembly background and Slot both
+  collapse/hide; the original Surface remains visually unchanged.
 - The optional row remains outside the Message Input's 120px scroll viewport.
   As Message Input grows, the accessory stays after the Surface at the
   bottom of the Composer assembly.
@@ -386,8 +390,9 @@ contains five source-linked examples:
 - accessory enabled with RTL content;
 - accessory enabled with LTR content;
 - multiline message with a two-line, 44px Hug accessory to verify that the
-  Slot background grows with its content while the 12px seam mask stays
-  attached to the bottom of Composer Surface;
+  transparent Slot grows with its content and the assembly background
+  stretches to the full combined height while the Surface keeps its
+  complete border and rounded lower corners;
 - 320px narrow composition combining Attachment, Reference, Quote and
   secondary Action Area content with the accessory.
 
@@ -413,12 +418,13 @@ Before publishing the component:
   mapping;
 - verify Fill Container and 28px specimen height at wide and narrow widths;
 - verify the default-off state collapses with no reserved space;
-- verify the Surface's existing border, fill and Large radius are preserved
-  when the accessory is hidden, and masked only at the bottom when shown;
-- verify the 12px seam mask stays anchored to the bottom of Composer Surface
-  through multiline growth, while the Slot background grows to the full
-  Hug height (including the 44px two-line QA case);
-- verify the mask does not cover Message Input, Action Area or Slot content;
+- verify the Surface's existing border, fill and all four Large corners
+  remain unchanged with the accessory both hidden and shown;
+- verify the transparent Slot hugs content (including the 44px two-line QA
+  case) and the conditional assembly background stretches to the full
+  combined height and width;
+- verify the assembly background stays behind Surface and Slot content and
+  does not cover Message Input, Action Area or accessory content;
 - verify `surface/neutral-muted`, `fg/tertiary`, `0px · None` and
   `12px · Large` bindings;
 - verify RTL/LTR content order and alignment;
