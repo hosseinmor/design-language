@@ -150,6 +150,8 @@ Use Accent Muted for a tonal **interactive/actionable** emphasis, such as:
 
 Use Support Info for a passive informational/system message.
 
+**Scoped Conversation Message exception:** In the AI conversation pattern only, the current user's authored Bubble may use `surface/accent-muted` to distinguish it from the assistant's full-width Plain response. This is an explicit, component-pattern-level exception; it does not change the general meaning of Accent Muted, the generic Bubble master, or human/team conversation Bubble defaults. Human conversation Bubbles remain `surface/muted`.
+
 Both may resolve from Blue primitives; the semantic distinction is the purpose of the UI.
 
 ## Selection
