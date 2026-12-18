@@ -8,7 +8,7 @@ knowledge_state: verified
 document_maturity: reviewed
 design_status: draft
 design_maturity: usable-for-product-testing
-last_reviewed: '2026-12-17'
+last_reviewed: '2026-12-18'
 related:
   - design-system.component.textarea
   - design-system.component.rich-text-editor
