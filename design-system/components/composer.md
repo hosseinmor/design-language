@@ -129,6 +129,30 @@ The representative advanced toolbar is Plus + Mic + Send. Do not present
 Plus, paperclip, and image together as redundant default entry points.
 A voice input action is not a content-add menu item by default.
 
+### Primary Action ownership
+
+Primary Action is a nested instance of the shared Icon Button, not a
+Composer-specific button implementation.
+
+- Keep its Style fixed to Primary and Size fixed to Small.
+- Configure its Icon and State on the nested Icon Button instance in the
+  consuming Figma composition. Do not add duplicate Composer-level Icon,
+  Style, Size or State properties.
+- The master default is Disabled, representing an empty/non-submittable
+  draft. A consumer specimen with a submittable draft configures the nested
+  Icon Button as Enabled.
+- Send and Stop are icon/command choices for the same action position.
+  During AI generation, the consumer may swap Send for Stop and keep the
+  action operable; the Composer does not prescribe the generation lifecycle
+  or cancellation result.
+- Composer Filled and Composer State are independent from the nested
+  Icon Button's State. Figma authoring must configure the nested action
+  explicitly; no automatic dependency is implied.
+
+Do not expand the Composer variant matrix to represent Icon Button states.
+The nested Icon Button retains ownership of its own focus, hover, active and
+disabled treatments.
+
 Use the existing [Icon Button](icon-button.md) and [Menu](menu.md)
 components. The plus trigger is a low-emphasis icon-only menu trigger
 with a meaningful accessible name and Tooltip (for example, Add content).
@@ -329,8 +353,8 @@ conditional assembly background behind them:
    background rectangle at the outer assembly level, shown by the same
    `Show bottom accessory` Boolean. It sits behind Composer Surface and
    Bottom Accessory, stretches to the full width and Hug height of the outer
-   assembly, and uses `surface/neutral-muted` with 12px Large radius on
-   all four corners. It provides the backing visible around the Surface's
+   assembly, and uses structural `surface/muted` with 12px Large radius on
+   all four corners. It provides passive backing visible around the Surface's
    rounded lower corners and behind the accessory row. It does not overlap,
    mask, or alter the Surface.
 3. **Bottom Accessory** — a full-bleed native Slot after the Surface in the
@@ -549,6 +573,12 @@ is illustrative. Actual caret, keyboard, focus, scroll and reflow
 behavior remain untested. Further accessibility and appearance QA are
 open. No proposal here supersedes the approved Reply/Quote split.
 
+**Resolved authoring decisions — 2026-12-18.** The editable Surface owns
+its visible Focus target; nested actions own their individual Focus targets.
+Primary Action remains a nested Icon Button with its own Icon and State
+configuration. The passive Bottom Accessory assembly backing uses
+`surface/muted`, not an interactive neutral-control surface.
+
 ## Accessibility
 
 ### Status and retrieval boundary
@@ -572,6 +602,32 @@ and [Pointer, Touch, and Gestures](../../accessibility/pointer-touch-and-gesture
 The composed [Icon Button](icon-button.md), [Menu](menu.md), [Chip](chip.md),
 and [File Uploader](file-uploader.md) retain ownership of their own
 component contracts.
+
+### Open accessibility decisions
+
+### Resolved focus-target decision
+
+The Composer contains independently perceived focus targets. Apply the
+shared [Focus Management](../../accessibility/focus-management.md) contract
+to the target that actually owns visible focus:
+
+- When the editable message surface owns visible focus, show the shared
+  Focus ring on the `Surface Background`, which is the perceived boundary
+  of the editable control.
+- When a nested action (including Primary Action, content-add, or voice
+  input) owns visible focus, show the shared Focus ring on that Icon Button
+  only. Do not also apply the Composer Surface Focus ring.
+- The Composer `State=Focus` Figma variant represents visible focus on the
+  editable message surface. It does not represent focus anywhere inside the
+  Composer. A focused nested action uses its own Icon Button Focus state
+  while the Composer remains in its non-focused Surface state.
+- Error + Focus on the editable surface preserves the Error border and adds
+  the shared external Focus ring. Action focus does not clear or replace an
+  independently present Composer validation state.
+
+This resolves only the visual focus-target ownership. Focus order,
+movement, restoration, editing shortcuts, announcements and other
+component-specific accessibility behavior remain open.
 
 ### Open accessibility decisions
 
