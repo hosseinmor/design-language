@@ -19,7 +19,7 @@ related:
 
 ## Purpose and scope
 
-Conversation Message is a product-independent container for authored or generated conversation content. Bubble is a presentation, not a message type. Ownership, sender role, logical alignment, and presentation are independent. Permissions, delivery/generation state, and product-specific content are supplied by the consuming product.
+Conversation Message is a product-independent container for authored or generated conversation content. Bubble is a presentation, not a message type. Sender ownership determines Bubble placement; presentation and content direction remain independent of ownership. Permissions, delivery/generation state, and product-specific content are supplied by the consuming product.
 
 This draft records design intent and the current Figma authoring contract. It does not assert runtime parity or readiness for publication.
 
@@ -30,11 +30,11 @@ This draft records design intent and the current Figma authoring contract. It do
 - Message Surface: optional Reply, Content and Attachments slots.
 - Optional Metadata and Actions outside the Surface.
 
-Absent regions collapse without reserved whitespace, except explicitly reserved action placement under an approved interaction pattern. Content accepts text or composed content. Do not introduce sender-role or product-specific content variants.
+Absent regions collapse without reserved whitespace, except explicitly reserved action placement under an approved interaction pattern. Content accepts text or composed content. Do not introduce product-specific sender-role or content variants.
 
 ## Presentation and direction
 
-The main Message has Presentation (Bubble / Plain), Alignment (Start / End), Direction (RTL / LTR) and Width (Hug / Fill) axes. Bubble supports Hug and Fill; Plain uses Fill only. RTL is the canonical authoring direction. Start is right in RTL and left in LTR; End is the opposite. Text direction and alignment within Content remain independent from container placement.
+The main Message has Presentation (Bubble / Plain), Sender (Other / Me), Direction (RTL / LTR) and Width (Hug / Fill) axes. Bubble supports Hug and Fill; Plain uses Fill only. RTL is the canonical authoring direction. Bubble Sender=Other uses logical Start (right in RTL, left in LTR); Sender=Me uses logical End. Plain always uses logical Start and Sender=Other as its Figma authoring value; this does not assert actual authorship. Text direction and alignment within Content remain independent from container placement.
 
 For AI and human conversations, user-authored Bubble messages use the neutral `surface/muted` token; the assistant response remains full-width Plain. Team threads can use Plain messages with identity and metadata.
 
@@ -51,7 +51,7 @@ Use existing typography, semantic surface, foreground, spacing and radius founda
 
 ### Figma authoring contract
 
-The canonical Message set preserves the original eight variant component identities and adds four Bubble Fill variants. It now has 12 variants: Bubble uses Width=Hug / Fill across both alignments and directions; Plain uses Width=Fill only. Width is a Message-level variant axis because it controls the nested Surface sizing as well as the message composition.
+The canonical Message set retains ten existing variant identities. Bubble uses Width=Hug / Fill across both Sender values and directions; Plain uses Width=Fill and Sender=Other only. Two unpublished Plain End variants were removed after checking local page dependencies. Width is a Message-level variant axis because it controls the nested Surface sizing as well as the message composition.
 
 - **Width=Hug (Bubble):** preserves the existing content-hugging Surface and default text cap (264px) / nested Surface cap (288px at the 360px authoring default). Use for short content; do not rely on it to wrap long text or constrain Reply / Attachments in narrow lanes.
 - **Width=Fill (Bubble):** uses the internal `_Conversation Message / Bubble Surface · Fill` dependency. The Surface and Reply / Content / Attachments slots reflow to the assigned lane. The Fill Surface maximum is 480px. The Reply slot is stretch-enabled; Content and Attachments retain stretchable insertion.
@@ -59,6 +59,8 @@ The canonical Message set preserves the original eight variant component identit
 - In Figma, set the Message instance itself to Fill in its parent Auto Layout / Grid, then select Width=Hug or Width=Fill. The parent conversation lane assigns the 80% ordinary track or the full available track for expanded / attachment-heavy cases. Figma does not switch Hug / Fill automatically; the author chooses the mode explicitly.
 - Measured Figma specimens: 240px lane → 192px Message / Surface at 80%, or 240px at full width (216px inner slots); 360px lane → 288px at 80% (264px inner content); 720px lane → 576px at 80%, with the Bubble Surface capped at 480px (456px inner content). Short Hug content measured 52px in a 240px lane.
 - These are Figma authoring measurements, not runtime, browser reflow or assistive-technology parity evidence. The earlier direct-Surface workaround and its 240px overflow diagnostic are retained as historical evidence in the [Figma exploration](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=25754-2183); they are superseded by the current Message-level Width contract.
+
+Known Figma authoring limitation: switching Width between Hug and Fill may reset visible content and slot overrides because the nested Surface identities differ. Select Width before customizing content. The owner accepted retaining the current architecture after isolated shared-Surface experiments did not preserve the full slot-property contract. Sender swaps within each Bubble Width and Direction preserved a text override in fresh Figma instances; Reply and Attachment override retention has not been verified. Plain + Sender=Me is not a valid variant combination.
 
 ## Reply versus Quote
 
@@ -80,7 +82,7 @@ The existing Preview slot property on Image was disconnected from its editable v
 
 ### Figma authoring discoverability
 
-The main Message exposes its Identity, Surface, Metadata and Actions nested instances in all twelve variants. Designers can configure Name/Visual, Reply/Content/Attachments and visibility, Timestamp/Edited/Status, and Actions Slot from the exposed instance groups. Width is selected on Message; keep nested Presentation and Direction aligned with the parent axes. The original eight component identities and keys are preserved; four Bubble Fill variants were added. Default visibility is unchanged.
+The main Message exposes its Identity, Surface, Metadata and Actions nested instances in all ten variants. Designers can configure Name/Visual, Reply/Content/Attachments and visibility, Timestamp/Edited/Status, and Actions Slot from the exposed instance groups. Width is selected on Message; keep nested Presentation and Direction aligned with the parent axes. The ten retained component identities and keys are preserved. Default visibility is unchanged.
 
 ## Metadata, actions and lifecycle
 
@@ -167,13 +169,13 @@ These decisions define reusable composition guidance only. They do not add Messa
 
 Follow the shared responsive and zoom, focus, keyboard and dynamic-content guidance. Preserve reading order, access to essential actions, and meaningful mixed-direction content; a hover-only tooltip cannot be the sole way to obtain essential truncated information. Do not announce every animation/streaming frame or move focus merely because status updates.
 
-Visual regression — Figma authoring review completed: all 12 master variants; AI / human / team compositions; lifecycle specimens; RTL/LTR logical alignment; Reply and Quote including the LTR Quote Block composition; action Rest / Hover / Keyboard Focus and touch; responsive 240px, 360px and 720px lanes; rich content; attachment handoff including attachment-only; truncation; and protected-content views. No blocking clipping, overlap or direction-placement defect was observed in the reviewed specimens. This is a Figma visual review, not browser or runtime regression.
+Visual regression — Figma authoring review completed: the previous 12 master variants (historical review; current ten-variant set requires final visual review); AI / human / team compositions; lifecycle specimens; RTL/LTR logical alignment; Reply and Quote including the LTR Quote Block composition; action Rest / Hover / Keyboard Focus and touch; responsive 240px, 360px and 720px lanes; rich content; attachment handoff including attachment-only; truncation; and protected-content views. No blocking clipping, overlap or direction-placement defect was observed in the reviewed specimens. This is a Figma visual review, not browser or runtime regression.
 
 Remaining gates: selected feedback after the shared Toggle Button contract; registry validation and Figma publication / external-library consumer regression. Product-specific implementation policy for Reply Navigation, Inline Editing, deletion/retention and rich-content editing remains with each owning product. Icon Button inverse-surface foreground remains unresolved. Runtime `:focus-visible`, keyboard behavior, screen-reader announcements and assistive-technology testing have not been performed.
 
 ## Figma documentation organization
 
-The current 2528px documentation frame follows the reviewed presentation-width baseline, with the 12-variant Message set (original eight identities plus four Bubble Fill variants) and an adjacent labeled axes/properties panel, source-linked Playground examples, and the six original internal component sets in Anatomy & composition. Usage notes remain concise; supplementary experiments and superseded diagnostics are grouped separately. The original eight variant component IDs and component keys were preserved; four Bubble Fill variants were added. Existing default visibility remains unchanged. The main set retains its unpublished underscore name. This organization does not imply publication approval or a global change to the presentation standard.
+The current 2528px documentation frame follows the reviewed presentation-width baseline, with the 10-variant Message set and an adjacent labeled axes/properties panel, source-linked Playground examples, and the six original internal component sets in Anatomy & composition. Usage notes remain concise; supplementary experiments and superseded diagnostics are grouped separately. The ten retained variant component IDs and keys were preserved. Existing default visibility remains unchanged. The main set retains its unpublished underscore name. This organization does not imply publication approval or a global change to the presentation standard.
 
 ## Live Figma references
 
