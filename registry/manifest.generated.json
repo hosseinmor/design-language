@@ -1239,6 +1239,28 @@
       "path": "design-system/components/content-switcher.md"
     },
     {
+      "id": "design-system.component.conversation-message",
+      "kind": "design-system-component",
+      "title": "Conversation Message",
+      "summary": "Defines the draft design contract for composable messages in human conversations, team notes, and AI assistants.",
+      "status": "draft",
+      "owner": "Design System team",
+      "last_reviewed": null,
+      "related": [
+        "design-system.component.icon-button",
+        "design-system.component.toggle-button",
+        "design-system.accessibility.responsive-and-zoom",
+        "design-system.accessibility.focus-management",
+        "design-system.accessibility.dynamic-content-and-feedback"
+      ],
+      "topics": [
+        "components",
+        "conversation-message",
+        "design-system-component"
+      ],
+      "path": "design-system/components/conversation-message.md"
+    },
+    {
       "id": "design-system.component.date-input",
       "kind": "design-system-component",
       "title": "Date Input (legacy name)",
@@ -3529,7 +3551,7 @@
     }
   ],
   "summary": {
-    "documents": 165,
+    "documents": 166,
     "by_kind": {
       "content-content-component": 4,
       "content-content-foundation": 4,
@@ -3539,7 +3561,7 @@
       "design-language-integration": 1,
       "design-language-overview": 1,
       "design-system-accessibility": 18,
-      "design-system-component": 51,
+      "design-system-component": 52,
       "design-system-component-annex": 1,
       "design-system-design-language": 1,
       "design-system-experience-rule": 12,
