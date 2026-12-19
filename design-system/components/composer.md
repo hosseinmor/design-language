@@ -502,14 +502,31 @@ and the alternative remains keyboard- and assistive-technology-operable.
   reduce the effective maximum based on the height available after reserving
   space for the surrounding conversation, Composer controls, contextual
   regions and mobile keyboard.
-- The effective maximum must never be below the 20px minimum when the layout
-  can provide it. If the surrounding fixed regions leave less room, the
-  Conversation Layout owns the resulting outer overflow/scroll strategy; the
-  Composer must not clip Action Area, Bottom Accessory, focused controls or
-  the active caret.
-- Recalculate the available draft height when the panel resizes, the virtual
+- The consuming Conversation Layout calculates the effective maximum from
+  available vertical space, not from a width breakpoint:
+
+  `effectiveDraftMax = min(120px, availableDraftSpace)`
+
+  `availableDraftSpace = panelContentHeight - keyboardOcclusion -
+  reservedConversationHeight - nonDraftComposerHeight - interRegionSpacing`
+
+  Here, `nonDraftComposerHeight` includes the Surface padding, Attachments,
+  References, detached Reply Preview, Action Area and Bottom Accessory when
+  present. The conversation reservation is owned by the consuming layout
+  and should preserve a usable view of the conversation; it is not a
+  Composer token or universal fixed value.
+- Apply the 20px minimum while at least 20px is available. If less than 20px
+  remains, do not force the Composer to cover the conversation or clip its
+  controls: the consuming layout must resize/reflow the panel or own the
+  outer overflow strategy. Action Area, Bottom Accessory, focused controls
+  and the active caret must remain accessible.
+- Recalculate available draft space when the panel resizes, the virtual
   keyboard opens/closes, or attachments/references/contextual regions change.
   Do not use width breakpoints as a proxy for available height.
+- Figma documents the structural viewport boundary and default dimensions;
+  it is not expected to simulate editor auto-growth, scrolling, caret
+  retention or dynamic height calculation. These are implementation
+  responsibilities and must be verified in the consuming product.
 - No global height token, size axis or resize handle is introduced.
 
 ### Keyboard and editing
