@@ -396,7 +396,7 @@ overflow.
   semantic/Figma variables. Do not create new tokens.
 - When the accessory is hidden, the assembly background and Slot both
   collapse/hide; the original Surface remains visually unchanged.
-- The optional row remains outside the Message Input's 120px scroll viewport.
+- The optional row remains outside the Message Input draft viewport.
   As Message Input grows, the accessory stays after the Surface at the
   bottom of the Composer assembly.
 - The Slot must reflow with the available container width; do not add a
@@ -487,18 +487,29 @@ and the alternative remains keyboard- and assistive-technology-operable.
 
 - Preserve the existing one-line minimum (20px text line height), 12px
   Surface padding, 8px gap and 32px Primary Action specimen.
-- Message Input auto-grows with content up to a maximum 120px content
-  viewport (six 20px lines). Beyond that limit, the editable message body
-  scrolls internally.
-- The scroll viewport owns only the editable message body. Quote content
-  inserted into the draft scrolls with that body. Attachment and Reference
-  regions, detached Reply Preview, Action Area and Bottom Accessory remain
-  outside that scroll viewport.
-- The consuming conversation layout must provide a usable available height,
-  especially in constrained panels and with a mobile keyboard. The Composer
-  must not cover the active caret or focused controls; the surrounding
-  layout owns viewport/panel resizing and overall overflow when contextual
-  regions exhaust available space.
+- Message Input uses a 20px minimum content height and a 120px default
+  maximum draft viewport (six 20px lines). It grows with content until the
+  effective maximum, then scrolls vertically within the draft viewport.
+- The draft viewport contains the editable message body and Quote blocks
+  inserted into the draft. Both participate in the same vertical scroll
+  region. The Quote blocks Slot is nested inside Message Input in every
+  Composer state.
+- Attachments, References, detached Reply Preview, Action Area and Bottom
+  Accessory remain outside the draft viewport and must stay available while
+  the draft scrolls.
+- The 120px value is the component default, not a mandatory minimum viewport
+  allocation. In constrained panels, the consuming Conversation Layout may
+  reduce the effective maximum based on the height available after reserving
+  space for the surrounding conversation, Composer controls, contextual
+  regions and mobile keyboard.
+- The effective maximum must never be below the 20px minimum when the layout
+  can provide it. If the surrounding fixed regions leave less room, the
+  Conversation Layout owns the resulting outer overflow/scroll strategy; the
+  Composer must not clip Action Area, Bottom Accessory, focused controls or
+  the active caret.
+- Recalculate the available draft height when the panel resizes, the virtual
+  keyboard opens/closes, or attachments/references/contextual regions change.
+  Do not use width breakpoints as a proxy for available height.
 - No global height token, size axis or resize handle is introduced.
 
 ### Keyboard and editing
