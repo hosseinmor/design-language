@@ -193,7 +193,6 @@ The current 2528px documentation frame follows the reviewed presentation-width b
 - [Message Surface](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25592-929)
 - [Message Reply Preview](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25599-499)
 - [Reply and Quote composition](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25688-1479)
-- [Responsive authoring examples](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25697-4109)
 - [Responsive behavior · Width=Hug / Width=Fill](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25784-2479)
 - [Action access specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-4675)
 - [Reply navigation specimens](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe?node-id=25701-5171)
