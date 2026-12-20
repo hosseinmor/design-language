@@ -170,7 +170,7 @@ These decisions define reusable composition guidance only. They do not add Messa
 
 ### Metadata
 
-- Edited is a low-emphasis metadata indicator near the timestamp. Edit history, if offered, is a separate product-level pattern.
+- Timestamp and Edited are auxiliary low-emphasis metadata: use `fg/tertiary` in both RTL and LTR. A routine delivered/sent confirmation (label and icon) also uses `fg/tertiary`. Keep meaningful ongoing, interrupted, and protected-status labels/icons at the existing `fg/secondary`; errors retain `fg/error`. Preserve the existing semantic loading indicator, action affordances and state behavior. Edited remains near the timestamp; edit history, if offered, is a separate product-level pattern.
 - Delivery status, retry eligibility, author identity and other metadata are shown only when meaningful and permitted. Retry of a failed outgoing message must not create a duplicate; AI Regenerate is distinct from retrying user delivery. Preserve partial or failed content where available.
 - Metadata slots remain generic. ATS-specific role, vacancy or workflow information must not become fixed Message anatomy.
 
