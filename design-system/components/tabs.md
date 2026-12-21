@@ -86,7 +86,7 @@ The `Label` property remains required in every mode. In Icon-only mode it is not
 
 ## Figma Property Model
 
-### Tabs / Default
+### Tabs
 
 Tabs is a standalone public component rather than a Component Set. Overflow modes are consuming-layout strategies, not component variants; do not add an `Overflow` axis. The existing component identity and native Slot serve both modes. No appearance, size, count, alignment, or direction axes are added.
 
@@ -382,7 +382,7 @@ File key: `rROD8ctH9UfPGAMrRrOzHe`
 
 ### Tabs
 
-- Component: `Tabs / Default`
+- Component: `Tabs`
 - Figma node ID: `23486:300`
 - Component key: `d79023ff7c2575d09ea714814c8d7e75fbac1662`
 - Content property: `Items` native Slot
