@@ -201,6 +201,10 @@ Do not depend on Tooltip as the only way to explain why a disabled action is una
 
 Do not make a disabled control focusable solely so its Tooltip can appear.
 
+## Inverse-surface Focus gap
+
+The current Figma component set exposes a single `State=Focus` treatment using `Focus/Default`; it has no inverse foreground Style or context property. The shared `Focus/Inverse` Effect Style exists at foundation level, but this does not by itself establish that Icon Button is approved for use on inverse surfaces. Do not imply inverse Icon Button support or apply an ad hoc foreground/effect override as a reusable contract. If an inverse-surface use case is required, resolve it through the Icon Button owner and reconcile the Figma Style API and this contract together. The Figma-only 1% `surface/default` geometry fill used to render Focus/Default must not be copied into runtime; runtime continues to use the shared `:focus-visible` / `outline` contract.
+
 ## Tooltip Contract
 
 Every operable Icon Button **MUST** provide a visible Tooltip label.
@@ -269,6 +273,12 @@ Implementation may use `aria-label`, visually hidden text, or another valid nami
 The icon itself should normally be decorative for assistive technology when the Button already owns the accessible name, avoiding duplicate announcements.
 
 Do not include the word “button” in the accessible name; native Button semantics already expose the role.
+
+## Figma Focus effect rendering
+
+All 28 `State=Focus` variants use the shared `Focus/Default` Effect Style. Figma's effect renderer requires a non-zero-alpha geometry fill on the effect-owning layer for this ring to render. The Icon Button Focus masters therefore carry a 1% fill bound to the existing `surface/default` semantic variable. This is a rendering carrier only: it must not be treated as a visible component surface, replace the component border, alter dimensions, or introduce a new token. Keep the shared Effect Style as the sole source of Focus ring geometry and color. The effect-owning layer and its ancestors must not clip the external ring.
+
+This is a Figma authoring constraint only. Runtime Focus continues to follow the shared `:focus-visible` contract and its CSS `outline` implementation; do not reproduce the 1% fill workaround in code.
 
 ## Keyboard and Focus
 
