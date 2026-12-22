@@ -1468,6 +1468,30 @@
       "path": "design-system/components/link.md"
     },
     {
+      "id": "design-system.component.list",
+      "kind": "design-system-component",
+      "title": "List",
+      "summary": "List Group composes full-width List Items for static content, actions, or visible selection.",
+      "status": "draft",
+      "owner": "Design System team",
+      "last_reviewed": null,
+      "related": [
+        "design-system.component.choice-group",
+        "design-system.component.radio",
+        "design-system.component.checkbox",
+        "design-system.component.select",
+        "design-system.reference.component-mapping",
+        "design-system.accessibility.keyboard-navigation",
+        "design-system.accessibility.forms"
+      ],
+      "topics": [
+        "components",
+        "design-system-component",
+        "list"
+      ],
+      "path": "design-system/components/list.md"
+    },
+    {
       "id": "design-system.component.menu",
       "kind": "design-system-component",
       "title": "Menu",
@@ -3551,7 +3575,7 @@
     }
   ],
   "summary": {
-    "documents": 166,
+    "documents": 167,
     "by_kind": {
       "content-content-component": 4,
       "content-content-foundation": 4,
@@ -3561,7 +3585,7 @@
       "design-language-integration": 1,
       "design-language-overview": 1,
       "design-system-accessibility": 18,
-      "design-system-component": 52,
+      "design-system-component": 53,
       "design-system-component-annex": 1,
       "design-system-design-language": 1,
       "design-system-experience-rule": 12,
