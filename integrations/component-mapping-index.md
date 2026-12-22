@@ -66,6 +66,7 @@ These inclusive line numbers are generated from the current `component-mapping.m
 | Choice Group | 842–871 | ### Choice Group |
 | Timeline | 873–902 | ### Timeline |
 | Data Table (HOS-35) | 904–933 | ### Data Table (HOS-35) |
+| List Item and List Group | 935–951 | ### List Item and List Group |
 <!-- END GENERATED COMPONENT MAPPING SECTIONS -->
 
 ## Maintenance
