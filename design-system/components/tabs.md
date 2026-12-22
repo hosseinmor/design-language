@@ -66,7 +66,8 @@ The public Tabs component contains:
 1. an `Items` native Slot;
 2. a shared subtle bottom line;
 3. two or more `_Tab Item` instances in the complete logical collection;
-4. an optional internal `_Tabs Overflow Trigger` at logical End for the menu-overflow composition. The floating Menu is separate from the strip.
+4. an internal `_Tabs Overflow Trigger` at logical End for the menu-overflow composition;
+5. an optional floating Menu, visually outside the strip, represented by an editable Slot in the Menu Figma variant.
 
 The item count is composition, not a variant axis. Figma exposes an Overflow axis for authoring; it does not impose a fixed item count or define a runtime API.
 
@@ -94,8 +95,11 @@ Tabs is a public Component Set with `Overflow = Default / Scroll / Menu`. The ex
 |---|---|---|
 | `Items` | native Slot | variable Tab Item composition |
 | `Overflow` | `Default / Scroll / Menu` | Figma authoring representation |
+| `Overflow menu` | native Slot | Menu variant; defaults to the shared Menu Medium / Simple |
+| `Show menu` | Boolean | shows the floating menu slot in the Menu variant |
+| `_Tabs Overflow Trigger` | exposed nested instance | configure its State and Label |
 
-The default authoring composition contains four Tab Items with exactly one Selected. Use Default when all tabs fit. Scroll provides a clipped horizontal prototype viewport without More. Menu includes the More trigger outside Items; place the shared floating Menu separately. Choose and configure each composition manually: Figma does not calculate which tabs overflow or switch modes automatically.
+The default authoring composition contains four Tab Items with exactly one Selected. Use Default when all tabs fit. Scroll provides a clipped horizontal prototype viewport without More. Menu includes the exposed More trigger outside Items and a floating `Overflow menu` Slot with a default shared Menu. For an open specimen, turn `Show menu` on and set the exposed trigger State to `Open` or `Open Focus`; these two authoring controls are independent and do not synchronize automatically. Edit or replace the Menu inside the Slot and populate it with the hidden tabs. Choose and configure each composition manually: Figma does not calculate which tabs overflow or switch modes automatically.
 
 ### _Tab Item
 
@@ -223,7 +227,7 @@ Tabs stay single-line. Keep labels concise, items Hug by default, and the existi
 | Mode | Composition | Preferred responsive use |
 |---|---|---|
 | `Scroll` | Keep all Tab Items in original order inside a horizontally scrollable consuming viewport. No More trigger. | Prefer in the `narrow` viewport range. |
-| `Menu` | Keep visible Tab Items on the strip; add More only when one or more tabs are hidden. The shared Menu is outside Tabs. | Prefer in `regular` and `wide` ranges when the tablist exceeds available width. |
+| `Menu` | Keep visible Tab Items on the strip; add More only when one or more tabs are hidden. The shared Menu floats outside the strip. | Prefer in `regular` and `wide` ranges when the tablist exceeds available width. |
 
 Choose one mode per tablist; never combine horizontal scrolling and Menu overflow in the same instance. These are consuming-layout strategies; the Figma Overflow axis represents them for authoring and does not establish a runtime property.
 
@@ -270,7 +274,7 @@ Use the canonical Menu (Medium / Simple) and Menu Item components. The floating 
 
 ### Figma representation
 
-Preserve the existing Default component identity, Items Slot, and 21 Tab Item variants. The public Tabs Component Set exposes `Overflow = Default / Scroll / Menu`; choosing Menu places the internal More trigger outside the Items Slot at RTL logical End. The Slot's preferred value is `_Tab Item`. The trigger is not a Tab Item: its internal set retains six authored states (Default, Hover, Active, Focus, Open, Open Focus) and one Label text property. Hover and Active share the same foreground-only appearance. The shared floating Menu remains outside Tabs and is composed separately. Scroll uses a clipped horizontal prototype viewport. Select variants and author visible/hidden tabs manually; Figma does not calculate overflow. The LTR Playground snapshot is a static composition specimen with the trigger's label before its chevron; it does not introduce a Direction variant or replace the RTL trigger master.
+Preserve the existing Default component identity, Items Slot, and 21 Tab Item variants. The public Tabs Component Set exposes `Overflow = Default / Scroll / Menu`; choosing Menu places the internal More trigger outside the Items Slot at RTL logical End. The Items Slot's preferred value is `_Tab Item`. The trigger is an exposed nested instance, not a Tab Item: its internal set retains six authored states (Default, Hover, Active, Focus, Open, Open Focus) and one Label text property. Hover and Active share the same foreground-only appearance. The Menu variant includes a separately editable `Overflow menu` Slot, defaulting to the shared Menu Medium / Simple, positioned below the trigger with the shared 2px gap and outside strip geometry. `Show menu` controls Slot visibility independently of the exposed trigger State; set both for a matching open or closed specimen. The Slot is a Figma authoring construct, not a runtime API or a change to menu semantics. Scroll uses a clipped horizontal prototype viewport. Select variants and author visible/hidden tabs manually; Figma does not calculate overflow. The LTR Playground snapshot is a static composition specimen with the trigger's label before its chevron; it does not introduce a Direction variant or replace the RTL trigger master.
 
 Playground snapshots show all-fit, Menu overflow closed/open, selection from the menu, active-tab retention in a tighter container, restoration at a wider container, LTR Menu overflow, and Narrow Scroll with no More trigger. They are static authoring examples, not executable responsive or keyboard tests.
 
@@ -387,7 +391,7 @@ File key: `rROD8ctH9UfPGAMrRrOzHe`
 - Existing Default component node: `23486:300`; key `d79023ff7c2575d09ea714814c8d7e75fbac1662`
 - Variant property: `Overflow = Default / Scroll / Menu`
 - Content property: `Items` native Slot; preferred value `_Tab Item` Component Set (`883007580c6e232e8ca2ba70a64c90ed80b73067`)
-- Menu variant contains `_Tabs Overflow Trigger` outside Items; the shared Menu stays outside Tabs
+- Menu variant contains an exposed `_Tabs Overflow Trigger` outside Items and an `Overflow menu` Slot with a default Menu; `Show menu` controls the Slot visibility independently of the trigger State
 - Default height: `40px`
 
 ### _Tab Item
@@ -465,7 +469,7 @@ Do not infer exact DOM structure, event names, route behavior, activation mode, 
 
 Verify:
 
-- public Tabs exposes the Items Slot and `Overflow = Default / Scroll / Menu`; switching variants preserves authored Slot contents;
+- public Tabs exposes Items and `Overflow menu` Slots, `Show menu`, and `Overflow = Default / Scroll / Menu`; switching variants preserves authored Slot contents;
 - internal Tab Item exposes only Content / State / Label / Icon;
 - exactly one item is Selected in normal usage;
 - Selected Focus preserves both current indicator and focus-visible treatment;
@@ -483,7 +487,7 @@ Verify:
 - Disabled content uses `fg/disabled`;
 - RTL authoring remains visually correct;
 - legacy Contained / Chip / Size / Grid-aware / Skeleton / overflow-arrow APIs do not appear in canonical components;
-- Items Slot prefers the canonical `_Tab Item` set; Menu includes the trigger outside the Slot, and the shared Menu remains outside Tabs;
+- Items Slot prefers the canonical `_Tab Item` set; Menu exposes the trigger and includes the shared Menu in a separately editable Slot outside strip geometry; `Show menu` and trigger State are set consistently;
 - menu-overflow snapshots reuse the original Tabs, Tab Item, Menu and Menu Item sources; no trigger when all fit; only hidden tabs appear in the original-order menu; selected tab is promoted before More and retained on resize; original order returns when all fit;
 - LTR Playground specimen reads left-to-right, places More at logical End, puts its chevron after the label, and aligns the menu to the trigger's logical End; it is static authoring composition, not a Direction variant;
 - counts embedded in a Tab label are preserved verbatim in Menu Item labels; separate count objects remain TBD and are not represented by Shortcut/trailing metadata;
