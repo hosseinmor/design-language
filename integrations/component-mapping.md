@@ -932,6 +932,24 @@ Timeline and Timeline Item's **Figma identities** and visual/component contracts
 
 Figma IDs, keys and composition were verified against live Figma in HOS-35. Runtime source mapping and browser/assistive-technology tests remain explicitly unverified. The Figma pilot is **ready for sandbox implementation**, not a production/canonical runtime certification. The documentation changes remain in Draft PR #86 pending review.
 
+### List Item and List Group
+
+| Field | Current value |
+|---|---|
+| DS component | List |
+| Knowledge document | `../design-system/components/list.md` |
+| Figma file key | `rROD8ctH9UfPGAMrRrOzHe` |
+| Figma documentation | [List / Documentation](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=26243-670) — `26243:670` |
+| List Item / Default | [`26228:4419`](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=26228-4419) · key `9ea9ad79673f8fe153159f6e02f65ced6316a18d` |
+| List Item / Action | [`26228:4420`](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=26228-4420) · key `5dbddfdcac2e12283f942e360258d5f4173ad570` |
+| List Item / Selectable | [`26228:411`](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=26228-411) · key `6c6e5c0945eb94e37efadad7af81d327f59f12b4` |
+| List Group | [`26228:36`](https://www.figma.com/design/rROD8ctH9UfPGAMrRrOzHe/Karbon-Design-system?node-id=26228-36) · key `b430ec4c8d6c7bb16852c372d2e6d480a0551cdd` |
+| Design evidence | Live Figma masters inspected 2026-12-22. Group uses an editable Items slot and group-level validation. |
+| Runtime / API | **Unverified** |
+| Storybook / Code Connect | **Unregistered** |
+
+The design-side identities do not establish a shipped runtime or a one-to-one code mapping. Selection cardinality and product navigation remain consuming-product responsibilities. See [List](../design-system/components/list.md).
+
 ## Rules
 
 - Figma property labels do not automatically become code prop names.
