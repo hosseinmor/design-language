@@ -126,8 +126,8 @@ cases:
       trailing_interactive: true
       keyboard_behavior_defined: true
     content:
-      label: جست‌وجو
-      trailing_action_accessible_name: پاک‌کردن عبارت جست‌وجو
+      label: جستجو
+      trailing_action_accessible_name: پاک‌کردن عبارت جستجو
     expected:
       valid: true
       checked_rules: [TXT-002, TXT-017]
@@ -327,7 +327,7 @@ cases:
       trailing_interactive: true
       icon: close
     content:
-      label: جست‌وجو
+      label: جستجو
       trailing_action_accessible_name: ""
     expected:
       valid: false

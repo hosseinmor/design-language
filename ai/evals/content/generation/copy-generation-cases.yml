@@ -177,7 +177,7 @@ cases:
     brief:
       id: cando_hiring_request_error
       product: cando
-      audience: [operator]
+      audience: [hiring_request_creator]
       surface: public
       contract: content.pattern.error
       states:

@@ -43,7 +43,7 @@ Rules:
 - disabled, danger, inverse, accent, and other contextual treatments must use their corresponding semantic foreground token rather than a literal color;
 - component documentation should state the required icon-color mapping when the mapping is deterministic.
 
-This rule is verified for current component authoring even though the rest of this Iconography foundation document remains a scaffold.
+This rule is verified for current component authoring while the remaining topics in this draft are unresolved.
 
 ## Accessibility
 

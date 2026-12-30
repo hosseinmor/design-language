@@ -4,12 +4,39 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tooling.generate_manifest import infer_owner
+from tooling.generate_manifest import Document, infer_owner, normalize_document
 from tooling.validators.check_ai_governance import (
     expand_locations, validate_owners, validate_router,
 )
 
 TICK = chr(96)
+
+
+class ManifestEvidenceTest(unittest.TestCase):
+    def test_maturity_is_independent_of_coarse_status(self):
+        metadata = {
+            "id": "design-system.component.example", "title": "Example",
+            "summary": "Example contract", "collection": "design-system",
+            "type": "component", "document_maturity": "reviewed",
+            "knowledge_state": "verified", "design_status": "ready-for-dev",
+            "design_maturity": "handoff-ready",
+        }
+        path = "design-system/components/example.md"
+        doc = Document(Path(path), path, metadata, "")
+        entry, findings = normalize_document(doc)
+        self.assertEqual(findings, [])
+        self.assertEqual(entry["status"], "draft")
+        for key in ("document_maturity", "knowledge_state", "design_status", "design_maturity"):
+            self.assertEqual(entry[key], metadata[key])
+
+        metadata.update(document_maturity="scaffold", knowledge_state="unverified")
+        del metadata["design_status"], metadata["design_maturity"]
+        entry, findings = normalize_document(doc)
+        self.assertEqual(findings, [])
+        self.assertEqual(entry["document_maturity"], "scaffold")
+        self.assertEqual(entry["knowledge_state"], "unverified")
+        self.assertNotIn("design_status", entry)
+        self.assertNotIn("design_maturity", entry)
 
 
 class RouterValidationTest(unittest.TestCase):

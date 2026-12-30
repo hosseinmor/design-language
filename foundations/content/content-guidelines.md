@@ -20,6 +20,7 @@ related:
   - content.pattern.notifications
   - content.pattern.loading-and-progress
   - content.pattern.ai-content-and-disclosure
+  - content.pattern.semantic-indicators
   - content.pattern.instructions-and-helper-text
   - content.copy-brief
   - content.copy-audit
@@ -48,7 +49,7 @@ Foundation
 
 Pattern
 → Instructions, errors, confirmations, empty states, notifications, loading,
-  and AI content
+  AI content, and semantic indicators
 
 Component contract
 → Button, input, Dialog, notification, and other component-specific copy
@@ -121,6 +122,16 @@ Use the preferred label for the concept and surface from the terminology source.
 Do not use implementation names as labels merely because they exist in code.
 Name a concept that exists in neither Product Knowledge nor terminology with the
 [naming rules](naming.md).
+
+## Semantic indicators
+
+Use [`patterns/semantic-indicators.md`](patterns/semantic-indicators.md) when a
+short label communicates a product status, verified attribute, or derived
+signal. Resolve its Concept ID and Product Knowledge contract before changing
+the wording; do not infer meaning from a Tag or Badge appearance. Its
+machine-readable contract and evals are in
+[`patterns/semantic-indicators.yml`](patterns/semantic-indicators.yml) and
+[`../../ai/evals/content/semantic-indicator-cases.yml`](../../ai/evals/content/semantic-indicator-cases.yml).
 
 ## Button Labels
 

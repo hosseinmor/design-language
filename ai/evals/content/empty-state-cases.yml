@@ -24,9 +24,9 @@ cases:
       collection: saved_searches
       destination_confirmed: true
     content:
-      title: هنوز جست‌وجویی ذخیره نکرده‌اید
-      explanation: جست‌وجوی خود را ذخیره کنید تا بعداً با همان شرایط به نتایج برگردید.
-      primary_action: جست‌وجوی شغل
+      title: هنوز جستجویی ذخیره نکرده‌اید
+      explanation: جستجوی خود را ذخیره کنید تا بعداً با همان شرایط به نتایج برگردید.
+      primary_action: جستجوی شغل
     expected:
       valid: true
       checked_rules: [EST-002, EST-004, EST-005, EST-006, EST-007, EST-009]
@@ -40,7 +40,7 @@ cases:
       clear_filters_available: true
     content:
       title: برای «طراح محصول» در شیراز آگهی شغلی‌ای پیدا نشد
-      explanation: عبارت جست‌وجو یا فیلترها را تغییر دهید.
+      explanation: عبارت جستجو یا فیلترها را تغییر دهید.
       primary_action: پاک‌کردن فیلترها
     expected:
       valid: true
@@ -102,7 +102,7 @@ cases:
       request_failed: true
     content:
       title: هنوز درخواستی ندارید
-      primary_action: جست‌وجوی شغل
+      primary_action: جستجوی شغل
     expected:
       valid: false
       checked_rules: [EST-001, EST-003, EST-005]

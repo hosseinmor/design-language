@@ -295,6 +295,9 @@ def normalize_document(doc: Document) -> tuple[dict[str, Any] | None, list[Findi
         "topics": topics,
         "path": doc.relative_path,
     }
+    for field in ("document_maturity", "knowledge_state", "design_status", "design_maturity"):
+        if field in metadata:
+            entry[field] = metadata[field]
     if group:
         entry["group"] = group
     if product:

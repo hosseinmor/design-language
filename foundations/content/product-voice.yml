@@ -154,6 +154,15 @@ operational_model:
       warmth: high
       encouragement: high
       brand_expression: medium
+    persuasive_product_copy:
+      clarity: high
+      warmth: medium
+      encouragement: high
+      brand_expression: medium
+      conditional: >
+        برای معرفی قابلیت یا ترغیب به یک اقدام اختیاری به کار می‌رود. فایده باید
+        نزدیک، مشخص و با Product Knowledge قابل‌تأیید باشد و به وعدهٔ نتیجه‌ای
+        خارج از کنترل محصول تبدیل نشود.
     ai_feature:
       clarity: high
       warmth: medium
@@ -167,6 +176,24 @@ operational_model:
       conditional: >
         انگیزش فقط وقتی مجاز است که محدودیت، عدم قطعیت و نتیجهٔ واقعی قابلیت
         را نپوشاند.
+  persuasive_copy_classification:
+    presentation:
+      in_product_promotional_banner:
+        label_fa: بنر ترویجی داخل محصول
+        definition: شکل ارائهٔ یک پیام ترغیبی داخل رابط؛ به‌تنهایی نوع محتوا یا مالک سازمانی را تعیین نمی‌کند.
+    purposes:
+      feature_adoption:
+        label_fa: کپی ترغیب به استفاده از قابلیت
+        definition: قابلیت موجود را در همان محصول به کاربر مرتبط معرفی می‌کند تا آن را کشف یا استفاده کند.
+        examples:
+          - معرفی فیلتر دورکاری در صفحهٔ اصلی محصول
+          - معرفی فیلتر حقوق یا نوع همکاری در مسیر جست‌وجوی شغل
+      product_marketing:
+        label_fa: کپی بازاریابی محصول
+        definition: جایگاه محصول، عرضهٔ قابلیت، تمایز رقابتی، کمپین یا تبدیل تجاری را هدف می‌گیرد.
+      operational:
+        label_fa: کپی عملیاتی رابط
+        definition: وضعیت، عملکرد رابط یا اقدام لازم را توضیح می‌دهد و هدف اصلی آن ترویج قابلیت نیست.
 
 rules:
   - id: VOICE-001
@@ -218,4 +245,19 @@ rules:
     obligation: must_not
     dimension: terminology
     statement: واژهٔ کدی یا سازمانی فقط به‌دلیل حضور در پیاده‌سازی وارد UI نشود.
+    evidence: [product_content_decisions]
+  - id: VOICE-011
+    obligation: should
+    dimension: tone
+    statement: در بازنویسی کپی ترغیبی محصول، هدف ترغیبی و دلیل اقدام کاربر حفظ شود؛ ادعای تأییدنشده با نزدیک‌ترین فایدهٔ مشخص و قابل‌تأیید جایگزین شود، نه با یک دستور خنثی.
+    evidence: [product_content_decisions]
+  - id: VOICE-012
+    obligation: must
+    dimension: classification
+    statement: نوع کپی ترغیبی بر اساس هدف پیام تعیین شود، نه صرفاً محل نمایش، قالب بنر یا نام تیم نویسنده؛ بنر داخل محصول می‌تواند feature adoption، product marketing یا کپی عملیاتی باشد.
+    evidence: [product_content_decisions]
+  - id: VOICE-013
+    obligation: must
+    dimension: tone
+    statement: کپی feature adoption باید مسئله یا نیاز مرتبط را به قابلیت موجود و اقدام روشن پیوند دهد و فقط فایده‌ای را بیان کند که رفتار واقعی قابلیت پشتیبانی می‌کند.
     evidence: [product_content_decisions]

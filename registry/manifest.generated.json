@@ -18,7 +18,11 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/accordion.md"
+      "path": "design-system/components/accordion.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "button",
@@ -38,7 +42,11 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/button.md"
+      "path": "design-system/components/button.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "content.component.button",
@@ -69,7 +77,9 @@
         "loading",
         "persian"
       ],
-      "path": "foundations/content/components/button.md"
+      "path": "foundations/content/components/button.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.component.modal",
@@ -104,7 +114,9 @@
         "modal",
         "persian"
       ],
-      "path": "foundations/content/components/modal.md"
+      "path": "foundations/content/components/modal.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.component.notification",
@@ -137,7 +149,9 @@
         "severity",
         "toast"
       ],
-      "path": "foundations/content/components/notification.md"
+      "path": "foundations/content/components/notification.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.component.text-input",
@@ -169,7 +183,9 @@
         "text-input",
         "validation"
       ],
-      "path": "foundations/content/components/text-input.md"
+      "path": "foundations/content/components/text-input.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.content-guidelines",
@@ -193,6 +209,7 @@
         "content.pattern.notifications",
         "content.pattern.loading-and-progress",
         "content.pattern.ai-content-and-disclosure",
+        "content.pattern.semantic-indicators",
         "content.pattern.instructions-and-helper-text",
         "content.copy-brief",
         "content.copy-audit",
@@ -203,7 +220,9 @@
         "content-content-guideline",
         "content-guidelines"
       ],
-      "path": "foundations/content/content-guidelines.md"
+      "path": "foundations/content/content-guidelines.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "content.copy-audit",
@@ -227,7 +246,9 @@
         "terminology",
         "ux-writing"
       ],
-      "path": "foundations/content/copy-audit.md"
+      "path": "foundations/content/copy-audit.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "content.copy-brief",
@@ -252,7 +273,9 @@
         "product-truth",
         "ux-writing"
       ],
-      "path": "foundations/content/copy-brief.md"
+      "path": "foundations/content/copy-brief.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "content.localization",
@@ -283,7 +306,9 @@
         "translation",
         "variables"
       ],
-      "path": "foundations/content/localization.md"
+      "path": "foundations/content/localization.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.naming",
@@ -307,7 +332,9 @@
         "terminology",
         "ux-writing"
       ],
-      "path": "foundations/content/naming.md"
+      "path": "foundations/content/naming.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "content.pattern.ai-content-and-disclosure",
@@ -341,7 +368,9 @@
         "suggested-content",
         "ux-writing"
       ],
-      "path": "foundations/content/patterns/ai-content-and-disclosure.md"
+      "path": "foundations/content/patterns/ai-content-and-disclosure.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.pattern.confirmation",
@@ -373,7 +402,9 @@
         "persian",
         "ux-writing"
       ],
-      "path": "foundations/content/patterns/confirmations.md"
+      "path": "foundations/content/patterns/confirmations.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.pattern.empty-states",
@@ -404,7 +435,9 @@
         "persian",
         "ux-writing"
       ],
-      "path": "foundations/content/patterns/empty-states.md"
+      "path": "foundations/content/patterns/empty-states.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.pattern.error",
@@ -436,7 +469,9 @@
         "ux-writing",
         "validation"
       ],
-      "path": "foundations/content/patterns/errors.md"
+      "path": "foundations/content/patterns/errors.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.pattern.instructions-and-helper-text",
@@ -472,7 +507,9 @@
         "required-optional",
         "ux-writing"
       ],
-      "path": "foundations/content/patterns/instructions-and-helper-text.md"
+      "path": "foundations/content/patterns/instructions-and-helper-text.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.pattern.loading-and-progress",
@@ -505,7 +542,9 @@
         "skeleton",
         "ux-writing"
       ],
-      "path": "foundations/content/patterns/loading-and-progress.md"
+      "path": "foundations/content/patterns/loading-and-progress.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.pattern.notifications",
@@ -537,7 +576,35 @@
         "toast",
         "ux-writing"
       ],
-      "path": "foundations/content/patterns/notifications.md"
+      "path": "foundations/content/patterns/notifications.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
+    },
+    {
+      "id": "content.pattern.semantic-indicators",
+      "kind": "content-content-pattern",
+      "title": "Semantic Product Indicators",
+      "summary": "Defines how status, attribute, and derived-signal labels bind to product concepts without turning visual tags or local copy into independent product truth.",
+      "status": "draft",
+      "owner": null,
+      "last_reviewed": null,
+      "related": [
+        "content.terminology",
+        "content.naming",
+        "content.copy-audit",
+        "content.localization",
+        "content.pattern.ai-content-and-disclosure",
+        "design-system.accessibility.content"
+      ],
+      "topics": [
+        "content",
+        "content-content-pattern",
+        "patterns",
+        "semantic-indicators"
+      ],
+      "path": "foundations/content/patterns/semantic-indicators.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.product-voice",
@@ -569,7 +636,9 @@
         "tone",
         "ux-writing"
       ],
-      "path": "foundations/content/product-voice.md"
+      "path": "foundations/content/product-voice.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "content.terminology",
@@ -582,7 +651,8 @@
       "related": [
         "content.content-guidelines",
         "content.localization",
-        "content.naming"
+        "content.naming",
+        "content.pattern.semantic-indicators"
       ],
       "topics": [
         "ai-content",
@@ -596,7 +666,9 @@
         "terminology",
         "ux-writing"
       ],
-      "path": "foundations/content/terminology.md"
+      "path": "foundations/content/terminology.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-language.ai.retrieval",
@@ -614,7 +686,9 @@
         "design-language-ai-routing",
         "retrieval"
       ],
-      "path": "ai/retrieval.md"
+      "path": "ai/retrieval.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-language.ai.router",
@@ -632,7 +706,9 @@
         "design-language-ai-routing",
         "router"
       ],
-      "path": "ai/router.md"
+      "path": "ai/router.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-language.integration.karbon",
@@ -651,7 +727,9 @@
         "design-language-integration",
         "karbon"
       ],
-      "path": "integrations/karbon.md"
+      "path": "integrations/karbon.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.color-and-contrast",
@@ -668,7 +746,9 @@
         "color-and-contrast",
         "design-system-accessibility"
       ],
-      "path": "accessibility/color-and-contrast.md"
+      "path": "accessibility/color-and-contrast.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.component-authoring-contract",
@@ -686,7 +766,9 @@
         "component-accessibility-authoring-contract",
         "design-system-accessibility"
       ],
-      "path": "accessibility/component-accessibility-authoring-contract.md"
+      "path": "accessibility/component-accessibility-authoring-contract.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.conformance-and-policy",
@@ -705,7 +787,9 @@
         "conformance-and-policy",
         "design-system-accessibility"
       ],
-      "path": "accessibility/conformance-and-policy.md"
+      "path": "accessibility/conformance-and-policy.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.content",
@@ -724,7 +808,9 @@
         "content",
         "design-system-accessibility"
       ],
-      "path": "accessibility/content.md"
+      "path": "accessibility/content.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.core",
@@ -742,7 +828,9 @@
         "core",
         "design-system-accessibility"
       ],
-      "path": "accessibility/core.md"
+      "path": "accessibility/core.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.dynamic-content-and-feedback",
@@ -762,7 +850,9 @@
         "design-system-accessibility",
         "dynamic-content-and-feedback"
       ],
-      "path": "accessibility/dynamic-content-and-feedback.md"
+      "path": "accessibility/dynamic-content-and-feedback.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.focus-management",
@@ -782,7 +872,9 @@
         "design-system-accessibility",
         "focus-management"
       ],
-      "path": "accessibility/focus-management.md"
+      "path": "accessibility/focus-management.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.forms",
@@ -803,7 +895,9 @@
         "design-system-accessibility",
         "forms"
       ],
-      "path": "accessibility/forms.md"
+      "path": "accessibility/forms.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.images-icons-and-media",
@@ -822,7 +916,9 @@
         "design-system-accessibility",
         "images-icons-and-media"
       ],
-      "path": "accessibility/images-icons-and-media.md"
+      "path": "accessibility/images-icons-and-media.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.keyboard-navigation",
@@ -842,7 +938,9 @@
         "design-system-accessibility",
         "keyboard-navigation"
       ],
-      "path": "accessibility/keyboard-navigation.md"
+      "path": "accessibility/keyboard-navigation.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.motion",
@@ -860,7 +958,9 @@
         "design-system-accessibility",
         "motion"
       ],
-      "path": "accessibility/motion.md"
+      "path": "accessibility/motion.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.pointer-touch-and-gestures",
@@ -879,7 +979,9 @@
         "design-system-accessibility",
         "pointer-touch-and-gestures"
       ],
-      "path": "accessibility/pointer-touch-and-gestures.md"
+      "path": "accessibility/pointer-touch-and-gestures.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.responsive-and-zoom",
@@ -898,7 +1000,9 @@
         "design-system-accessibility",
         "responsive-and-zoom"
       ],
-      "path": "accessibility/responsive-and-zoom.md"
+      "path": "accessibility/responsive-and-zoom.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.router",
@@ -916,7 +1020,9 @@
         "design-system-accessibility",
         "router"
       ],
-      "path": "accessibility/router.md"
+      "path": "accessibility/router.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.screen-reader-semantics",
@@ -937,7 +1043,9 @@
         "design-system-accessibility",
         "screen-reader-semantics"
       ],
-      "path": "accessibility/screen-reader-semantics.md"
+      "path": "accessibility/screen-reader-semantics.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.structure-and-navigation",
@@ -957,7 +1065,9 @@
         "design-system-accessibility",
         "structure-and-navigation"
       ],
-      "path": "accessibility/structure-and-navigation.md"
+      "path": "accessibility/structure-and-navigation.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.tables-and-data-visualization",
@@ -979,7 +1089,9 @@
         "design-system-accessibility",
         "tables-and-data-visualization"
       ],
-      "path": "accessibility/tables-and-data-visualization.md"
+      "path": "accessibility/tables-and-data-visualization.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.accessibility.testing",
@@ -998,7 +1110,9 @@
         "design-system-accessibility",
         "testing"
       ],
-      "path": "accessibility/testing.md"
+      "path": "accessibility/testing.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.component.app-shell",
@@ -1020,7 +1134,9 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/app-shell.md"
+      "path": "design-system/components/app-shell.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.component.autocomplete",
@@ -1041,7 +1157,10 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/autocomplete.md"
+      "path": "design-system/components/autocomplete.md",
+      "document_maturity": "implementation-ready",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-sandbox"
     },
     {
       "id": "design-system.component.badge",
@@ -1061,7 +1180,9 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/badge.md"
+      "path": "design-system/components/badge.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.component.breadcrumb",
@@ -1080,7 +1201,11 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/breadcrumb.md"
+      "path": "design-system/components/breadcrumb.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.checkbox",
@@ -1100,7 +1225,9 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/checkbox.md"
+      "path": "design-system/components/checkbox.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.component.chip",
@@ -1123,7 +1250,11 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/chip.md"
+      "path": "design-system/components/chip.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.choice-group",
@@ -1144,7 +1275,11 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/choice-group.md"
+      "path": "design-system/components/choice-group.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.coachmark",
@@ -1164,7 +1299,9 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/coachmark.md"
+      "path": "design-system/components/coachmark.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.component.combo-button",
@@ -1185,7 +1322,11 @@
         "components",
         "design-system-component"
       ],
-      "path": "design-system/components/combo-button.md"
+      "path": "design-system/components/combo-button.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.composer",
@@ -1216,7 +1357,11 @@
         "composer",
         "design-system-component"
       ],
-      "path": "design-system/components/composer.md"
+      "path": "design-system/components/composer.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified",
+      "design_status": "draft",
+      "design_maturity": "usable-for-product-testing"
     },
     {
       "id": "design-system.component.content-switcher",
@@ -1236,7 +1381,11 @@
         "content-switcher",
         "design-system-component"
       ],
-      "path": "design-system/components/content-switcher.md"
+      "path": "design-system/components/content-switcher.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.conversation-message",
@@ -1258,7 +1407,9 @@
         "conversation-message",
         "design-system-component"
       ],
-      "path": "design-system/components/conversation-message.md"
+      "path": "design-system/components/conversation-message.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.component.date-input",
@@ -1279,7 +1430,9 @@
         "legacy",
         "segmented-date"
       ],
-      "path": "design-system/components/date-input.md"
+      "path": "design-system/components/date-input.md",
+      "document_maturity": "draft",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.component.date-picker",
@@ -1311,7 +1464,11 @@
         "responsive",
         "rtl"
       ],
-      "path": "design-system/components/date-picker.md"
+      "path": "design-system/components/date-picker.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.dialog",
@@ -1333,7 +1490,9 @@
         "design-system-component",
         "dialog"
       ],
-      "path": "design-system/components/dialog.md"
+      "path": "design-system/components/dialog.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.component.drawer",
@@ -1353,7 +1512,9 @@
         "design-system-component",
         "drawer"
       ],
-      "path": "design-system/components/drawer.md"
+      "path": "design-system/components/drawer.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.component.dropdown-menu",
@@ -1373,7 +1534,9 @@
         "design-system-component",
         "dropdown-menu"
       ],
-      "path": "design-system/components/dropdown-menu.md"
+      "path": "design-system/components/dropdown-menu.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.component.empty-state",
@@ -1393,7 +1556,9 @@
         "design-system-component",
         "empty-state"
       ],
-      "path": "design-system/components/empty-state.md"
+      "path": "design-system/components/empty-state.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.component.file-uploader",
@@ -1424,7 +1589,11 @@
         "upload",
         "validation"
       ],
-      "path": "design-system/components/file-uploader.md"
+      "path": "design-system/components/file-uploader.md",
+      "document_maturity": "final",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.icon-button",
@@ -1445,7 +1614,11 @@
         "design-system-component",
         "icon-button"
       ],
-      "path": "design-system/components/icon-button.md"
+      "path": "design-system/components/icon-button.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.link",
@@ -1465,7 +1638,11 @@
         "design-system-component",
         "link"
       ],
-      "path": "design-system/components/link.md"
+      "path": "design-system/components/link.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.menu",
@@ -1486,7 +1663,11 @@
         "design-system-component",
         "menu"
       ],
-      "path": "design-system/components/menu.md"
+      "path": "design-system/components/menu.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.menu-button",
@@ -1507,7 +1688,11 @@
         "design-system-component",
         "menu-button"
       ],
-      "path": "design-system/components/menu-button.md"
+      "path": "design-system/components/menu-button.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.modal",
@@ -1525,7 +1710,9 @@
         "design-system-component",
         "modal"
       ],
-      "path": "design-system/components/modal.md"
+      "path": "design-system/components/modal.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.component.notification",
@@ -1545,7 +1732,9 @@
         "design-system-component",
         "notification"
       ],
-      "path": "design-system/components/notification.md"
+      "path": "design-system/components/notification.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.component.number-input",
@@ -1572,7 +1761,9 @@
         "stepper",
         "unit"
       ],
-      "path": "design-system/components/number-input.md"
+      "path": "design-system/components/number-input.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.component.pagination",
@@ -1592,7 +1783,9 @@
         "design-system-component",
         "pagination"
       ],
-      "path": "design-system/components/pagination.md"
+      "path": "design-system/components/pagination.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.component.password-input",
@@ -1612,7 +1805,11 @@
         "design-system-component",
         "password-input"
       ],
-      "path": "design-system/components/password-input.md"
+      "path": "design-system/components/password-input.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.popover",
@@ -1632,7 +1829,9 @@
         "design-system-component",
         "popover"
       ],
-      "path": "design-system/components/popover.md"
+      "path": "design-system/components/popover.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.component.progress-bar",
@@ -1660,7 +1859,11 @@
         "progress-bar",
         "rtl"
       ],
-      "path": "design-system/components/progress-bar.md"
+      "path": "design-system/components/progress-bar.md",
+      "document_maturity": "final",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.progress-circle",
@@ -1686,7 +1889,10 @@
         "progress",
         "progress-circle"
       ],
-      "path": "design-system/components/progress-circle.md"
+      "path": "design-system/components/progress-circle.md",
+      "document_maturity": "final",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev"
     },
     {
       "id": "design-system.component.progress-indicator",
@@ -1709,7 +1915,11 @@
         "design-system-component",
         "progress-indicator"
       ],
-      "path": "design-system/components/progress-indicator.md"
+      "path": "design-system/components/progress-indicator.md",
+      "document_maturity": "final",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.radio",
@@ -1729,7 +1939,9 @@
         "design-system-component",
         "radio"
       ],
-      "path": "design-system/components/radio.md"
+      "path": "design-system/components/radio.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.component.rich-text-editor",
@@ -1751,7 +1963,11 @@
         "design-system-component",
         "rich-text-editor"
       ],
-      "path": "design-system/components/rich-text-editor.md"
+      "path": "design-system/components/rich-text-editor.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "draft",
+      "design_maturity": "usable-for-product-testing"
     },
     {
       "id": "design-system.component.search",
@@ -1771,7 +1987,11 @@
         "design-system-component",
         "search"
       ],
-      "path": "design-system/components/search.md"
+      "path": "design-system/components/search.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.select",
@@ -1792,7 +2012,10 @@
         "design-system-component",
         "select"
       ],
-      "path": "design-system/components/select.md"
+      "path": "design-system/components/select.md",
+      "document_maturity": "implementation-ready",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-sandbox"
     },
     {
       "id": "design-system.component.side-navigation",
@@ -1818,7 +2041,9 @@
         "design-system-component",
         "side-navigation"
       ],
-      "path": "design-system/components/side-navigation.md"
+      "path": "design-system/components/side-navigation.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.component.skeleton",
@@ -1846,7 +2071,11 @@
         "shimmer",
         "skeleton"
       ],
-      "path": "design-system/components/skeleton.md"
+      "path": "design-system/components/skeleton.md",
+      "document_maturity": "final",
+      "knowledge_state": "canonical",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.switch",
@@ -1865,7 +2094,9 @@
         "design-system-component",
         "switch"
       ],
-      "path": "design-system/components/switch.md"
+      "path": "design-system/components/switch.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.component.table",
@@ -1884,7 +2115,11 @@
         "design-system-component",
         "table"
       ],
-      "path": "design-system/components/table.md"
+      "path": "design-system/components/table.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified",
+      "design_status": "in-progress",
+      "design_maturity": "pilot"
     },
     {
       "id": "design-system.component.table-runtime-contract",
@@ -1904,7 +2139,11 @@
         "design-system-component-annex",
         "table-runtime-contract"
       ],
-      "path": "design-system/components/table-runtime-contract.md"
+      "path": "design-system/components/table-runtime-contract.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified",
+      "design_status": "in-progress",
+      "design_maturity": "pilot"
     },
     {
       "id": "design-system.component.tabs",
@@ -1924,7 +2163,9 @@
         "design-system-component",
         "tabs"
       ],
-      "path": "design-system/components/tabs.md"
+      "path": "design-system/components/tabs.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.component.tag",
@@ -1945,7 +2186,11 @@
         "design-system-component",
         "tag"
       ],
-      "path": "design-system/components/tag.md"
+      "path": "design-system/components/tag.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.text-input",
@@ -1964,7 +2209,11 @@
         "design-system-component",
         "text-input"
       ],
-      "path": "design-system/components/text-input.md"
+      "path": "design-system/components/text-input.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.textarea",
@@ -1985,7 +2234,11 @@
         "design-system-component",
         "textarea"
       ],
-      "path": "design-system/components/textarea.md"
+      "path": "design-system/components/textarea.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.time-picker",
@@ -2013,7 +2266,11 @@
         "time-input",
         "time-picker"
       ],
-      "path": "design-system/components/time-picker.md"
+      "path": "design-system/components/time-picker.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.timeline",
@@ -2032,7 +2289,11 @@
         "design-system-component",
         "timeline"
       ],
-      "path": "design-system/components/timeline.md"
+      "path": "design-system/components/timeline.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev",
+      "design_maturity": "handoff-ready"
     },
     {
       "id": "design-system.component.toggle-button",
@@ -2050,7 +2311,9 @@
         "design-system-component",
         "toggle-button"
       ],
-      "path": "design-system/components/toggle-button.md"
+      "path": "design-system/components/toggle-button.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.component.toggletip",
@@ -2070,7 +2333,9 @@
         "design-system-component",
         "toggletip"
       ],
-      "path": "design-system/components/toggletip.md"
+      "path": "design-system/components/toggletip.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.component.tooltip",
@@ -2090,7 +2355,9 @@
         "design-system-component",
         "tooltip"
       ],
-      "path": "design-system/components/tooltip.md"
+      "path": "design-system/components/tooltip.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.component.tree-view",
@@ -2109,7 +2376,9 @@
         "design-system-component",
         "tree-view"
       ],
-      "path": "design-system/components/tree-view.md"
+      "path": "design-system/components/tree-view.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.design-language",
@@ -2128,7 +2397,9 @@
         "design-language",
         "design-system-design-language"
       ],
-      "path": "overview/design-language.md"
+      "path": "overview/design-language.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.experience-rule.action-hierarchy",
@@ -2144,7 +2415,9 @@
         "design-system-experience-rule",
         "interaction"
       ],
-      "path": "foundations/interaction/action-hierarchy.md"
+      "path": "foundations/interaction/action-hierarchy.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.experience-rule.contextual-guidance",
@@ -2167,7 +2440,9 @@
         "design-system-experience-rule",
         "interaction"
       ],
-      "path": "foundations/interaction/contextual-guidance.md"
+      "path": "foundations/interaction/contextual-guidance.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.experience-rule.disabled-and-read-only",
@@ -2186,7 +2461,9 @@
         "disabled-and-read-only",
         "interaction"
       ],
-      "path": "foundations/interaction/disabled-and-read-only.md"
+      "path": "foundations/interaction/disabled-and-read-only.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.experience-rule.error-recovery",
@@ -2205,7 +2482,9 @@
         "error-recovery",
         "interaction"
       ],
-      "path": "foundations/interaction/error-recovery.md"
+      "path": "foundations/interaction/error-recovery.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.experience-rule.feedback",
@@ -2224,7 +2503,9 @@
         "feedback",
         "interaction"
       ],
-      "path": "foundations/interaction/feedback.md"
+      "path": "foundations/interaction/feedback.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.experience-rule.focus",
@@ -2242,7 +2523,9 @@
         "focus",
         "interaction"
       ],
-      "path": "foundations/interaction/focus.md"
+      "path": "foundations/interaction/focus.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.experience-rule.loading",
@@ -2260,7 +2543,9 @@
         "interaction",
         "loading"
       ],
-      "path": "foundations/interaction/loading.md"
+      "path": "foundations/interaction/loading.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.experience-rule.navigation",
@@ -2276,7 +2561,9 @@
         "interaction",
         "navigation"
       ],
-      "path": "foundations/interaction/navigation.md"
+      "path": "foundations/interaction/navigation.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.experience-rule.responsive-interaction",
@@ -2295,7 +2582,9 @@
         "interaction",
         "responsive-interaction"
       ],
-      "path": "foundations/interaction/responsive-interaction.md"
+      "path": "foundations/interaction/responsive-interaction.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.experience-rule.segmented-field-editing",
@@ -2322,7 +2611,9 @@
         "segmented-field-editing",
         "time-field"
       ],
-      "path": "foundations/interaction/segmented-field-editing.md"
+      "path": "foundations/interaction/segmented-field-editing.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.experience-rule.selection",
@@ -2338,7 +2629,9 @@
         "interaction",
         "selection"
       ],
-      "path": "foundations/interaction/selection.md"
+      "path": "foundations/interaction/selection.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.experience-rule.validation",
@@ -2358,7 +2651,9 @@
         "interaction",
         "validation"
       ],
-      "path": "foundations/interaction/validation.md"
+      "path": "foundations/interaction/validation.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.foundation.color",
@@ -2380,7 +2675,9 @@
         "design-system-foundation",
         "visual"
       ],
-      "path": "foundations/visual/color.md"
+      "path": "foundations/visual/color.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.foundation.elevation",
@@ -2398,7 +2695,9 @@
         "elevation",
         "visual"
       ],
-      "path": "foundations/visual/elevation.md"
+      "path": "foundations/visual/elevation.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.foundation.iconography",
@@ -2417,7 +2716,9 @@
         "iconography",
         "visual"
       ],
-      "path": "foundations/visual/iconography.md"
+      "path": "foundations/visual/iconography.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.foundation.layout",
@@ -2438,7 +2739,9 @@
         "layout",
         "visual"
       ],
-      "path": "foundations/visual/layout.md"
+      "path": "foundations/visual/layout.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.foundation.motion",
@@ -2457,7 +2760,9 @@
         "motion",
         "visual"
       ],
-      "path": "foundations/visual/motion.md"
+      "path": "foundations/visual/motion.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.foundation.radius",
@@ -2475,7 +2780,9 @@
         "radius",
         "visual"
       ],
-      "path": "foundations/visual/radius.md"
+      "path": "foundations/visual/radius.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.foundation.responsive-behavior",
@@ -2495,7 +2802,9 @@
         "responsive-behavior",
         "visual"
       ],
-      "path": "foundations/visual/responsive-behavior.md"
+      "path": "foundations/visual/responsive-behavior.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.foundation.responsive-layout",
@@ -2518,7 +2827,9 @@
         "responsive-layout",
         "visual"
       ],
-      "path": "foundations/visual/responsive-layout/guideline.md"
+      "path": "foundations/visual/responsive-layout/guideline.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.foundation.responsive-layout-spec",
@@ -2540,7 +2851,9 @@
         "spec",
         "visual"
       ],
-      "path": "foundations/visual/responsive-layout/spec.md"
+      "path": "foundations/visual/responsive-layout/spec.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.foundation.spacing",
@@ -2558,7 +2871,9 @@
         "spacing",
         "visual"
       ],
-      "path": "foundations/visual/spacing.md"
+      "path": "foundations/visual/spacing.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.foundation.typography",
@@ -2576,7 +2891,9 @@
         "typography",
         "visual"
       ],
-      "path": "foundations/visual/typography.md"
+      "path": "foundations/visual/typography.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.governance.change-process",
@@ -2595,7 +2912,9 @@
         "change-process",
         "design-system-governance"
       ],
-      "path": "governance/change-process.md"
+      "path": "governance/change-process.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.governance.contribution",
@@ -2614,7 +2933,9 @@
         "contribution",
         "design-system-governance"
       ],
-      "path": "governance/contribution.md"
+      "path": "governance/contribution.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.governance.deprecation",
@@ -2634,7 +2955,9 @@
         "deprecation",
         "design-system-governance"
       ],
-      "path": "governance/deprecation.md"
+      "path": "governance/deprecation.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.governance.documentation-maintenance",
@@ -2653,7 +2976,9 @@
         "design-system-governance",
         "documentation-maintenance"
       ],
-      "path": "governance/documentation-maintenance.md"
+      "path": "governance/documentation-maintenance.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.governance.ownership",
@@ -2672,7 +2997,9 @@
         "design-system-governance",
         "ownership"
       ],
-      "path": "governance/ownership.md"
+      "path": "governance/ownership.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.governance.release-and-versioning",
@@ -2692,7 +3019,9 @@
         "design-system-governance",
         "release-and-versioning"
       ],
-      "path": "governance/release-and-versioning.md"
+      "path": "governance/release-and-versioning.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.integration.figma-component-presentation",
@@ -2712,7 +3041,9 @@
         "design-system-integration",
         "figma-component-presentation"
       ],
-      "path": "integrations/figma-component-presentation.md"
+      "path": "integrations/figma-component-presentation.md",
+      "document_maturity": "draft",
+      "knowledge_state": "draft"
     },
     {
       "id": "design-system.overview",
@@ -2731,7 +3062,9 @@
         "design-system-overview",
         "scope"
       ],
-      "path": "overview/scope.md"
+      "path": "overview/scope.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.pattern.ai-entry-points",
@@ -2747,7 +3080,9 @@
         "design-system-pattern",
         "patterns"
       ],
-      "path": "design-system/patterns/ai-entry-points.md"
+      "path": "design-system/patterns/ai-entry-points.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.pattern.bulk-actions",
@@ -2766,7 +3101,9 @@
         "design-system-pattern",
         "patterns"
       ],
-      "path": "design-system/patterns/bulk-actions.md"
+      "path": "design-system/patterns/bulk-actions.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.pattern.confirmation",
@@ -2782,7 +3119,9 @@
         "design-system-pattern",
         "patterns"
       ],
-      "path": "design-system/patterns/confirmation.md"
+      "path": "design-system/patterns/confirmation.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.pattern.data-views",
@@ -2803,7 +3142,9 @@
         "design-system-pattern",
         "patterns"
       ],
-      "path": "design-system/patterns/data-views.md"
+      "path": "design-system/patterns/data-views.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.pattern.destructive-actions",
@@ -2819,7 +3160,9 @@
         "destructive-actions",
         "patterns"
       ],
-      "path": "design-system/patterns/destructive-actions.md"
+      "path": "design-system/patterns/destructive-actions.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.pattern.empty-states",
@@ -2838,7 +3181,9 @@
         "empty-states",
         "patterns"
       ],
-      "path": "design-system/patterns/empty-states.md"
+      "path": "design-system/patterns/empty-states.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.pattern.form-submission",
@@ -2857,7 +3202,9 @@
         "form-submission",
         "patterns"
       ],
-      "path": "design-system/patterns/form-submission.md"
+      "path": "design-system/patterns/form-submission.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.pattern.hierarchical-selection",
@@ -2878,7 +3225,9 @@
         "hierarchical-selection",
         "patterns"
       ],
-      "path": "design-system/patterns/hierarchical-selection.md"
+      "path": "design-system/patterns/hierarchical-selection.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.pattern.loading-and-progress",
@@ -2907,7 +3256,10 @@
         "skeleton",
         "spinner"
       ],
-      "path": "design-system/patterns/loading-and-progress.md"
+      "path": "design-system/patterns/loading-and-progress.md",
+      "document_maturity": "final",
+      "knowledge_state": "verified",
+      "design_status": "ready-for-dev"
     },
     {
       "id": "design-system.pattern.multi-step-flow",
@@ -2923,7 +3275,9 @@
         "multi-step-flow",
         "patterns"
       ],
-      "path": "design-system/patterns/multi-step-flow.md"
+      "path": "design-system/patterns/multi-step-flow.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.pattern.notifications",
@@ -2944,7 +3298,9 @@
         "notifications",
         "patterns"
       ],
-      "path": "design-system/patterns/notifications.md"
+      "path": "design-system/patterns/notifications.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.pattern.on-media-controls",
@@ -2960,7 +3316,10 @@
         "on-media-controls",
         "patterns"
       ],
-      "path": "design-system/patterns/on-media-controls.md"
+      "path": "design-system/patterns/on-media-controls.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified",
+      "design_status": "provisional"
     },
     {
       "id": "design-system.pattern.responsive-layout",
@@ -2980,7 +3339,9 @@
         "responsive-layout",
         "visual"
       ],
-      "path": "foundations/visual/responsive-layout/patterns.md"
+      "path": "foundations/visual/responsive-layout/patterns.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.pattern.search-and-filtering",
@@ -2999,7 +3360,9 @@
         "patterns",
         "search-and-filtering"
       ],
-      "path": "design-system/patterns/search-and-filtering.md"
+      "path": "design-system/patterns/search-and-filtering.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.pattern.tour",
@@ -3018,7 +3381,9 @@
         "patterns",
         "tour"
       ],
-      "path": "design-system/patterns/tour.md"
+      "path": "design-system/patterns/tour.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.pattern.value-summary",
@@ -3045,7 +3410,9 @@
         "summary",
         "value-summary"
       ],
-      "path": "design-system/patterns/value-summary.md"
+      "path": "design-system/patterns/value-summary.md",
+      "document_maturity": "draft",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.product-variation.brand-variants",
@@ -3066,7 +3433,9 @@
         "brands",
         "design-system-product-variation"
       ],
-      "path": "product-expression/brands/brand-variants.md"
+      "path": "product-expression/brands/brand-variants.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.product-variation.product-overrides",
@@ -3086,7 +3455,9 @@
         "design-system-product-variation",
         "product-overrides"
       ],
-      "path": "product-expression/brands/product-overrides.md"
+      "path": "product-expression/brands/product-overrides.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.product-variation.theme-context",
@@ -3111,7 +3482,9 @@
         "design-system-product-variation",
         "theme-context"
       ],
-      "path": "product-expression/brands/theme-context.md"
+      "path": "product-expression/brands/theme-context.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.reference.code",
@@ -3130,7 +3503,9 @@
         "code",
         "design-system-reference"
       ],
-      "path": "integrations/code.md"
+      "path": "integrations/code.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.reference.component-mapping",
@@ -3149,7 +3524,9 @@
         "component-mapping",
         "design-system-reference"
       ],
-      "path": "integrations/component-mapping.md"
+      "path": "integrations/component-mapping.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.reference.component-mapping-index",
@@ -3169,7 +3546,9 @@
         "component-mapping-index",
         "design-system-reference"
       ],
-      "path": "integrations/component-mapping-index.md"
+      "path": "integrations/component-mapping-index.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.reference.figma",
@@ -3189,7 +3568,9 @@
         "design-system-reference",
         "figma"
       ],
-      "path": "integrations/figma.md"
+      "path": "integrations/figma.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.reference.figma-token-compliance",
@@ -3204,7 +3585,9 @@
         "design-system-reference",
         "figma-token-compliance"
       ],
-      "path": "integrations/figma-token-compliance.md"
+      "path": "integrations/figma-token-compliance.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "verified"
     },
     {
       "id": "design-system.reference.source-of-truth",
@@ -3227,7 +3610,9 @@
         "design-system-reference",
         "source-of-truth"
       ],
-      "path": "integrations/source-of-truth.md"
+      "path": "integrations/source-of-truth.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.reference.storybook",
@@ -3246,7 +3631,9 @@
         "design-system-reference",
         "storybook"
       ],
-      "path": "integrations/storybook.md"
+      "path": "integrations/storybook.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.reference.tailwind",
@@ -3271,7 +3658,9 @@
         "design-system-reference",
         "tailwind"
       ],
-      "path": "integrations/tailwind.md"
+      "path": "integrations/tailwind.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.reference.theme-initialization",
@@ -3289,7 +3678,9 @@
         "design-system-reference",
         "theme-initialization"
       ],
-      "path": "integrations/theme-initialization.md"
+      "path": "integrations/theme-initialization.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.structure",
@@ -3308,7 +3699,9 @@
         "architecture",
         "design-language-overview"
       ],
-      "path": "overview/architecture.md"
+      "path": "overview/architecture.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.token.architecture",
@@ -3327,7 +3720,9 @@
         "design-system-token",
         "tokens"
       ],
-      "path": "design-system/tokens/color/architecture.md"
+      "path": "design-system/tokens/color/architecture.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.token.color-token-aliases",
@@ -3344,7 +3739,9 @@
         "design-system-token",
         "tokens"
       ],
-      "path": "design-system/tokens/color/aliases.md"
+      "path": "design-system/tokens/color/aliases.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.token.component-tokens",
@@ -3361,7 +3758,9 @@
         "design-system-token",
         "tokens"
       ],
-      "path": "design-system/tokens/color/component-tokens.md"
+      "path": "design-system/tokens/color/component-tokens.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.token.elevation.catalog",
@@ -3380,7 +3779,9 @@
         "elevation",
         "tokens"
       ],
-      "path": "design-system/tokens/elevation/catalog.md"
+      "path": "design-system/tokens/elevation/catalog.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.token.frontend-contract",
@@ -3398,7 +3799,9 @@
         "design-system-token",
         "frontend-token-contract"
       ],
-      "path": "integrations/frontend-token-contract.md"
+      "path": "integrations/frontend-token-contract.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.token.layout.catalog",
@@ -3420,7 +3823,9 @@
         "layout",
         "tokens"
       ],
-      "path": "design-system/tokens/layout/catalog.md"
+      "path": "design-system/tokens/layout/catalog.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.token.motion.catalog",
@@ -3439,7 +3844,9 @@
         "motion",
         "tokens"
       ],
-      "path": "design-system/tokens/motion/catalog.md"
+      "path": "design-system/tokens/motion/catalog.md",
+      "document_maturity": "scaffold",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.token.primitive-tokens",
@@ -3456,7 +3863,9 @@
         "primitives",
         "tokens"
       ],
-      "path": "design-system/tokens/color/primitives.md"
+      "path": "design-system/tokens/color/primitives.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     },
     {
       "id": "design-system.token.radius.catalog",
@@ -3475,7 +3884,9 @@
         "radius",
         "tokens"
       ],
-      "path": "design-system/tokens/radius/catalog.md"
+      "path": "design-system/tokens/radius/catalog.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.token.semantic-tokens",
@@ -3492,7 +3903,9 @@
         "semantics",
         "tokens"
       ],
-      "path": "design-system/tokens/color/semantics.md"
+      "path": "design-system/tokens/color/semantics.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.token.spacing.catalog",
@@ -3511,7 +3924,9 @@
         "spacing",
         "tokens"
       ],
-      "path": "design-system/tokens/spacing/catalog.md"
+      "path": "design-system/tokens/spacing/catalog.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.token.typography.catalog",
@@ -3530,7 +3945,9 @@
         "tokens",
         "typography"
       ],
-      "path": "design-system/tokens/typography/catalog.md"
+      "path": "design-system/tokens/typography/catalog.md",
+      "document_maturity": "reviewed",
+      "knowledge_state": "canonical"
     },
     {
       "id": "design-system.token.usage-rules",
@@ -3547,16 +3964,18 @@
         "tokens",
         "usage"
       ],
-      "path": "design-system/tokens/color/usage.md"
+      "path": "design-system/tokens/color/usage.md",
+      "document_maturity": "draft",
+      "knowledge_state": "unverified"
     }
   ],
   "summary": {
-    "documents": 166,
+    "documents": 167,
     "by_kind": {
       "content-content-component": 4,
       "content-content-foundation": 4,
       "content-content-guideline": 3,
-      "content-content-pattern": 7,
+      "content-content-pattern": 8,
       "design-language-ai-routing": 2,
       "design-language-integration": 1,
       "design-language-overview": 1,

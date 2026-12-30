@@ -1,0 +1,230 @@
+schema_version: "0.7"
+id: content.foundation.terminology.cando
+product: cando
+title: واژه‌نامهٔ محتوای محصول کندو
+status: draft
+language: fa-IR
+extends: content.foundation.terminology
+
+description: >
+  برچسب‌های UI و قواعد زمینه‌ای اصطلاحات کندو. معنی و رفتار مفهوم‌ها در
+  Product Knowledge کندو مرجع می‌ماند؛ این فایل فقط انتخاب زبانی Design
+  Language را ثبت می‌کند.
+
+sources:
+  - id: pk_cando_hiring_request
+    title: نمای حوزه درخواست استخدام
+    url: https://docs-jv.jvoffice.ir/cando/contents/ats/hiring-request/0_overview/
+    state: draft
+    role: product_knowledge_reference
+    reviewed_on: 2026-12-30
+  - id: pk_cando_glossary
+    title: واژه‌نامهٔ کندو
+    url: https://docs-jv.jvoffice.ir/cando/contents/00-glossary/
+    state: draft
+    role: product_knowledge_reference
+    reviewed_on: 2026-11-28
+  - id: cando_salary_runtime_review
+    title: متن‌های فعلی Salary Benchmark در Karbon Copy
+    state: observed
+    role: runtime_product_evidence
+    reviewed_on: 2026-11-28
+  - id: product_content_decisions
+    title: تصمیم‌های Product Content System
+    state: working_decisions
+    role: user_facing_language
+
+unregistered_concepts: []
+
+terms:
+  - id: hiring_request_creator
+    concept_kind: role
+    authority:
+      meaning_owner: product_knowledge
+      language_owner: design_language
+      product_source: pk_cando_hiring_request
+      migration_state: source_linked
+    production_alignment: {state: unverified}
+    canonical_internal: ثبت‌کننده درخواست استخدام
+    definition:
+      source: فردی که درخواست استخدام را ثبت می‌کند.
+    preferred:
+      default: ثبت‌کننده
+    domains: [hiring_request]
+    visibility: [internal]
+    status: draft
+    evidence: [pk_cando_hiring_request]
+
+  - id: salary_employee
+    concept_kind: entity
+    authority:
+      meaning_owner: product_knowledge
+      language_owner: design_language
+      product_source: pk_cando_glossary
+      migration_state: source_linked
+    production_alignment:
+      state: differs
+      production_label: پرسنل، کارمند، کارکنان و همکار
+      evidence: cando_salary_runtime_review
+    canonical_internal: پرسنل Salary
+    definition:
+      source: فردی که اطلاعات شغلی و حقوقی او در Salary ثبت می‌شود.
+      product_content: >
+        فردی که داده‌های شغلی و حقوقی او در Salary ثبت و مدیریت می‌شود. فهرست
+        افراد Salary از موجودیت‌های ONB و Pulse جداست.
+    preferred:
+      default: کارکنان
+      contextual: کارمند
+    contextual_labels:
+      - label: کارمند
+        use_when:
+          - یک فرد مشخص، فرم افزودن یا ویرایش یک فرد، جزئیات یک ردیف یا اسم شمارش‌پذیر پس از عدد
+      - label: کارکنان
+        use_when:
+          - فهرست، گروه، آمار، گزارش یا همهٔ افراد سازمان
+    allowed:
+      - کد پرسنلی
+    forbidden:
+      - {label: پرسنل, scope: entity_label, source: design_language}
+      - {label: همکار, scope: entity_label, source: design_language}
+    rules:
+      - «کارمند» برای یک فرد و «کارکنان» برای جمع یا مجموعه به کار می‌رود؛ این دو برچسب زمینه‌ای یک entity هستند.
+      - «کد پرسنلی» اصطلاح تثبیت‌شدهٔ شناسه است و با تغییر برچسب entity به «کد کارمندی» تبدیل نمی‌شود.
+      - «همکار» فقط در محتوای ارتباطی صمیمی مجاز است و برچسب موجودیت، جدول، گزارش یا عملیات مدیریتی نیست.
+      - نام فنی Employee یا Personnel به‌تنهایی مجوز نمایش «پرسنل» در UI نیست.
+    examples:
+      - افزودن کارمند
+      - اطلاعات کارمند
+      - فهرست کارکنان
+      - تعداد کارکنان
+      - ۱۰ کارمند
+      - کد پرسنلی
+    domains: [salary]
+    visibility: [public, internal, admin]
+    status: stable
+    evidence: [pk_cando_glossary, cando_salary_runtime_review, product_content_decisions]
+
+  - id: salary_amount_perspective
+    concept_kind: communication_concept
+    authority:
+      meaning_owner: design_language
+      language_owner: design_language
+      product_source: not_applicable
+      migration_state: not_applicable
+    production_alignment:
+      state: differs
+      production_label: مجموع پرداختی، مجموع حقوق و میانگین حقوق پرداختی
+      evidence: cando_salary_runtime_review
+    canonical_internal: زاویه بیان مبلغ حقوق
+    definition:
+      product_content: >
+        قرارداد زبانی برای نام‌گذاری مبلغ حقوق از دید سازمان، کارمند یا یک
+        مقایسهٔ تجمیعی؛ این مدخل نوع مبلغ یا منطق محاسبه را تغییر نمی‌دهد.
+    preferred:
+      default: حقوق
+    contextual_labels:
+      - label: حقوق پرداختی
+        use_when:
+          - مبلغ واقعی از دید سازمان پرداخت‌کننده بیان می‌شود
+      - label: حقوق دریافتی
+        use_when:
+          - همان مبلغ از دید کارمند دریافت‌کننده بیان می‌شود
+      - label: بودجه حقوق کارکنان
+        use_when:
+          - مجموع سازمانی میان وضعیت واقعی، مبلغ پیشنهادی و سناریوی فرضی مقایسه می‌شود
+      - label: میانگین حقوق کارکنان
+        use_when:
+          - میانگین میان ستون‌هایی با نوع مبلغ متفاوت مقایسه می‌شود
+    rules:
+      - «حقوق پرداختی» برای مبلغ پیشنهادی یا سناریوی فرضی به کار نمی‌رود، چون هنوز پرداخت نشده است.
+      - «حقوق دریافتی» فقط وقتی زاویه دید کارمند مهم است به کار می‌رود.
+      - «هزینه حقوق» بدون تأیید Product Knowledge به کار نمی‌رود، چون ممکن است بیمه، مالیات یا مزایا را نیز شامل شود.
+    domains: [salary]
+    visibility: [public, internal, admin]
+    status: stable
+    evidence: [cando_salary_runtime_review, product_content_decisions]
+
+  - id: salary_estimation_model
+    concept_kind: entity
+    authority:
+      meaning_owner: product_knowledge
+      language_owner: design_language
+      product_source: pk_cando_glossary
+      migration_state: source_linked
+    production_alignment:
+      state: differs
+      production_label: مدل‌های پیش‌بینی حقوق
+      evidence: cando_salary_runtime_review
+    canonical_internal: مدل مقایسه
+    definition:
+      source: یکی از برآوردهایی که خروجی آن در محاسبه حقوق پیشنهادی استفاده می‌شود.
+      product_content: >
+        Salary خروجی مدل‌های مختلف را با وزن‌های تعیین‌شده ترکیب می‌کند. معنی،
+        ورودی، خروجی و نقش هر مدل در Product Knowledge تعریف می‌شود.
+    preferred:
+      default: مدل برآورد حقوق
+    contextual_labels:
+      - label: مدل‌های برآورد حقوق
+        use_when:
+          - عنوان گروه مدل‌ها در تنظیمات یا جزئیات محاسبه
+    forbidden:
+      - {label: مدل پیش‌بینی حقوق, scope: entity_label, source: design_language}
+      - {label: مدل مقایسه, scope: entity_label, source: design_language}
+    rules:
+      - «برآورد» روش فنی مدل را فرض نمی‌کند و مدل‌های مبتنی بر داده، حقوق سال گذشته و قانون کار را پوشش می‌دهد.
+      - نام هر مدل تا تصمیم جداگانه از برچسب گروه نتیجه‌گیری نمی‌شود.
+    open_questions:
+      - برچسب کاربرپسند چهار مدل وزن‌پذیر چیست؟
+    domains: [salary]
+    visibility: [public, internal, admin]
+    status: stable
+    evidence: [pk_cando_glossary, cando_salary_runtime_review, product_content_decisions]
+
+decision_log:
+  - id: DEC-001
+    term_ids: [salary_employee]
+    decided_on: 2026-11-28
+    outcome: >
+      در Salary برای یک فرد «کارمند» و برای جمع، فهرست و آمار «کارکنان» استفاده می‌شود.
+      «پرسنل» برچسب موجودیت در UI نیست، اما در اصطلاح تثبیت‌شدهٔ «کد پرسنلی»
+      حفظ می‌شود. «همکار» فقط برای محتوای ارتباطی صمیمی مجاز است.
+    rationale: >
+      «پرسنل» در کاربرد مفرد و کنش‌هایی مثل «افزودن پرسنل» طبیعی نیست و جایگزینی
+      مکانیکی آن هم «کد پرسنلی» را خراب می‌کند. تفکیک مفرد و جمع، متن‌های عملیاتی،
+      جدول‌ها و گزارش‌ها را طبیعی و دقیق نگه می‌دارد. این تصمیم به موجودیت‌های
+      مستقل ONB، Pulse و ATS تعمیم داده نمی‌شود.
+
+  - id: DEC-002
+    term_ids: [salary_amount_perspective]
+    decided_on: 2026-11-28
+    outcome: >
+      مبلغ واقعی از دید سازمان «حقوق پرداختی» و از دید کارمند «حقوق دریافتی»
+      نامیده می‌شود. در مقایسهٔ تجمیعی وضعیت واقعی، پیشنهاد و سناریوی فرضی،
+      «بودجه حقوق کارکنان» و «میانگین حقوق کارکنان» به کار می‌روند.
+    rationale: >
+      «پرداختی» برای خروجی پیشنهادی و سناریوی فرضی نادرست است و «حقوق» به‌تنهایی
+      زاویهٔ سازمانی ردیف مجموع را نشان نمی‌دهد. «بودجه حقوق» هر سه وضعیت را بدون
+      ادعای پرداخت‌شدن پوشش می‌دهد.
+
+  - id: DEC-003
+    term_ids: [salary_estimation_model]
+    decided_on: 2026-11-28
+    outcome: >
+      عنوان گروه مدل‌ها در UI «مدل‌های برآورد حقوق» است. نام چهار مدل وزن‌پذیر
+      تا تصمیم جداگانه همان برچسب فعلی محصول را حفظ می‌کند.
+    rationale: >
+      «مدل پیش‌بینی» روش پیش‌بینی را به همه مدل‌ها نسبت می‌دهد و «مدل مقایسه»
+      خروجی مدل را برای کاربر روشن نمی‌کند. همه مدل‌ها یک برآورد برای محاسبه
+      حقوق پیشنهادی فراهم می‌کنند، بدون اینکه الزاماً از یک روش فنی استفاده کنند.
+
+decision_queue: []
+
+evals:
+  blocking:
+    - id: EMPLOYEE_LABEL_CONTEXT_MISMATCH
+      rule: برای یک فرد «کارکنان» یا برای یک مجموعه «کارمند» به کار رفته است.
+    - id: PERSONNEL_AS_ENTITY_LABEL
+      rule: «پرسنل» به‌عنوان نام فرد یا مجموعه در UI به کار رفته است، مگر در «کد پرسنلی».
+  non_blocking:
+    - id: COLLEAGUE_AS_ADMIN_ENTITY_LABEL
+      rule: «همکار» در جدول، گزارش یا عملیات مدیریتی به‌جای کارمند یا کارکنان آمده است.
