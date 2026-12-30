@@ -14,6 +14,12 @@ description: >
 
 
 sources:
+  - id: pk_jobvision_review_score
+    title: فرآیند محاسبه امتیاز نظرها
+    url: https://docs-jv.jvoffice.ir/contents/scoring/process-review-score/
+    state: verified
+    role: product_knowledge_reference
+    reviewed_on: 2026-12-30
   - id: source_glossary
     title: واژه‌نامهٔ جاب‌ویژن
     url: https://docs-jv.jvoffice.ir/contents/00-glossary/
@@ -53,6 +59,17 @@ sources:
     state: verified
     role: product_knowledge_reference
     reviewed_on: 2026-11-15
+  - id: pk_jobvision_jobpost_tier_and_plan
+    title: قابلیت سطح و پلن آگهی
+    url: https://docs-jv.jvoffice.ir/contents/jobpost/capability-tier-and-plan/
+    state: verified
+    role: product_knowledge_reference
+    reviewed_on: 2026-11-22
+  - id: prd_job_fit_employer_insights
+    title: اطلاعات پاسخگویی کارفرما و وضعیت بررسی رزومه‌های آگهی در تحلیل تناسب
+    state: draft
+    role: product_knowledge_reference
+    reviewed_on: 2026-11-22
   - id: pk_jobvision_operator_notification_settings
     title: قابلیت تنظیمات اعلان رابط
     url: https://docs-jv.jvoffice.ir/contents/operator/capability-notification-settings/
@@ -230,6 +247,29 @@ terms:
     code_bindings: [JobPost]
     status: stable
     evidence: [pk_jobvision_jobpost_overview, source_glossary, product_content_decisions]
+
+  - id: urgent_job_post
+    concept_kind: job_post_attribute
+    authority:
+      meaning_owner: product_knowledge
+      language_owner: design_language
+      product_source: pk_jobvision_jobpost_tier_and_plan
+      migration_state: source_linked
+    production_alignment: {state: unverified}
+    canonical_internal: آگهی فوری
+    definition:
+      product_content: >
+        ویژگی آگهی‌ای که با پلنی غیر از پلن پایه منتشر شده است. این نشان دربارهٔ
+        سرعت فرایند جذب، زمان پاسخگویی کارفرما یا احتمال استخدام ادعایی نمی‌کند.
+    preferred:
+      default: فوری
+    rules:
+      - نشان «فوری» فقط برای آگهی منتشرشده با پلن غیرپایه نمایش داده شود.
+      - «فوری» به «استخدام فوری» یا ادعایی دربارهٔ سرعت پاسخگویی گسترش داده نشود.
+    domains: [jobpost, jobseeker]
+    visibility: [public, internal]
+    status: draft
+    evidence: [pk_jobvision_jobpost_tier_and_plan, product_content_decisions]
 
   - id: job_position
     concept_kind: communication_concept
@@ -867,6 +907,40 @@ terms:
     notes:
       - پیشنهاد آینده: «درخواست شغلی» برای همهٔ سطح‌ها.
     evidence: [source_glossary, product_content_decisions, jobvision_builder_designs]
+
+  - id: job_post_application_review_distribution
+    concept_kind: derived_classification
+    authority:
+      meaning_owner: product_knowledge
+      language_owner: design_language
+      product_source: prd_job_fit_employer_insights
+      migration_state: source_linked
+    production_alignment: {state: unverified}
+    canonical_internal: وضعیت بررسی رزومه‌های آگهی
+    definition:
+      source: >
+        دسته‌بندی تعداد رزومه‌های همان آگهی بر اساس وضعیت فعلی هر درخواست؛ هر
+        رزومه فقط یک‌بار در یکی از سه دسته شمرده می‌شود.
+    preferred:
+      default: وضعیت بررسی رزومه‌ها
+    contextual_labels:
+      - label: بررسی آغاز نشده
+        use_when:
+          - رزومه‌های دریافت‌شده و مشاهده‌نشدهٔ همان آگهی
+      - label: در حال بررسی رزومه‌ها
+        use_when:
+          - رزومه‌های مشاهده‌شده، ارزیابی اولیه‌شده یا ارزیابی نهایی‌شدهٔ همان آگهی
+      - label: بررسی پایان یافته
+        use_when:
+          - رزومه‌های ردشده یا استخدام‌شدهٔ همان آگهی
+    rules:
+      - شمار هر دسته برای همان آگهی و بر اساس وضعیت فعلی رزومه‌ها محاسبه شود.
+      - «در حال بررسی رزومه‌ها» به معنی فعالیت لحظه‌ای کارفرما، زمان پاسخ آینده یا شانس دیده‌شدن رزومه نیست.
+      - این دسته‌بندی در محاسبهٔ تناسب رزومه با موقعیت شغلی دخالت نمی‌کند.
+    domains: [application, jobpost, jobseeker]
+    visibility: [public, internal]
+    status: draft
+    evidence: [prd_job_fit_employer_insights]
 
   - id: hiring_request
     concept_kind: entity
@@ -1650,6 +1724,51 @@ terms:
     status: draft
     evidence: [source_glossary]
 
+  - id: company_review_organizational_culture
+    concept_kind: metric
+    authority:
+      meaning_owner: product_knowledge
+      language_owner: design_language
+      product_source: pk_jobvision_review_score
+      migration_state: source_linked
+    production_alignment: {state: aligned}
+    canonical_internal: فرهنگ و ارزش‌های سازمانی
+    definition:
+      source: یکی از شاخص‌های امتیازدهی کارجو به تجربهٔ کار در شرکت.
+    preferred:
+      default: فرهنگ و ارزش‌های سازمانی
+    forbidden:
+      - {label: فرهنگ و ارزش‌های شرکت, scope: entity_label, source: design_language}
+    rules:
+      - نام این شاخص یک اصطلاح ثابت است؛ «سازمانی» با «شرکت» جایگزین نشود.
+    domains: [company, scoring]
+    visibility: [public, internal]
+    status: draft
+    evidence: [pk_jobvision_review_score, product_content_decisions]
+
+  - id: company_review_senior_managers
+    concept_kind: metric
+    authority:
+      meaning_owner: product_knowledge
+      language_owner: design_language
+      product_source: pk_jobvision_review_score
+      migration_state: source_linked
+    production_alignment: {state: aligned}
+    canonical_internal: مدیران ارشد
+    definition:
+      source: یکی از شاخص‌های امتیازدهی کارجو به تجربهٔ کار در شرکت.
+    preferred:
+      default: مدیران ارشد
+    forbidden:
+      - {label: مدیریت ارشد, scope: entity_label, source: design_language}
+    rules:
+      - نام شاخص محصول بدون تفسیر مفهومی حفظ شود و به «مدیریت ارشد» تغییر نکند.
+    domains: [company, scoring]
+    visibility: [public, internal]
+    code_bindings: [SeniorManagementRate]
+    status: draft
+    evidence: [pk_jobvision_review_score, product_content_decisions]
+
   - id: company_rank
     concept_kind: metric
     authority:
@@ -1705,16 +1824,16 @@ terms:
       language_owner: design_language
       product_source: source_glossary
       migration_state: source_linked
-    production_alignment:
-      state: differs
-      production_label: پاسخگویی به رزومه‌های دریافتی
-      evidence: jobvision_builder_designs
-    canonical_internal: پاسخ‌گویی به رزومه‌های دریافتی
+    production_alignment: {state: aligned}
+    canonical_internal: پاسخگویی به رزومه‌های دریافتی
     definition:
       source: سهم درخواست‌های شغلی تعیین‌وضعیت‌شده.
     preferred:
-      default: پاسخ‌گویی به رزومه‌های دریافتی
-    allowed: [کارفرمای پاسخ‌گو]
+      default: پاسخگویی به رزومه‌های دریافتی
+    contextual_labels:
+      - label: کارفرمای پاسخگو
+        use_when:
+          - نشان کوتاه این سنجه در تجربهٔ کارجو، فقط وقتی شرط نمایش از Product Knowledge یا runtime معتبر آمده باشد
     forbidden:
       - {label: نرخ پاسخ, scope: concept, source: product_knowledge_snapshot}
       - {label: ریسپانسیونس, scope: concept, source: product_knowledge_snapshot}
@@ -1722,8 +1841,6 @@ terms:
     visibility: [public, internal]
     code_bindings: [ApplicationChangeStatus_Score]
     status: draft
-    notes:
-      - پروداکشن «پاسخگویی» را بدون نیم‌فاصله می‌نویسد؛ تفاوت فقط نگارشی است.
     evidence: [source_glossary, jobvision_builder_designs]
 
   - id: matching_score
@@ -1740,6 +1857,10 @@ terms:
     preferred:
       employer: نمره انطباق
       jobseeker: تناسب با موقعیت شغلی
+    contextual_labels:
+      - label: منطبق با توانمندی شما
+        use_when:
+          - نشان کوتاه نتیجهٔ تطبیق در کارت آگهی برای کارجو، فقط وقتی دادهٔ همان تطبیق شرط نمایش را تأمین کرده باشد
     forbidden:
       - {label: امتیاز همخوانی, scope: concept, source: product_knowledge_snapshot}
     rules:
@@ -2331,7 +2452,7 @@ decision_log:
     decided_on: 2026-11-15
     outcome: >
       برچسب این مفهوم‌ها از پروداکشن گرفته شد: «ارسال رزومه» و «رزومه‌های
-      دریافتی/ارسالی»، «انصراف از درخواست»، «امتیاز و نظر»، «پاسخ‌گویی به
+      دریافتی/ارسالی»، «انصراف از درخواست»، «امتیاز و نظر»، «پاسخگویی به
       رزومه‌های دریافتی»، «انطباق» در پنل کارفرما و «تناسب با موقعیت شغلی»
       در پنل کارجو، «پوشه» و «برند کارفرمایی». برچسب‌های قبلی که پروداکشن به کار
       نمی‌برد کنار رفتند یا داخلی ماندند.

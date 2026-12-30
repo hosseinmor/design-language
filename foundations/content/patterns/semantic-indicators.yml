@@ -1,0 +1,104 @@
+schema_version: "0.1"
+id: content.pattern.semantic-indicators
+title: قرارداد نشانگرهای معنایی محصول
+status: draft
+language: fa-IR
+scope:
+  - product-ui
+  - ai-generated-product-content
+
+description: >
+  قرارداد طبقه‌بندی و نگارش status، attribute و derived signalهایی که به یک
+  مفهوم و منطق محصولی متصل‌اند. ظاهر Tag یا Badge، interaction و محاسبهٔ runtime
+  خارج از این قرارداد است.
+
+depends_on:
+  terminology: content.foundation.terminology
+  naming: content.foundation.naming
+  localization: content.foundation.localization
+  audit: content.foundation.copy_audit
+
+goal: >
+  نشانگر کوتاه، مفهوم و میزان قطعیت واقعی محصول را با برچسب مصوب منتقل کند و
+  ایجنت نتواند آن را مانند copy محلی آزادانه بازنویسی کند.
+
+indicator_types:
+  status: وضعیت جاری در lifecycle یا فرایند یک شیء محصول.
+  attribute: ویژگی تأییدشدهٔ شیء محصول.
+  derived_signal: نتیجهٔ محاسبه، امتیاز، رفتار یا استنباط دربارهٔ شیء محصول.
+
+not_indicator_types:
+  numeric_badge: عدد یا tally بدون ادعای معنایی مستقل.
+  interactive_filter: chip یا control انتخابی.
+  action: CTA یا command.
+  marketing_marker: عبارت ترویجی بدون قرارداد معنایی محصول.
+
+product_contract:
+  common_required: [concept_id, subject, meaning, display_condition, scope]
+  derived_signal_required:
+    - source_or_method
+    - threshold_or_decision_rule
+    - freshness
+    - insufficient_data_behavior
+  owner: product_knowledge
+
+change_routes:
+  mechanical: localization_then_all_matching_occurrences
+  label_only: content_owner_plus_product_owner_then_terminology_then_karbon
+  meaning_or_logic: product_owner_then_product_knowledge_and_runtime_then_copy
+  visual_or_interaction: design_system_figma_accessibility
+  new_indicator: product_concept_and_contract_before_naming
+
+rules:
+  - id: SMI-001
+    obligation: must
+    dimension: classification
+    key: classify_before_writing
+    statement: پیش از نوشتن یا بازنویسی، متن به‌عنوان status، attribute، derived signal یا غیرنشانگر طبقه‌بندی شود.
+  - id: SMI-002
+    obligation: must
+    dimension: terminology
+    key: bind_to_concept_id
+    statement: نشانگر معنایی به Concept ID وصل شود و رشتهٔ نمایشی یا نام کامپوننت هویت مفهوم در نظر گرفته نشود.
+  - id: SMI-003
+    obligation: must
+    dimension: terminology
+    key: use_approved_contextual_label
+    statement: برچسب نشانگر از preferred یا contextual label همان مفهوم برای مخاطب و surface انتخاب شود.
+  - id: SMI-004
+    obligation: must_not
+    dimension: product_truth
+    key: exceed_verified_meaning
+    statement: برچسب یا توضیح نشانگر قطعیت، دامنه، تازگی یا نتیجه‌ای فراتر از قرارداد تأییدشدهٔ محصول القا نکند.
+  - id: SMI-005
+    obligation: must_not
+    dimension: product_truth
+    key: semantically_rewrite_without_contract
+    statement: وقتی منبع یا شرط محصولی لازم نامعلوم است، بازنویسی معنایی انجام نشود؛ فقط اصلاح مکانیکی مستقل مجاز است و شکاف برای مالک محصول ثبت می‌شود.
+  - id: SMI-006
+    obligation: must_not
+    dimension: classification
+    key: infer_meaning_from_visual
+    statement: نوع و معنی نشانگر از شکل Tag یا Badge، رنگ، آیکن یا جای آن استنتاج نشود.
+  - id: SMI-007
+    obligation: must_not
+    dimension: action
+    key: imply_interaction
+    statement: نشانگر غیرتعاملی با wording یا ظاهر متنی خود شبیه action یا دعوت به کلیک معرفی نشود.
+  - id: SMI-008
+    obligation: must_not
+    dimension: accessibility
+    key: visual_only_meaning
+    statement: رنگ، tone یا آیکن تنها حامل وضعیت، ویژگی یا سیگنال نباشد و معنای لازم در متن قابل دریافت باشد.
+  - id: SMI-009
+    obligation: must
+    dimension: classification
+    key: route_change_by_kind
+    statement: اصلاح مکانیکی، تغییر برچسب، تغییر منطق محصول و تغییر بصری از مسیر مالک همان نوع تغییر انجام شود.
+  - id: SMI-010
+    obligation: must
+    dimension: classification
+    key: inspect_occurrences_before_scope
+    statement: پیش از تغییر برچسب مشترک، تکرارها و تعارض‌های موجود بررسی و دامنهٔ تغییر صریح انتخاب شود.
+
+evaluation_source: ../../../ai/evals/content/semantic-indicator-cases.yml

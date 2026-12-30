@@ -19,6 +19,7 @@
     "content.pattern.instructions-and-helper-text",
     "content.pattern.loading-and-progress",
     "content.pattern.notifications",
+    "content.pattern.semantic-indicators",
     "content.product-voice",
     "content.terminology",
     "design-language.ai.retrieval",
@@ -436,6 +437,11 @@
     },
     {
       "from": "content.content-guidelines",
+      "to": "content.pattern.semantic-indicators",
+      "type": "related"
+    },
+    {
+      "from": "content.content-guidelines",
       "to": "content.product-voice",
       "type": "related"
     },
@@ -820,6 +826,36 @@
       "type": "related"
     },
     {
+      "from": "content.pattern.semantic-indicators",
+      "to": "content.copy-audit",
+      "type": "related"
+    },
+    {
+      "from": "content.pattern.semantic-indicators",
+      "to": "content.localization",
+      "type": "related"
+    },
+    {
+      "from": "content.pattern.semantic-indicators",
+      "to": "content.naming",
+      "type": "related"
+    },
+    {
+      "from": "content.pattern.semantic-indicators",
+      "to": "content.pattern.ai-content-and-disclosure",
+      "type": "related"
+    },
+    {
+      "from": "content.pattern.semantic-indicators",
+      "to": "content.terminology",
+      "type": "related"
+    },
+    {
+      "from": "content.pattern.semantic-indicators",
+      "to": "design-system.accessibility.content",
+      "type": "related"
+    },
+    {
       "from": "content.product-voice",
       "to": "content.content-guidelines",
       "type": "related"
@@ -887,6 +923,11 @@
     {
       "from": "content.terminology",
       "to": "content.naming",
+      "type": "related"
+    },
+    {
+      "from": "content.terminology",
+      "to": "content.pattern.semantic-indicators",
       "type": "related"
     },
     {

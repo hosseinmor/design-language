@@ -49,6 +49,12 @@ INSTRUCTION_PATH = (
 INSTRUCTION_EVAL_PATH = (
     ROOT / "ai" / "evals" / "content" / "instruction-helper-cases.yml"
 )
+SEMANTIC_INDICATOR_PATH = (
+    ROOT / "foundations" / "content" / "patterns" / "semantic-indicators.yml"
+)
+SEMANTIC_INDICATOR_EVAL_PATH = (
+    ROOT / "ai" / "evals" / "content" / "semantic-indicator-cases.yml"
+)
 PATTERN_PATHS = (
     ERROR_PATH,
     CONFIRMATION_PATH,
@@ -57,6 +63,7 @@ PATTERN_PATHS = (
     LOADING_PATH,
     AI_CONTENT_PATH,
     INSTRUCTION_PATH,
+    SEMANTIC_INDICATOR_PATH,
 )
 EVAL_PATHS = (
     EVAL_PATH,
@@ -66,6 +73,7 @@ EVAL_PATHS = (
     LOADING_EVAL_PATH,
     AI_CONTENT_EVAL_PATH,
     INSTRUCTION_EVAL_PATH,
+    SEMANTIC_INDICATOR_EVAL_PATH,
 )
 # Keep the shared eval directory closed while specialized validators own these files.
 NON_PATTERN_EVAL_PATHS = (
@@ -76,7 +84,7 @@ NON_PATTERN_EVAL_PATHS = (
     ROOT / "ai" / "evals" / "content" / "notification-content-cases.yml",
     ROOT / "ai" / "evals" / "content" / "naming-cases.yml",
 )
-RULE_ID_RE = re.compile(r"^(VOICE|ERR|CNF|EST|NTF|LDP|AIC|INS)-[0-9]{3}$")
+RULE_ID_RE = re.compile(r"^(VOICE|ERR|CNF|EST|NTF|LDP|AIC|INS|SMI)-[0-9]{3}$")
 CASE_ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 VALID_OBLIGATIONS = {"must", "must_not", "should"}
 TONE_DIMENSIONS = {"clarity", "warmth", "encouragement", "brand_expression"}
@@ -200,7 +208,7 @@ def validate_rules(
         rule_id = rule.get("id")
         if not nonempty_string(rule_id) or not RULE_ID_RE.fullmatch(rule_id):
             errors.append(
-                f"{location}.id must match VOICE-000, ERR-000, CNF-000, EST-000, NTF-000, LDP-000, AIC-000, or INS-000"
+                f"{location}.id must match a registered content rule family"
             )
         else:
             rule_ids.append(rule_id)
@@ -651,6 +659,41 @@ def validate_instruction_pattern(
     return errors, obligations
 
 
+def validate_semantic_indicator_pattern(
+    data: dict[str, Any],
+) -> tuple[list[str], dict[str, str]]:
+    errors = validate_identity(
+        data,
+        "semantic indicator pattern",
+        "content.pattern.semantic-indicators",
+        ("schema_version", "id", "title", "language", "goal"),
+    )
+    rule_errors, rule_ids = validate_rules(
+        data.get("rules"), "semantic indicator pattern", "SMI", require_key=True
+    )
+    errors.extend(rule_errors)
+    obligations = {
+        rule["id"]: rule["obligation"]
+        for rule in data.get("rules", [])
+        if isinstance(rule, dict)
+        and rule.get("id") in rule_ids
+        and rule.get("obligation") in VALID_OBLIGATIONS
+    }
+    expected_types = {"status", "attribute", "derived_signal"}
+    indicator_types = data.get("indicator_types")
+    if not isinstance(indicator_types, dict) or set(indicator_types) != expected_types:
+        errors.append(
+            "semantic indicator pattern: `indicator_types` must be exactly "
+            + ", ".join(sorted(expected_types))
+        )
+    for field in ("not_indicator_types", "product_contract", "change_routes"):
+        if not isinstance(data.get(field), dict) or not data[field]:
+            errors.append(
+                f"semantic indicator pattern: `{field}` must be a non-empty mapping"
+            )
+    return errors, obligations
+
+
 def validate_evals(
     data: dict[str, Any],
     expected_eval_id: str,
@@ -791,6 +834,8 @@ def main() -> int:
     ai_content_evals = load_yaml(AI_CONTENT_EVAL_PATH)
     instruction_pattern = load_yaml(INSTRUCTION_PATH)
     instruction_evals = load_yaml(INSTRUCTION_EVAL_PATH)
+    semantic_indicator_pattern = load_yaml(SEMANTIC_INDICATOR_PATH)
+    semantic_indicator_evals = load_yaml(SEMANTIC_INDICATOR_EVAL_PATH)
 
     errors, tone_profiles, voice_rules = validate_voice(voice)
     errors = inventory_errors + errors
@@ -808,6 +853,26 @@ def main() -> int:
             error_pattern.get("id", ""),
             obligations,
             "error evals",
+        )
+    )
+    semantic_indicator_errors, semantic_indicator_obligations = (
+        validate_semantic_indicator_pattern(semantic_indicator_pattern)
+    )
+    errors.extend(semantic_indicator_errors)
+    errors.extend(
+        validate_evaluation_source(
+            semantic_indicator_pattern,
+            "../../../ai/evals/content/semantic-indicator-cases.yml",
+            "semantic indicator pattern",
+        )
+    )
+    errors.extend(
+        validate_evals(
+            semantic_indicator_evals,
+            "content.eval.semantic_indicator_cases",
+            semantic_indicator_pattern.get("id", ""),
+            semantic_indicator_obligations,
+            "semantic indicator evals",
         )
     )
     notification_errors, notification_obligations = validate_notification_pattern(
@@ -951,7 +1016,9 @@ def main() -> int:
         f"{len(ai_content_obligations)} AI content rules, "
         f"{len(ai_content_evals['cases'])} AI content cases, "
         f"{len(instruction_obligations)} instruction rules, "
-        f"{len(instruction_evals['cases'])} instruction cases"
+        f"{len(instruction_evals['cases'])} instruction cases, "
+        f"{len(semantic_indicator_obligations)} semantic indicator rules, "
+        f"{len(semantic_indicator_evals['cases'])} semantic indicator cases"
     )
     return 0
 

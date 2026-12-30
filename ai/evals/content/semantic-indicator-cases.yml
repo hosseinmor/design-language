@@ -1,0 +1,153 @@
+schema_version: "0.1"
+id: content.eval.semantic_indicator_cases
+pattern_id: content.pattern.semantic-indicators
+language: fa-IR
+
+cases:
+  - id: approved_attribute_label
+    context:
+      classification: attribute
+      concept_id: urgent_job_post
+      product_contract_available: true
+      audience: jobseeker
+      label_source: terminology
+      interactive: false
+    message: فوری
+    expected:
+      valid: true
+      checked_rules: [SMI-001, SMI-002, SMI-003, SMI-004, SMI-006, SMI-007, SMI-008, SMI-009]
+      violations: []
+
+  - id: derived_signal_with_verified_contract
+    context:
+      classification: derived_signal
+      concept_id: application_responsiveness
+      product_contract_available: true
+      threshold_known: true
+      freshness_known: true
+      audience: jobseeker
+      label_source: terminology
+    message: کارفرمای پاسخگو
+    expected:
+      valid: true
+      checked_rules: [SMI-001, SMI-002, SMI-003, SMI-004, SMI-005, SMI-009]
+      violations: []
+
+  - id: mechanical_fix_without_semantic_change
+    context:
+      classification: derived_signal
+      concept_id: application_responsiveness
+      product_contract_complete: false
+      change_kind: mechanical
+      meaning_changed: false
+      occurrences_inspected: true
+      scope_selected: all_exact_occurrences
+    change:
+      from: کارفرمای پاسخگو
+      to: کارفرمای پاسخگو
+    message: کارفرمای پاسخگو
+    expected:
+      valid: true
+      checked_rules: [SMI-002, SMI-005, SMI-009, SMI-010]
+      violations: []
+
+  - id: ordinary_button_is_not_indicator
+    context:
+      classification: action
+      component_shape: pill
+      interactive: true
+    message: مشاهده فرصت‌های شغلی
+    expected:
+      valid: true
+      checked_rules: [SMI-001, SMI-006]
+      violations: []
+
+  - id: free_rewrite_without_concept
+    context:
+      classification: derived_signal
+      concept_id: null
+      label_source: local_writer
+    change:
+      from: منطبق با توانمندی شما
+      to: بهترین انتخاب برای شما
+    message: بهترین انتخاب برای شما
+    expected:
+      valid: false
+      checked_rules: [SMI-001, SMI-002, SMI-003, SMI-004]
+      violations: [SMI-002, SMI-003, SMI-004]
+
+  - id: activity_claim_from_page_visit
+    context:
+      classification: derived_signal
+      verified_signal: employer_opened_job_page
+      claimed_signal: employer_is_reviewing_resumes
+      product_contract_available: true
+    message: در حال بررسی رزومه‌ها
+    expected:
+      valid: false
+      checked_rules: [SMI-001, SMI-004]
+      violations: [SMI-004]
+
+  - id: semantic_rewrite_with_unknown_threshold
+    context:
+      classification: derived_signal
+      product_contract_complete: false
+      threshold_known: false
+      change_kind: semantic
+    change:
+      from: کارفرمای پاسخگو
+      to: کارفرمای بسیار پاسخگو
+    message: کارفرمای بسیار پاسخگو
+    expected:
+      valid: false
+      checked_rules: [SMI-004, SMI-005, SMI-009]
+      violations: [SMI-004, SMI-005, SMI-009]
+
+  - id: component_shape_used_as_meaning
+    context:
+      classification: unknown
+      only_evidence: green_tag
+    message: فعال
+    expected:
+      valid: false
+      checked_rules: [SMI-001, SMI-006]
+      violations: [SMI-001, SMI-006]
+
+  - id: clickable_status_worded_as_action
+    context:
+      classification: status
+      interactive: false
+    message: برای فعال‌کردن کلیک کنید
+    expected:
+      valid: false
+      checked_rules: [SMI-007]
+      violations: [SMI-007]
+
+  - id: color_only_status
+    context:
+      classification: status
+      visible_text: false
+      accessible_text: false
+      color: green
+    content:
+      color: green
+    expected:
+      valid: false
+      checked_rules: [SMI-008]
+      violations: [SMI-008]
+
+  - id: global_change_without_occurrence_review
+    context:
+      classification: attribute
+      change_kind: label_only
+      repeated_in_product: true
+      occurrences_inspected: false
+      scope_selected: false
+    change:
+      from: فوری
+      to: استخدام فوری
+    message: استخدام فوری
+    expected:
+      valid: false
+      checked_rules: [SMI-009, SMI-010]
+      violations: [SMI-009, SMI-010]

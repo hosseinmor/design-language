@@ -55,13 +55,23 @@ class BriefTests(unittest.TestCase):
 
     def test_product_without_terminology_cannot_borrow_terms(self):
         value = brief(product="cando", audience=["operator"], product_facts=[])
-        errors = self.errors(value)
+        isolated = copy.deepcopy(CTX)
+        isolated.products.pop("cando")
+        errors = validate_brief(value, isolated, "brief", allow_fixture_source=False)
         self.assertTrue(any("has no terminology layer" in e for e in errors))
         pk = {"kind": "product_knowledge", "product": "cando", "page": "p", "label": "x"}
-        self.assertEqual(self.errors(brief(product="cando", audience=["operator"], concepts=[pk], product_facts=[])), [])
+        value["concepts"] = [pk]
+        self.assertEqual(validate_brief(value, isolated, "brief", allow_fixture_source=False), [])
+
+    def test_cando_uses_its_own_audience_and_terms(self):
+        value = brief(product="cando", audience=["hiring_request_creator"],
+                      concepts=["hiring_request_creator"], product_facts=[])
+        self.assertEqual(self.errors(value), [])
+        value["concepts"] = ["job_post"]
+        self.assertTrue(any("not a terminology entry" in e for e in self.errors(value)))
 
     def test_sources_are_scoped_to_the_brief_product(self):
-        value = brief(product="cando", audience=["operator"], concepts=[])
+        value = brief(product="cando", audience=["hiring_request_creator"], concepts=[])
         self.assertTrue(any("not a registered terminology source" in e for e in self.errors(value)))
 
     def test_audience_must_be_a_role_term(self):

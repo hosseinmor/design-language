@@ -20,6 +20,7 @@ precedence_source: content.foundation.product_voice
 # فایل واژه‌نامهٔ هر محصول. محصولی که اینجا نیست لایهٔ واژه‌نامه ندارد و
 # برچسب‌هایش فقط از Product Knowledge همان محصول می‌آید.
 products:
+  cando: cando.yml
   jobvision: jobvision.yml
 
 

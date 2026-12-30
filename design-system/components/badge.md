@@ -66,5 +66,5 @@ The [Component Accessibility Authoring Contract](../../accessibility/component-a
 **Related sources and scopes (review maturity varies):**
 
 - [Chip](chip.md) — interactive compact controls
-- [Tag](tag.md) — categorical Tag component, itself still a scaffold
+- [Tag](tag.md) — categorical label contract
 - [Tabs](tabs.md) — existing component-specific counter/badge contract

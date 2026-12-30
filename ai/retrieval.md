@@ -89,7 +89,7 @@ The generated Manifest's `status` is a **coarse document-level index signal**, n
 - A file can be `knowledge_state: verified` but `document_maturity: draft`: evidence for some decisions exists, while other work is unfinished. Do not upgrade the whole file to final or downgrade every statement to conjecture.
 - Preserve each answer's provenance and scope. If a draft statement conflicts with the owning current contract or verified live source, flag the conflict; do not silently pick by status alone.
 
-The currently indexed Manifest does not carry each of these frontmatter fields or rule-level verification provenance. Read the source document metadata when maturity affects a decision; do not infer `scaffold` solely from Manifest `status: draft`.
+Use `document_maturity`, `knowledge_state`, `design_status` and `design_maturity` when present in the Manifest. These fields mirror frontmatter. Never filter out candidates solely by coarse `status` or infer a missing field. Read the owning document for rule-level evidence and open gaps.
 
 ## Ownership boundaries
 

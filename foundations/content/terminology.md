@@ -10,6 +10,7 @@ related:
   - content.content-guidelines
   - content.localization
   - content.naming
+  - content.pattern.semantic-indicators
 topics:
   - terminology
   - ux-writing
@@ -34,7 +35,8 @@ machine-readable دو بخش دارد:
 محصولی که فایل ندارد لایهٔ واژه‌نامه ندارد و برچسب‌هایش فقط از Product
 Knowledge خودش می‌آید. مدخل یک محصول برای محصول دیگر به کار نمی‌رود، حتی اگر
 مفهوم هم‌نام باشد؛ copy brief و آدیت هر مورد را فقط با واژه‌نامهٔ محصول خودش
-می‌سنجند. Cando فعلاً فایل ندارد.
+می‌سنجند. فایل Cando در [`terminology/cando.yml`](terminology/cando.yml) قرار
+دارد.
 
 ## ثابت و متغیر
 
@@ -312,6 +314,11 @@ Artifact ثبت می‌شود و بعد از publish از طریق استخرا�
 4. اگر `contextual_labels` یا `relations.same_entity_as` وجود دارد، مرحلهٔ
    lifecycle و زاویهٔ ارائه را تعیین کن؛ سپس label را انتخاب کن.
 5. در نبود قاعدهٔ زمینه‌ای، label همان مخاطب را از `preferred` انتخاب کن.
+
+وقتی label یک وضعیت، ویژگی یا سیگنال محاسبه‌شده را نشان می‌دهد، پیش از انتخاب
+آن از [قرارداد نشانگرهای معنایی](patterns/semantic-indicators.md) استفاده کن.
+ظاهر Tag یا Badge مفهوم را تعیین نمی‌کند؛ Concept ID و Product Knowledge باید
+پیش از بازنویسی معنایی resolve شده باشند.
 6. `relations.distinct_from` و `forbidden` را با توجه به `scope` بررسی کن؛ از
    `legacy_labels` در محتوای تازه استفاده نکن.
 7. در وضعیت `needs_decision` ادعای قطعی نساز.
